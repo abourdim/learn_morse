@@ -1,0 +1,213 @@
+(footprint "OLED_SSD1306_0.91in_I2C"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SSD1306 0.91in 128x32 OLED module, I2C, 4-pin header 2.54mm, 38x12mm, no mounting holes. Module sits on male header (2.5mm spacer); for a female socket set the 3D Z offset to 8.5mm. Origin = module centre")
+	(tags "OLED SSD1306 display module 0.91in I2C")
+	(property "Reference" "REF**"
+		(at 0 7.5 0)
+		(layer "F.SilkS")
+		(uuid "b3f1538d-27e7-48c3-99e9-36156477684f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "OLED_SSD1306_0.91in_I2C"
+		(at 0 9 0)
+		(layer "F.Fab")
+		(uuid "a69f029a-ca25-4883-9048-7c9e5b9dcca1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0572ee97-c9fb-46a9-89b5-5a3ed883fc26")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "86e9d652-f5cf-47ff-ad62-32ce7218c49c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -19.11 -6.11)
+		(end 19.11 6.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3824301d-9214-4031-a3e8-54548a91716f")
+	)
+	(fp_rect
+		(start -19.5 -6.5)
+		(end 19.5 6.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4ae96ace-8365-42b5-86a7-de0fb5522f4a")
+	)
+	(fp_rect
+		(start -19 -6)
+		(end 19 6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c6f46121-d8c1-47e5-add8-9f771773b430")
+	)
+	(fp_rect
+		(start -11.5 -5.75)
+		(end 18.5 5.75)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "62e8d59d-bb42-454e-8cdd-d80839570b73")
+	)
+	(fp_rect
+		(start -8.192 -2.792)
+		(end 14.192 2.792)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b1cf6028-4e89-4347-8321-c1c85b2a506f")
+	)
+	(fp_text user "GND"
+		(at -14.8 -3.81 0)
+		(layer "F.SilkS")
+		(uuid "05492a30-5fe2-47ef-922d-1476cbbd824c")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "SDA"
+		(at -14.8 3.81 0)
+		(layer "F.SilkS")
+		(uuid "ad815ba6-af26-4318-ac19-30ebd3591280")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "VCC"
+		(at -14.8 -1.27 0)
+		(layer "F.SilkS")
+		(uuid "c34fdc03-0dc4-4a4a-ab8a-7b8aa05b77bd")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "SCL"
+		(at -14.8 1.27 0)
+		(layer "F.SilkS")
+		(uuid "dda52afe-3486-4bc9-8cbd-1b4edd1ee2e1")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 3.5 0 0)
+		(layer "F.Fab")
+		(uuid "5b0a05e3-5962-45d9-b713-0dd89ad9aff5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -17.4 -3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "78171bf2-1b30-4d50-a351-e6647cd23059")
+	)
+	(pad "2" thru_hole oval
+		(at -17.4 -1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7c5e0da9-1923-41dc-9ffc-21708be84c65")
+	)
+	(pad "3" thru_hole oval
+		(at -17.4 1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5b0cb1b7-73b9-46dc-8664-1a1df41a7c05")
+	)
+	(pad "4" thru_hole oval
+		(at -17.4 3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b166adb7-8b3e-4ece-902e-449760d9483b")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/OLED.3dshapes/OLED_SSD1306_0.91in_I2C.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

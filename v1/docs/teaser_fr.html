@@ -1,0 +1,180 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn Morse : teaser et vidéo (FR)</title><style>body{font-family:system-ui,sans-serif;margin:0;line-height:1.55;color:#222;background:#eef0f2}
+main{max-width:960px;margin:0 auto;padding:1em 1em 3em}
+.brand{position:sticky;top:0;z-index:10;background:#eef0f2;border-bottom:2px solid #d3d8dd}
+.brand div{max-width:960px;margin:0 auto;padding:8px 1em;display:flex;align-items:center;gap:12px}
+.brand img{height:40px;width:auto}.brand b{font-size:24px;letter-spacing:.04em}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #d3d8dd;padding-bottom:.2em;margin-top:1.6em;scroll-margin-top:70px}
+table{border-collapse:collapse;margin:.6em 0;background:#fff}td,th{border:1px solid #cdd2d7;padding:.3em .6em;vertical-align:top}th{background:#e4e7ea;text-align:left}
+code{background:#e4e7ea;padding:0 .25em;border-radius:3px}blockquote{border-left:4px solid #ffe600;margin:1em 0;padding:.2em 1em;background:#fff}
+a{color:#185fa5}img{max-width:100%}
+@media print{.brand{position:static}}</style></head><body><header class="brand"><div><img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b></div></header><main><h1>Learn Morse : teaser et vidéo (FR)</h1>
+<h2>Les fichiers</h2>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Durée</th>
+<th>Format</th>
+<th>Pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>media/teaser_fr_9x16.mp4</code></td>
+<td>27 s</td>
+<td>1080 × 1920</td>
+<td>Reels, TikTok, Shorts, statut</td>
+</tr>
+<tr>
+<td><code>media/teaser_fr_4x5.mp4</code></td>
+<td>27 s</td>
+<td>1080 × 1350</td>
+<td>Fil Facebook et Instagram</td>
+</tr>
+<tr>
+<td><code>media/video_fr_9x16.mp4</code></td>
+<td>72 s</td>
+<td>1080 × 1920</td>
+<td>Présentation complète, vertical</td>
+</tr>
+<tr>
+<td><code>media/video_fr_4x5.mp4</code></td>
+<td>72 s</td>
+<td>1080 × 1350</td>
+<td>Présentation complète, fil</td>
+</tr>
+</tbody>
+</table>
+<p>Les images viennent du <strong>rendu de la carte KiCad</strong> : les chemins allumés sont ceux de la vraie carte.
+Le son est <strong>le Morse lui-même</strong>, synchronisé avec les LED, sur un fond musical discret. Il n'y a pas de
+voix off : les textes sont incrustés (beaucoup regardent sans le son). Une mention « Rendu du circuit
+KiCad, prototype » reste à l'écran pendant les plans de l'arbre, car la carte n'est pas encore
+fabriquée.</p>
+<p>On refait tout avec <code>python tools/make_video.py all</code> (à relancer après <code>tools/export_sim.py</code> si la
+carte bouge).</p>
+<h2>Le teaser (27 s)</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Image</th>
+<th>Texte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3,4 s</td>
+<td>Points et traits jaunes qui apparaissent avec les bips de SOS</td>
+<td>« Tu sais lire ça ? »</td>
+</tr>
+<tr>
+<td>3,4–6,6 s</td>
+<td>Logo WORKSHOP DIY</td>
+<td>LEARN MORSE · La carte qui t'apprend le code Morse</td>
+</tr>
+<tr>
+<td>6,6–13 s</td>
+<td>L'arbre : S, O, S s'allument lettre par lettre</td>
+<td>Chaque lettre suit son chemin : LED verte pour un point, LED rouge pour un trait.</td>
+</tr>
+<tr>
+<td>13–17,6 s</td>
+<td>Toute la carte : la touche GO, l'écran, le buzzer, les NeoPixels</td>
+<td>8 touches jouent des mots : GO, STOP, LEFT, RIGHT, SOS…</td>
+</tr>
+<tr>
+<td>17,6–23 s</td>
+<td>Les blocs entourés un par un</td>
+<td>ESP32-C3 · 27 LED · OLED · Buzzer · NeoPixels · USB-C ou 3 piles AAA</td>
+</tr>
+<tr>
+<td>23–26,8 s</td>
+<td>Logo, tête de robot</td>
+<td>Joue avec la carte dans son simulateur. · Bientôt à l'atelier WORKSHOP DIY</td>
+</tr>
+</tbody>
+</table>
+<h2>La vidéo (72 s)</h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Ce qu'on voit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accroche, titre</td>
+<td>Comme le teaser</td>
+</tr>
+<tr>
+<td>Le Morse</td>
+<td>E (un point, LED verte) puis T (un trait, LED rouge)</td>
+</tr>
+<tr>
+<td>Une lettre pas à pas</td>
+<td>R = point, trait, point, avec le chemin qui avance</td>
+</tr>
+<tr>
+<td>Taper</td>
+<td>Les touches POINT et TRAIT, K s'affiche sur l'écran</td>
+</tr>
+<tr>
+<td>Les mots</td>
+<td>La touche SOS joue le mot</td>
+</tr>
+<tr>
+<td>Le quiz</td>
+<td>La carte joue une lettre cachée, on la retrouve, BRAVO</td>
+</tr>
+<tr>
+<td>Le menu</td>
+<td>Les deux boutons : vitesse, son</td>
+</tr>
+<tr>
+<td><strong>Charlieplexing</strong></td>
+<td>6 fils H / L / Z, une LED à la fois</td>
+</tr>
+<tr>
+<td><strong>10 touches sur 1 broche</strong></td>
+<td>L'échelle de 13 résistances et la tension de chaque touche</td>
+</tr>
+<tr>
+<td>La carte</td>
+<td>Les blocs entourés un par un</td>
+</tr>
+<tr>
+<td>L'atelier</td>
+<td>Découvrir, comprendre, jouer dans le simulateur, relever les défis</td>
+</tr>
+<tr>
+<td>Fin</td>
+<td>Logo, tête de robot</td>
+</tr>
+</tbody>
+</table>
+<h2>Textes de publication</h2>
+<p><strong>Court (Reels, TikTok, statut)</strong></p>
+<blockquote>
+<p>··· — — — ··· Tu sais lire ça ?
+Learn Morse : une carte qui t'apprend le code Morse. Chaque lettre allume son chemin dans l'arbre.
+Bientôt en atelier : on joue avec la carte dans son simulateur, on comprend, on parle en Morse.</p>
+<h1>morse #electronique #arduino #esp32 #atelier #makers #STEM #WorkshopDIY</h1>
+</blockquote>
+<p><strong>Long (Facebook, écoles)</strong></p>
+<blockquote>
+<p>Nouveau projet à l'atelier WORKSHOP DIY : <strong>Learn Morse</strong>.
+Une carte électronique pour apprendre le code Morse en s'amusant : on tape des points et des traits,
+le chemin de la lettre s'allume dans un arbre de 27 LED, l'écran affiche la lettre et le buzzer la joue.
+8 touches envoient des mots (GO, STOP, LEFT, RIGHT, SOS…), un mode quiz pour s'entraîner.</p>
+<p>Et derrière, de vraies notions d'électronique : <strong>27 LED pilotées par 6 fils</strong> (charlieplexing),
+<strong>10 touches lues sur une seule broche</strong> (pont diviseur et ADC), écran I2C, NeoPixels, USB-C ou piles.</p>
+<p>Atelier pour collèges et lycées : découvrir, comprendre, jouer dans le simulateur. Écoles, clubs et
+fablabs intéressés : contactez-nous.</p>
+</blockquote>
+<h2>À faire avant de publier</h2>
+<ul>
+<li>Vérifier les vidéos sur un téléphone, avec et sans le son.</li>
+<li>Ajouter un lien ou un QR code quand la page du projet existera (pas encore de dépôt public).</li>
+<li>Remplacer les rendus par des images de la vraie carte dès qu'elle sera fabriquée.</li>
+</ul></main></body></html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Morse simulator</title>
+<meta name="claude:search" content="Interactive simulator of a Morse code learning circuit board, drawn from its KiCad design. Press the dot and dash keys or the eight preset word keys on the board picture, turn the two menu knobs, and watch the tree LEDs, the OLED screen, the NeoPixels and the buzzer react. Works in French, English and Arabic, with live readings of the key voltage and the charlieplex lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Press+Start+2P&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--ink:#141414;--mute:#5c5c58;--plane:#ffffff;--acc:#ffe600;--line:#c9ced3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,body:lang(ar){font-family:"Noto Kufi Arabic","Hanken Grotesk",sans-serif}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px 16px;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+header img{height:34px;width:auto}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.05;margin:0;font-weight:700;flex:1 1 260px}
+.langs{display:flex;gap:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.hit:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 32px}
+.stage{position:relative;aspect-ratio:160/121;width:100%;border-radius:2.2%/2.9%;transition:box-shadow .15s;direction:ltr}
+.stage img.pcb{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;user-select:none;-webkit-user-drag:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#oled{position:absolute;image-rendering:pixelated;background:#000}
+.hit{cursor:pointer;fill:transparent;stroke:transparent}
+.hit:hover{stroke:var(--acc);stroke-width:.35}
+.hit.down{fill:rgba(255,230,0,.18)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:8px}
+.card{background:var(--plane);border-radius:8px;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 8px}
+.meas{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.meas b{font-weight:500;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+:root[dir=rtl] .meas b{text-align:end}
+.cp{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}
+.cp span{display:inline-grid;place-items:center;width:44px;height:36px;border-radius:5px;background:var(--bg);font-size:13px;font-weight:700}
+.cp span.H{background:#e8322b;color:#fff}.cp span.L{background:#1f6fd1;color:#fff}
+.back{display:flex;gap:12px;align-items:center}
+.back i{width:26px;height:26px;border-radius:4px;background:#222;display:inline-block;border:1px solid var(--line)}
+.warn{color:#c0392b;font-weight:500;min-height:1.5em;margin:6px 0 0}
+ul{margin:0;padding-inline-start:20px}
+li{margin:2px 0}
+kbd{font:13px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--bg)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="Workshop DIY">
+  <h1 id="t-title">Learn Morse — simulateur de la carte</h1>
+  <div class="langs" role="group" aria-label="Langue">
+    <button data-lang="fr" aria-pressed="true">FR</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="ar" aria-pressed="false">AR</button>
+  </div>
+</header>
+<main>
+  <div class="bar">
+    <button id="pwr" aria-pressed="false">Piles : OFF</button>
+    <button id="usb" aria-pressed="false">USB-C : débranché</button>
+    <button id="snd" aria-pressed="true">Son : oui</button>
+    <button id="lnk" aria-pressed="true">Pistes animées : oui</button>
+    <span class="sp"></span>
+  </div>
+  <div class="stage" id="stage">
+    <img class="pcb" src="board.jpg" alt="Carte Learn Morse vue de dessus" draggable="false">
+    <canvas id="oled" width="128" height="64"></canvas>
+    <svg id="ov" viewBox="0 0 160 121" aria-label="board controls"></svg>
+  </div>
+  <p class="warn" id="warn" role="status"></p>
+  <div class="grid">
+    <section class="card">
+      <h2 id="t-meas">Mesures (comme à l'oscilloscope)</h2>
+      <div class="meas">
+        <span id="t-adc">KEYS_ADC (GPIO0)</span><b id="m-adc">—</b>
+        <span id="t-key">Touche lue</span><b id="m-key">—</b>
+        <span>POT1 (GPIO3)</span><b id="m-p1">—</b>
+        <span>POT2 (GPIO4)</span><b id="m-p2">—</b>
+        <span id="t-buz">Buzzer (GPIO21)</span><b id="m-buz">—</b>
+        <span id="t-lit">LED allumées</span><b id="m-lit">—</b>
+      </div>
+      <h2 style="margin-top:12px" id="t-cp">Lignes charlieplex CP0–CP5</h2>
+      <div class="cp" id="m-cp"></div>
+      <p class="note" id="t-cpnote">H = 3,3 V, L = 0 V, Z = entrée (haute impédance). Une seule LED est allumée à la fois ; le balayage rapide donne l'impression qu'elles sont toutes allumées.</p>
+    </section>
+    <section class="card">
+      <h2 id="t-use">Utilisation</h2>
+      <ul id="t-uselist"></ul>
+      <h2 style="margin-top:12px" id="t-backh">Face arrière (NeoPixels D7–D9)</h2>
+      <div class="back"><i id="b0"></i><i id="b1"></i><i id="b2"></i><span class="note" id="t-backn" style="margin:0">éclairage sous la carte</span></div>
+    </section>
+  </div>
+  <p class="note" id="t-foot">Image et positions tirées du fichier KiCad learn_morse. Les pistes sérigraphiées ne s'allument pas sur la vraie carte : seules les LED s'allument. L'animation des pistes est une aide pour apprendre.</p>
+</main>
+<script src="board.js"></script>
+<script>
+{
+const B = window.BOARD, CODES = B.codes, L = Object.keys(CODES);
+const byCode = {}; for (const k of L) byCode[CODES[k]] = k;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+
+/* ---------------------------------------------------------------- texts */
+const T = {
+  fr: {dir:"ltr", title:"Learn Morse — simulateur de la carte", pwr:["Piles : OFF","Piles : ON"], usb:["USB-C : débranché","USB-C : branché"],
+    snd:["Son : non","Son : oui"], lnk:["Pistes animées : non","Pistes animées : oui"], meas:"Mesures (comme à l'oscilloscope)", key:"Touche lue",
+    buz:"Buzzer (GPIO21)", lit:"LED allumées", cp:"Lignes charlieplex CP0–CP5",
+    cpnote:"H = 3,3 V, L = 0 V, Z = entrée (haute impédance). Une seule LED est allumée à la fois ; le balayage rapide donne l'impression qu'elles sont toutes allumées.",
+    use:"Utilisation", backh:"Face arrière (NeoPixels D7–D9)", backn:"éclairage sous la carte",
+    foot:"Image et positions tirées du fichier KiCad learn_morse. Les pistes sérigraphiées ne s'allument pas sur la vraie carte : seules les LED s'allument. L'animation des pistes est une aide pour apprendre.",
+    list:["Allumez la carte : interrupteur ON/OFF (en bas à droite) ou prise USB-C.","Touches POINT (verte) et TRAIT (rouge) : tapez une lettre, elle s'affiche après une courte pause.","Les 8 touches bleues jouent un mot : le chemin s'allume dans l'arbre et le buzzer sonne.","Bouton gauche MENU : choisir un réglage. Bouton droit : changer sa valeur (glisser ou molette).","Clavier : <kbd>.</kbd> ou <kbd>J</kbd> point, <kbd>-</kbd> ou <kbd>K</kbd> trait, <kbd>1</kbd>–<kbd>8</kbd> mots."],
+    none:"aucune", bad:"niveau rejeté", off:"arrêt", two:"Deux touches en même temps : la tension tombe entre deux niveaux, le programme l'ignore.",
+    boot:"Démarrage : GPIO21 est aussi la sortie série de l'ESP32-C3, le buzzer grésille un instant (comme sur la vraie carte).",
+    oled:{learn:"APPRENDRE", quiz:"QUIZ", items:["MODE","VITESSE","TON","LUMIERE","NEO"], modes:["APPRENDRE","QUIZ"], neo:["COULEUR","BLEU","ETEINT"], ok:"BRAVO", no:"NON", score:"SCORE", play:"MOT", type:"TAPEZ", hello:"BONJOUR"}},
+  en: {dir:"ltr", title:"Learn Morse — board simulator", pwr:["Batteries: OFF","Batteries: ON"], usb:["USB-C: unplugged","USB-C: plugged in"],
+    snd:["Sound: off","Sound: on"], lnk:["Animated traces: off","Animated traces: on"], meas:"Measurements (like a scope)", key:"Key read",
+    buz:"Buzzer (GPIO21)", lit:"LEDs lit", cp:"Charlieplex lines CP0–CP5",
+    cpnote:"H = 3.3 V, L = 0 V, Z = input (high impedance). Only one LED is on at a time; fast scanning makes them all look lit.",
+    use:"How to use", backh:"Back side (NeoPixels D7–D9)", backn:"glow under the board",
+    foot:"Picture and positions come from the KiCad file learn_morse. On the real board the silkscreen traces do not light, only the LEDs do. The trace animation is a learning aid.",
+    list:["Power the board: the ON/OFF switch (bottom right) or the USB-C plug.","DOT (green) and DASH (red) keys: key a letter, it shows after a short pause.","The 8 blue keys play a word: the path lights up in the tree and the buzzer sounds.","Left knob MENU: choose a setting. Right knob: change its value (drag or mouse wheel).","Keyboard: <kbd>.</kbd> or <kbd>J</kbd> dot, <kbd>-</kbd> or <kbd>K</kbd> dash, <kbd>1</kbd>–<kbd>8</kbd> words."],
+    none:"none", bad:"level rejected", off:"off", two:"Two keys at once: the voltage falls between two levels, the program ignores it.",
+    boot:"Boot: GPIO21 is also the ESP32-C3 serial output, so the buzzer crackles for a moment (as on the real board).",
+    oled:{learn:"LEARN", quiz:"QUIZ", items:["MODE","SPEED","TONE","LIGHT","NEO"], modes:["LEARN","QUIZ"], neo:["COLOUR","BLUE","OFF"], ok:"GOOD", no:"NO", score:"SCORE", play:"WORD", type:"KEY IT", hello:"HELLO"}},
+  ar: {dir:"rtl", title:"Learn Morse — محاكي اللوحة", pwr:["البطاريات: مطفأة","البطاريات: تعمل"], usb:["USB-C: غير موصول","USB-C: موصول"],
+    snd:["الصوت: لا","الصوت: نعم"], lnk:["تحريك المسارات: لا","تحريك المسارات: نعم"], meas:"القياسات (كما في راسم الإشارة)", key:"الزر المقروء",
+    buz:"الطنّان (GPIO21)", lit:"المصابيح المضاءة", cp:"خطوط التعدد CP0–CP5",
+    cpnote:"H = 3.3 فولت، L = 0 فولت، Z = مدخل (ممانعة عالية). يضيء مصباح واحد فقط في كل لحظة، والمسح السريع يجعلها تبدو مضاءة معًا.",
+    use:"طريقة الاستعمال", backh:"الوجه الخلفي (NeoPixels D7–D9)", backn:"إضاءة تحت اللوحة",
+    foot:"الصورة والمواضع مأخوذة من ملف KiCad learn_morse. في اللوحة الحقيقية لا تضيء الخطوط المطبوعة، بل المصابيح فقط. تحريك المسارات وسيلة للتعلّم.",
+    list:["شغّل اللوحة: مفتاح ON/OFF (أسفل اليمين) أو مقبس USB-C.","زرّا النقطة (أخضر) والشرطة (أحمر): اكتب حرفًا، فيظهر بعد توقف قصير.","الأزرار الزرقاء الثمانية تعزف كلمة: يضيء المسار في الشجرة ويرنّ الطنّان.","المقبض الأيسر MENU: اختر إعدادًا. المقبض الأيمن: غيّر قيمته (اسحب أو استعمل العجلة).","لوحة المفاتيح: <kbd>.</kbd> أو <kbd>J</kbd> نقطة، <kbd>-</kbd> أو <kbd>K</kbd> شرطة، <kbd>1</kbd>–<kbd>8</kbd> كلمات."],
+    none:"لا شيء", bad:"مستوى مرفوض", off:"متوقف", two:"زرّان معًا: يقع الجهد بين مستويين، فيتجاهله البرنامج.",
+    boot:"الإقلاع: المنفذ GPIO21 هو أيضًا مخرج الاتصال التسلسلي لـ ESP32-C3، فيطقطق الطنّان لحظة (كما في اللوحة الحقيقية).",
+    oled:null}
+};
+let lang = "fr";
+const O = () => (T[lang].oled || T.en.oled);   // OLED font is Latin only: Arabic page uses English on the screen
+
+/* ---------------------------------------------------------------- hardware layer */
+const VCC = 3300;
+const HW = {
+  power:false, batt:false, usb:false,
+  cp:["Z","Z","Z","Z","Z","Z"],
+  keys:new Set(),                       // pressed key ids: P1..P8, DOT, DASH
+  pot:[0.4, 0.08],               // RV1 = POT1 (GPIO3, right knob: value), RV2 = POT2 (GPIO4, left knob: MENU)
+  buzz:{on:false, hz:0},
+  neo:Array.from({length:6}, () => [0,0,0]),
+  fb:new Uint8Array(128*64)
+};
+const TAP = {P1:0,P2:1,P3:2,P4:3,P5:4,P6:5,P7:6,P8:7,DOT:8,DASH:9};
+function keysAdc() {                    // nodal solve: 13 x 1k chain, 100k pull-up, key = 0.1 ohm tap->ADC
+  const n = B.chain.n, R = B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10;
+  const N = n;                          // unknowns: nodes 1..n-1, ADC = index n-1 ... use matrix size n
+  const idx = k => k - 1, A = n - 1;    // node k (1..n-1) -> k-1, ADC -> n-1
+  const M = Array.from({length:N}, () => new Float64Array(N + 1));
+  const fixed = k => k === 0 ? 0 : (k === n ? VCC : null);
+  const add = (a, b, g) => {            // a,b: node ids ('A' or 0..n)
+    for (const [p, q] of [[a, b], [b, a]]) {
+      const pi = p === "A" ? A : (fixed(p) === null ? idx(p) : -1);
+      if (pi < 0) continue;
+      M[pi][pi] += g;
+      const fq = q === "A" ? null : fixed(q);
+      if (fq !== null) M[pi][N] += g * fq;
+      else M[pi][q === "A" ? A : idx(q)] -= g;
+    }
+  };
+  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R);
+  add(n, "A", Gp);
+  for (const key of HW.keys) add(TAP[key], "A", Gk);
+  for (let c = 0; c < N; c++) {         // gaussian elimination
+    let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < N; r++) if (r !== c && M[r][c]) {
+      const f = M[r][c] / M[c][c]; for (let j = c; j <= N; j++) M[r][j] -= f * M[c][j];
+    }
+  }
+  const v = M[A][N] / M[A][A];
+  return Math.min(v, 2500 + (v - 2500) * 0.05);   // ESP32-C3 ADC saturates near 2.5 V
+}
+const potAdc = i => HW.pot[i] * VCC * B.knob_r / (B.knob_r + B.knob_top_r);
+function litLeds() {                    // a LED conducts only with anode H and cathode L
+  const on = [];
+  for (const n in B.led_pair) { const [a, c] = B.led_pair[n]; if (HW.cp[a] === "H" && HW.cp[c] === "L") on.push(n); }
+  return on;
+}
+
+/* ---------------------------------------------------------------- firmware layer (port to Arduino) */
+const LEVELS = B.chain.tap_mv, KEYNAME = ["P1","P2","P3","P4","P5","P6","P7","P8","DOT","DASH"], TOL = 60, NONE_MV = 2450;
+const FW = {};
+function fwReset(now) {
+  Object.assign(FW, {t0:now, mode:0, wpm:12, tone:700, light:4, neo:0, menuUntil:0, item:-1, lastVal:HW.pot[0],
+    raw:null, rawN:0, key:null, keyEdge:null, path:"", pathLit:true, anim:null, seq:[], seqEnd:0, busy:false,
+    code:"", lastEl:0, text:"", spaced:true, playWord:"", playIdx:-1, quiz:{target:null, ok:0, n:0, wait:0, result:null}, flash:null, want:[], scan:0});
+  FW.item = Math.min(4, Math.floor(HW.pot[1] * 5));
+}
+const unit = () => 1200 / FW.wpm;
+function decode(mv) {
+  if (mv > NONE_MV) return "none";
+  let best = 0; for (let i = 1; i < LEVELS.length; i++) if (Math.abs(LEVELS[i] - mv) < Math.abs(LEVELS[best] - mv)) best = i;
+  return Math.abs(LEVELS[best] - mv) <= TOL ? KEYNAME[best] : "bad";
+}
+function tone(on) { HW.buzz.on = on; HW.buzz.hz = on ? FW.tone : 0; }
+function neoAll(rgb) { for (let i = 0; i < 6; i++) HW.neo[i] = rgb.slice(); }
+function neoIdle(now) {
+  if (FW.neo === 2) return neoAll([0,0,0]);
+  const k = 0.25 + 0.2 * Math.sin(now / 700);
+  if (FW.neo === 1) return neoAll([0, 40 * k, 255 * k]);
+  for (let i = 0; i < 6; i++) { const h = (now / 20 + i * 60) % 360; HW.neo[i] = hsv(h, 1, k); }
+}
+function hsv(h, s, v) { const f = n => { const k = (n + h / 60) % 6; return 255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))); }; return [f(5), f(3), f(1)]; }
+function setFlash(rgb, now, ms) { FW.flash = {rgb, until:now + ms}; }
+function pathLeds() {                   // START plus every node along the code shown
+  const out = ["START"];
+  for (let i = 1; i <= FW.path.length; i++) { const n = byCode[FW.path.slice(0, i)]; if (!n) break; out.push(n); }
+  return out;
+}
+// element: tone and the link from parent to child grows; the child LED lights when it arrives
+function element(el, now) {
+  const d = unit() * (el === "." ? 1 : 3);
+  FW.anim = {child:byCode[FW.path + el] || null, t0:now, d, el};
+  FW.pendingPath = FW.path + el;
+  tone(true); setFlash(el === "." ? [0,255,40] : [255,20,10], now, d);
+  return d;
+}
+function queue(steps, now) { FW.seq = steps; FW.seqEnd = now; FW.busy = true; }
+function playWord(word, now, showLeds = true) {
+  const steps = [];
+  [...word].forEach((ch, li) => {
+    steps.push({run:() => { FW.path = ""; FW.pathLit = showLeds; FW.playIdx = li; return 0; }});
+    [...CODES[ch]].forEach(el => {
+      steps.push({run:t => element(el, t)});
+      steps.push({run:() => { tone(false); FW.path = FW.pendingPath; FW.anim = null; return unit(); }});
+    });
+    steps.push({run:() => unit() * 2});                 // letter gap = 3 units in total
+  });
+  steps.push({run:() => { FW.playIdx = -1; return unit() * 4; }});
+  steps.push({run:() => { FW.path = ""; FW.playWord = ""; return 0; }});
+  FW.playWord = word; queue(steps, now);
+}
+function commitLetter(now) {
+  const letter = byCode[FW.code] || "?";
+  if (FW.mode === 1 && FW.quiz.target) {
+    const good = letter === FW.quiz.target;
+    FW.quiz.n++; if (good) FW.quiz.ok++;
+    FW.quiz.result = good ? "ok" : "no";
+    FW.path = CODES[FW.quiz.target]; FW.pathLit = true;
+    setFlash(good ? [0,255,40] : [255,20,10], now, 900);
+    FW.quiz.wait = now + 1800;
+  } else {
+    FW.text = (FW.text + letter).slice(-16);
+    setFlash(letter === "?" ? [255,120,0] : [255,255,255], now, 250);
+  }
+  FW.code = ""; FW.spaced = false;
+}
+function quizNext(now) {
+  const t = L[Math.floor(Math.random() * L.length)];
+  FW.quiz.target = t; FW.quiz.result = null; FW.code = ""; FW.path = "";
+  playWord(t, now, false);
+}
+function fwTick(now) {
+  if (!HW.power) return;
+  // keys: read the ADC every 5 ms, two equal reads in a row = stable
+  const k = decode(keysAdc());
+  if (k === FW.raw) FW.rawN++; else { FW.raw = k; FW.rawN = 0; }
+  const prev = FW.key;
+  if (FW.rawN >= 2 && k !== FW.key) FW.key = k;
+  const edge = FW.key !== prev && FW.key !== "none" && FW.key !== "bad" ? FW.key : null;
+  // knobs: MENU (left, POT2) picks the setting, the right knob (POT1) changes it only when it moves
+  const item = Math.min(4, Math.floor(HW.pot[1] * 5));
+  if (item !== FW.item) { FW.item = item; FW.menuUntil = now + 2500; }
+  if (Math.abs(HW.pot[0] - FW.lastVal) > 0.015) {
+    FW.lastVal = HW.pot[0]; FW.menuUntil = now + 2500; const p = HW.pot[0];
+    if (FW.item === 0) { const m = p < 0.5 ? 0 : 1; if (m !== FW.mode) { FW.mode = m; FW.seq = []; FW.busy = false; tone(false); FW.code = ""; FW.path = ""; FW.quiz = {target:null, ok:0, n:0, wait:m ? now + 600 : 0, result:null}; } }
+    if (FW.item === 1) FW.wpm = Math.round(5 + p * 20);
+    if (FW.item === 2) FW.tone = Math.round((400 + p * 800) / 50) * 50;
+    if (FW.item === 3) FW.light = 1 + Math.min(3, Math.floor(p * 4));
+    if (FW.item === 4) FW.neo = Math.min(2, Math.floor(p * 3));
+  }
+  // preset keys
+  if (edge && edge[0] === "P") {
+    const w = B.presets[+edge.slice(1) - 1];
+    tone(false); FW.anim = null; FW.code = "";
+    if (FW.mode === 1 && FW.quiz.target) playWord(FW.quiz.target, now, false); else playWord(w, now);
+  }
+  // DOT / DASH keyer: one element per press, repeats while held
+  const el = FW.key === "DOT" ? "." : FW.key === "DASH" ? "-" : null;
+  if (el && (edge === "DOT" || edge === "DASH") && FW.playWord) { FW.seq = []; FW.busy = false; FW.playWord = ""; FW.playIdx = -1; tone(false); FW.anim = null; FW.path = ""; }
+  if (!FW.busy && el && !FW.playWord && !(FW.mode === 1 && (!FW.quiz.target || FW.quiz.result))) {
+    if (FW.code.length >= 6) { /* wait for the letter to commit */ }
+    else {
+      if (FW.code === "") { FW.path = ""; FW.pathLit = FW.mode === 0; }
+      FW.code += el;
+      queue([{run:t => element(el, t)}, {run:() => { tone(false); FW.path = FW.pendingPath; FW.anim = null; return unit(); }},
+             {run:t => { FW.lastEl = t; return 0; }}], now);
+    }
+  }
+  // sequencer
+  while (FW.busy && now >= FW.seqEnd) {
+    const s = FW.seq.shift();
+    if (!s) { FW.busy = false; break; }
+    FW.seqEnd = now + s.run(now);
+  }
+  // letter and word gaps while keying
+  if (!FW.busy && !el && FW.code && now - FW.lastEl > unit() * 3) commitLetter(now);
+  if (FW.mode === 0 && !FW.busy && !FW.code && !FW.spaced && now - FW.lastEl > unit() * 7) { FW.text = (FW.text + " ").slice(-16); FW.spaced = true; FW.path = ""; }
+  // quiz flow
+  if (FW.mode === 1) {
+    if (FW.quiz.wait && now > FW.quiz.wait && !FW.busy) { FW.quiz.wait = 0; FW.path = ""; quizNext(now); }
+  }
+  // NeoPixels
+  if (FW.flash && now < FW.flash.until) neoAll(FW.flash.rgb); else { FW.flash = null; neoIdle(now); }
+  // what the tree should show: the path in LEARN, only START while a quiz letter is hidden
+  FW.want = (FW.mode === 0 ? FW.pathLit : !!FW.quiz.result) ? pathLeds() : ["START"];
+}
+// charlieplex scan: one LED per slot, the others' lines float
+function fwScanSlot() {
+  for (let i = 0; i < 6; i++) HW.cp[i] = "Z";
+  if (!HW.power || !FW.want.length) return;
+  const n = FW.want[FW.scan++ % FW.want.length];
+  const [a, c] = B.led_pair[n]; HW.cp[a] = "H"; HW.cp[c] = "L";
+}
+
+/* ---------------------------------------------------------------- OLED (firmware draws, panel shows pixels) */
+const oc = document.createElement("canvas"); oc.width = 128; oc.height = 64;
+const ox = oc.getContext("2d", {willReadFrequently:true});
+function txt(s, x, y, size = 8, align = "left") {
+  ox.font = `${size}px "Press Start 2P", monospace`; ox.textAlign = align; ox.textBaseline = "top"; ox.fillText(s, x, y);
+}
+function codeGlyphs(code, x, y, s) {   // dots and dashes as pixel blocks
+  for (const e of code) { const w = e === "." ? s : s * 3; ox.fillRect(x, y, w, s); x += w + s; }
+  return x;
+}
+function fwDraw(now) {
+  ox.fillStyle = "#000"; ox.fillRect(0, 0, 128, 64); ox.fillStyle = "#fff";
+  if (!HW.power) return;
+  const o = O(), age = now - FW.t0;
+  if (age < 1300) {                     // splash: robot head and title
+    ox.fillRect(52, 6, 24, 18); ox.fillStyle = "#000"; ox.fillRect(57, 11, 4, 4); ox.fillRect(67, 11, 4, 4); ox.fillRect(58, 19, 12, 2);
+    ox.fillStyle = "#fff"; ox.fillRect(63, 2, 2, 4); ox.fillRect(62, 0, 4, 2); ox.fillRect(49, 12, 3, 6); ox.fillRect(76, 12, 3, 6);
+    txt("LEARN MORSE", 64, 32, 8, "center"); txt(o.hello, 64, 48, 8, "center"); return;
+  }
+  if (now < FW.menuUntil) {             // settings menu
+    txt("MENU", 0, 0); ox.fillRect(0, 10, 128, 1);
+    const vals = [o.modes[FW.mode], FW.wpm + " WPM", FW.tone + " HZ", "▮".repeat(FW.light).replace(/▮/g, "#"), o.neo[FW.neo]];
+    for (let i = 0; i < 5; i++) {
+      const y = 14 + i * 10;
+      if (i === FW.item) { ox.fillRect(0, y - 1, 128, 10); ox.fillStyle = "#000"; }
+      txt(o.items[i].slice(0, 7), 2, y); txt(String(vals[i]).slice(0, 8), 126, y, 8, "right");
+      ox.fillStyle = "#fff";
+    }
+    return;
+  }
+  if (FW.playWord && FW.mode === 0) {   // playing a preset word
+    txt(o.play, 0, 0); txt(FW.wpm + "W", 128, 0, 8, "right"); ox.fillRect(0, 10, 128, 1);
+    const w = FW.playWord, x0 = 64 - w.length * 8;
+    [...w].forEach((ch, i) => {
+      if (i === FW.playIdx) { ox.fillRect(x0 + i * 16 - 1, 15, 17, 18); ox.fillStyle = "#000"; }
+      txt(ch, x0 + i * 16, 16, 16); ox.fillStyle = "#fff";
+    });
+    if (FW.playIdx >= 0) { const c = CODES[w[FW.playIdx]]; const wd = [...c].reduce((a, e) => a + (e === "." ? 8 : 24), 0) - 4; codeGlyphs(c, 64 - wd / 2, 44, 4); }
+    return;
+  }
+  if (FW.mode === 1) {                  // quiz
+    txt(o.quiz, 0, 0); txt(FW.quiz.ok + "/" + FW.quiz.n, 128, 0, 8, "right"); ox.fillRect(0, 10, 128, 1);
+    if (FW.quiz.result) {
+      txt(FW.quiz.target, 30, 18, 24, "center"); codeGlyphs(CODES[FW.quiz.target], 56, 26, 4);
+      txt(FW.quiz.result === "ok" ? o.ok : o.no, 64, 52, 8, "center");
+    } else {
+      txt("?", 30, 18, 24, "center");
+      if (FW.code) codeGlyphs(FW.code, 56, 26, 4); else txt(o.type, 90, 26, 8, "center");
+    }
+    return;
+  }
+  // learn: code being keyed, the letter it reaches, and the text so far
+  txt(o.learn, 0, 0); txt(FW.wpm + "W", 128, 0, 8, "right"); ox.fillRect(0, 10, 128, 1);
+  if (FW.code) {
+    const n = byCode[FW.code];
+    codeGlyphs(FW.code, 4, 26, 4);
+    txt(n || "?", 112, 16, 24, "center");
+  } else if (FW.text.trim()) {
+    const last = FW.text.trimEnd().slice(-1);
+    txt(last, 112, 16, 24, "center"); if (CODES[last]) codeGlyphs(CODES[last], 4, 26, 4);
+  }
+  ox.fillRect(0, 50, 128, 1); txt(FW.text.slice(-16) + (Math.floor(now / 500) % 2 ? "_" : ""), 0, 54);
+}
+const oledCv = $("oled"), octx = oledCv.getContext("2d");
+const OLED_RGB = [190, 232, 255];
+function oledBlit() {                   // 1-bit: what the SSD1306 would show
+  const src = ox.getImageData(0, 0, 128, 64).data, out = octx.createImageData(128, 64);
+  for (let i = 0; i < 128 * 64; i++) {
+    const on = src[i * 4] > 110; HW.fb[i] = on;
+    out.data[i * 4] = on ? OLED_RGB[0] : 4; out.data[i * 4 + 1] = on ? OLED_RGB[1] : 6; out.data[i * 4 + 2] = on ? OLED_RGB[2] : 10; out.data[i * 4 + 3] = 255;
+  }
+  octx.putImageData(out, 0, 0);
+}
+
+/* ---------------------------------------------------------------- board overlay */
+const ov = $("ov"), S = (tag, attrs, parent = ov) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const g = B.glass;
+Object.assign(oledCv.style, {left:g[0] / 160 * 100 + "%", top:g[1] / 121 * 100 + "%", width:g[2] / 160 * 100 + "%", height:g[3] / 121 * 100 + "%"});
+const defs = S("defs", {});
+for (const [id, c] of [["gG","#7dff6a"],["gR","#ff3b2e"],["gY","#ffe14a"]]) {
+  const r = S("radialGradient", {id}, defs);
+  S("stop", {offset:"0", "stop-color":"#fff", "stop-opacity":"1"}, r);
+  S("stop", {offset:"0.25", "stop-color":c, "stop-opacity":"0.95"}, r);
+  S("stop", {offset:"1", "stop-color":c, "stop-opacity":"0"}, r);
+}
+const neoG = [];
+for (let i = 0; i < 3; i++) { const r = S("radialGradient", {id:"gN" + i}, defs); neoG.push([S("stop", {offset:"0.15"}, r), S("stop", {offset:"1", "stop-opacity":"0"}, r)]); }
+// links
+const linkEls = {};
+for (const n in B.links) {
+  const pts = B.links[n].map(p => p.join(",")).join(" ");
+  const col = CODES[n].endsWith("-") ? "#ff3b2e" : "#7dff6a";
+  linkEls[n] = S("polyline", {points:pts, fill:"none", stroke:col, "stroke-width":"0.55", "stroke-linecap":"round", opacity:"0", style:"filter:drop-shadow(0 0 .6px " + col + ")"});
+}
+for (const n in linkEls) { const e = linkEls[n]; e.len = e.getTotalLength(); e.setAttribute("stroke-dasharray", e.len); }
+// LED glows
+const ledEls = {};
+for (const n in B.leds) {
+  const [x, y] = B.leds[n].at, c = B.leds[n].colour;
+  ledEls[n] = S("circle", {cx:x, cy:y, r:"3.4", fill:`url(#${c === "red" ? "gR" : c === "green" ? "gG" : "gY"})`, opacity:"0", "pointer-events":"none"});
+}
+// NeoPixels (top ring)
+const neoEls = ["D4","D5","D6"].map((d, i) => { const [x, y] = B.neo[d]; return S("circle", {cx:x, cy:y, r:"4.2", fill:`url(#gN${i})`, "pointer-events":"none"}); });
+// buzzer rings
+const [bx, by] = B.buzzer;
+const rings = [0, 1, 2].map(() => S("circle", {cx:bx, cy:by, r:"6", fill:"none", stroke:"#ffe600", "stroke-width":"0.35", opacity:"0", "pointer-events":"none"}));
+// keys
+const keyEls = {};
+for (const k in B.keys) {
+  const [x, y] = B.keys[k];
+  const e = S("circle", {cx:x, cy:y, r:"6.6", class:"hit", tabindex:"0", role:"button", "aria-label":k === "DOT" ? "DOT" : k === "DASH" ? "DASH" : B.presets[+k.slice(1) - 1]});
+  keyEls[k] = e;
+  e.addEventListener("pointerdown", ev => { ev.preventDefault(); e.setPointerCapture(ev.pointerId); press(k, true); });
+  const up = () => press(k, false);
+  e.addEventListener("pointerup", up); e.addEventListener("pointercancel", up); e.addEventListener("lostpointercapture", up);
+  e.addEventListener("keydown", ev => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) { ev.preventDefault(); press(k, true); } });
+  e.addEventListener("keyup", ev => { if (ev.key === " " || ev.key === "Enter") press(k, false); });
+}
+// knobs: drag up/down or wheel
+const knobEls = B.knobs.map(([x, y], i) => {
+  const grp = S("g", {});
+  const hit = S("circle", {cx:x, cy:y, r:"7", class:"hit", tabindex:"0", role:"slider", "aria-label":i ? "MENU" : "VALUE", "aria-valuemin":"0", "aria-valuemax":"100"}, grp);
+  S("circle", {cx:x, cy:y, r:"3.1", fill:"#cfcfcf", stroke:"#777", "stroke-width":"0.3", "pointer-events":"none"}, grp);
+  const ind = S("line", {x1:x, y1:y, x2:x, y2:y - 2.8, stroke:"#222", "stroke-width":"0.6", "stroke-linecap":"round", "pointer-events":"none"}, grp);
+  let start = null;
+  hit.addEventListener("pointerdown", ev => { ev.preventDefault(); hit.setPointerCapture(ev.pointerId); start = {y:ev.clientY, x:ev.clientX, p:HW.pot[i]}; });
+  hit.addEventListener("pointermove", ev => { if (!start) return; setPot(i, start.p + ((start.y - ev.clientY) + (ev.clientX - start.x)) / 200); });
+  hit.addEventListener("pointerup", () => start = null);
+  hit.addEventListener("wheel", ev => { ev.preventDefault(); setPot(i, HW.pot[i] - Math.sign(ev.deltaY) * 0.03); }, {passive:false});
+  hit.addEventListener("keydown", ev => { const d = {ArrowUp:.03, ArrowRight:.03, ArrowDown:-.03, ArrowLeft:-.03}[ev.key]; if (d) { ev.preventDefault(); setPot(i, HW.pot[i] + d); } });
+  return {ind, x, y, hit};
+});
+function setPot(i, p) { HW.pot[i] = Math.max(0, Math.min(1, p)); drawKnobs(); }
+function drawKnobs() {
+  knobEls.forEach((k, i) => { k.ind.setAttribute("transform", `rotate(${-135 + 270 * HW.pot[i]} ${k.x} ${k.y})`); k.hit.setAttribute("aria-valuenow", Math.round(HW.pot[i] * 100)); });
+}
+// power switch and USB on the board
+for (const [id, at] of [["pwr", B.power_switch], ["usb", B.usb]]) {
+  const e = S("rect", {x:at[0] - 4.5, y:at[1] - 4.5, width:9, height:9, rx:1, class:"hit", tabindex:"0", role:"button", "aria-label":id});
+  e.addEventListener("click", () => $(id).click());
+}
+
+/* ---------------------------------------------------------------- audio */
+let ac = null, osc = null, gain = null, sound = true, boot = 0;
+function audio() {
+  if (ac) return;
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    osc = ac.createOscillator(); gain = ac.createGain(); osc.type = "square"; gain.gain.value = 0;
+    osc.connect(gain).connect(ac.destination); osc.start();
+  } catch (e) { ac = null; }
+}
+document.addEventListener("pointerdown", audio, {capture:true});
+document.addEventListener("keydown", audio, {capture:true});
+function soundOut(now) {
+  if (!ac) return;
+  let on = HW.buzz.on, hz = HW.buzz.hz;
+  if (HW.power && now - boot < 140) { on = true; hz = 300 + Math.random() * 2400; }   // UART TX on GPIO21 at boot
+  osc.frequency.setTargetAtTime(hz || 440, ac.currentTime, 0.002);
+  gain.gain.setTargetAtTime(on && sound ? 0.06 : 0, ac.currentTime, 0.004);
+}
+
+/* ---------------------------------------------------------------- inputs */
+function press(k, down) {
+  if (down) HW.keys.add(k); else HW.keys.delete(k);
+  keyEls[k].classList.toggle("down", down);
+}
+const KB = {".":"DOT", j:"DOT", J:"DOT", "-":"DASH", k:"DASH", K:"DASH"};
+for (let i = 1; i <= 8; i++) KB[String(i)] = "P" + i;
+addEventListener("keydown", ev => { const k = KB[ev.key]; if (k && !ev.repeat && !(ev.target.closest && ev.target.closest(".hit"))) { press(k, true); ev.preventDefault(); } });
+addEventListener("keyup", ev => { const k = KB[ev.key]; if (k) press(k, false); });
+function powerUpdate(now) {
+  const on = HW.batt || HW.usb;
+  if (on && !HW.power) { HW.power = true; boot = now; fwReset(now); flashWarn(T[lang].boot, 5000); }
+  if (!on && HW.power) { HW.power = false; tone(false); HW.keys.clear(); for (let i = 0; i < 6; i++) HW.cp[i] = "Z"; neoAll([0,0,0]); }
+  labels();
+}
+$("pwr").onclick = () => { HW.batt = !HW.batt; powerUpdate(performance.now()); };
+$("usb").onclick = () => { HW.usb = !HW.usb; powerUpdate(performance.now()); };
+$("snd").onclick = () => { sound = !sound; labels(); };
+let anim = true; $("lnk").onclick = () => { anim = !anim; labels(); };
+
+/* ---------------------------------------------------------------- language */
+let warnUntil = 0;
+function flashWarn(s, ms) { $("warn").textContent = s; warnUntil = performance.now() + ms; }
+function labels() {
+  const t = T[lang];
+  $("pwr").textContent = t.pwr[+HW.batt]; $("pwr").setAttribute("aria-pressed", HW.batt);
+  $("usb").textContent = t.usb[+HW.usb]; $("usb").setAttribute("aria-pressed", HW.usb);
+  $("snd").textContent = t.snd[+sound]; $("snd").setAttribute("aria-pressed", sound);
+  $("lnk").textContent = t.lnk[+anim]; $("lnk").setAttribute("aria-pressed", anim);
+}
+function setLang(l) {
+  lang = l; const t = T[l];
+  document.documentElement.lang = l; document.documentElement.dir = t.dir;
+  for (const [id, key] of [["t-title","title"],["t-meas","meas"],["t-key","key"],["t-buz","buz"],["t-lit","lit"],["t-cp","cp"],["t-cpnote","cpnote"],["t-use","use"],["t-backh","backh"],["t-backn","backn"],["t-foot","foot"]]) $(id).textContent = t[key];
+  $("t-uselist").innerHTML = t.list.map(s => "<li>" + s + "</li>").join("");   // fixed strings from this file
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lm-lang", l); } catch (e) {}
+  labels();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+/* ---------------------------------------------------------------- loops */
+setInterval(() => { const now = performance.now(); fwTick(now); soundOut(now); }, 5);
+const acc = {}; let slots = 0, cpShow = HW.cp.slice(), lastMeas = 0;
+function frame(now) {
+  // 24 scan slots per frame; brightness = share of slots a LED is lit x PWM duty
+  for (const n in B.leds) acc[n] = 0; slots = 0;
+  for (let s = 0; s < 24; s++) { fwScanSlot(); for (const n of litLeds()) acc[n]++; slots++; if (s === 7) cpShow = HW.cp.slice(); }
+  const duty = HW.power ? FW.light / 4 : 0;
+  let lit = 0;
+  for (const n in ledEls) { const d = acc[n] / slots * duty; if (d > 0) lit++; ledEls[n].setAttribute("opacity", d ? Math.min(1, 0.35 + Math.sqrt(d) * 0.9).toFixed(2) : "0"); }
+  // links: animate the one being sent, keep the path behind it
+  const path = HW.power ? FW.want : [];
+  for (const n in linkEls) {
+    const e = linkEls[n]; let o = 0, off = 0;
+    if (anim && path.includes(n) && n !== "START") o = 0.9;
+    if (anim && HW.power && FW.anim && FW.anim.child === n && FW.mode === 0) {
+      const p = Math.min(1, (now - FW.anim.t0) / FW.anim.d); o = 0.95; off = e.len * (1 - p);
+    }
+    e.setAttribute("opacity", o); e.setAttribute("stroke-dashoffset", off);
+  }
+  // NeoPixels: top ring on the board, bottom ring as glow under it
+  const dim = c => c.map(v => Math.round(v));
+  neoEls.forEach((e, i) => {
+    const [r, gg, b] = dim(HW.neo[i]), on = r + gg + b > 6, col = `rgb(${r},${gg},${b})`;
+    neoG[i][0].setAttribute("stop-color", col); neoG[i][1].setAttribute("stop-color", col); e.setAttribute("opacity", on ? 1 : 0);
+  });
+  const bk = HW.neo.slice(3).map(dim);
+  bk.forEach((c, i) => $("b" + i).style.background = `rgb(${c.join(",")})`);
+  const avg = [0, 1, 2].map(j => Math.round((bk[0][j] + bk[1][j] + bk[2][j]) / 3));
+  $("stage").style.boxShadow = avg.some(v => v > 6) ? `0 10px 50px 6px rgba(${avg.join(",")},.75)` : "none";
+  // buzzer
+  rings.forEach((r, i) => {
+    if (HW.power && HW.buzz.on) { const ph = ((now / 400) + i / 3) % 1; r.setAttribute("r", 6 + ph * 5); r.setAttribute("opacity", (1 - ph) * 0.9); }
+    else r.setAttribute("opacity", 0);
+  });
+  // OLED
+  fwDraw(now); oledBlit();
+  // measurements, 10 per second
+  if (now - lastMeas > 100) {
+    lastMeas = now; const t = T[lang];
+    const mv = HW.power ? keysAdc() : 0, d = HW.power ? decode(mv) : null;
+    $("m-adc").textContent = HW.power ? Math.round(mv) + " mV" : "—";
+    $("m-key").textContent = !HW.power ? "—" : d === "none" ? t.none : d === "bad" ? t.bad : d[0] === "P" ? d + " " + B.presets[+d.slice(1) - 1] : d;
+    $("m-p1").textContent = HW.power ? Math.round(potAdc(0)) + " mV" : "—";
+    $("m-p2").textContent = HW.power ? Math.round(potAdc(1)) + " mV" : "—";
+    $("m-buz").textContent = HW.power && HW.buzz.on ? HW.buzz.hz + " Hz" : t.off;
+    $("m-lit").textContent = HW.power ? lit + (lit ? " (1/" + lit + ")" : "") : "—";
+    $("m-cp").innerHTML = cpShow.map((s, i) => `<span class="${s}">CP${i} ${s}</span>`).join("");
+    if (HW.power && d === "bad" && HW.keys.size > 1) flashWarn(t.two, 2500);
+    if (now > warnUntil) $("warn").textContent = "";
+  }
+  requestAnimationFrame(frame);
+}
+let saved = "fr"; try { saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lm-lang") || "fr"; } catch (e) {}
+setLang(T[saved] ? saved : "fr");
+drawKnobs();
+fwReset(performance.now());
+(document.fonts ? document.fonts.load('8px "Press Start 2P"') : Promise.resolve()).finally(() => requestAnimationFrame(frame));
+}
+</script>
+</body>
+</html>

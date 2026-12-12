@@ -1,0 +1,11 @@
+# KiCad local / generated
+*-backups/
+fp-info-cache
+*.kicad_prl
+*.lck
+_autosave-*
+# working files (backups, reports, routing exchange)
+v1/checks/
+# temporary render audio
+*.wav
+__pycache__/

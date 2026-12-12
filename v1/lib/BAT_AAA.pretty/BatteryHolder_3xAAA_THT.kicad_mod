@@ -1,0 +1,204 @@
+(footprint "BatteryHolder_3xAAA_THT"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "3xAAA battery holder, cells in series, 4.5 V nominal, through-hole, 52.63x37.5mm. Pad 1 +, pad 2 -. Based on Keystone 2479 (KiCad official dimensions)")
+	(tags "battery holder AAA 3xAAA series THT")
+	(property "Reference" "REF**"
+		(at 23.725 -8.5 0)
+		(layer "F.SilkS")
+		(uuid "571e1e2e-54da-4e77-8c36-c4f4ee213d88")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "BatteryHolder_3xAAA_THT"
+		(at 23.725 32 0)
+		(layer "F.Fab")
+		(uuid "d5d96e0d-2e1f-4d06-a2ea-0f51018bfad0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "daef2fdb-0e1f-447b-8a6f-e7ebe8520112")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07fa5f92-5407-44e5-84d9-e0946b0633ff")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.99 -1.5)
+		(end -3.99 1.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "332c1f36-a3b0-42f5-bf67-82b2bba516e5")
+	)
+	(fp_rect
+		(start -2.7 -7.11)
+		(end 50.15 30.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "229de9b0-97f6-42d2-8eb6-6823baddfde1")
+	)
+	(fp_rect
+		(start -3.09 -7.5)
+		(end 50.54 31)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ef4b5025-9b21-4f3c-a064-ac676dc491b9")
+	)
+	(fp_line
+		(start -0.59 5.875)
+		(end 48.04 5.875)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "fdcac649-1882-4b0c-b780-191e2a240361")
+	)
+	(fp_line
+		(start -0.59 17.625)
+		(end 48.04 17.625)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "9322bd77-a803-44e1-9614-ba4f7d21013b")
+	)
+	(fp_rect
+		(start -2.59 -7)
+		(end 50.04 30.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "be16879c-46e8-4b47-a81f-ba9b6c3cfccf")
+	)
+	(fp_text user "3xAAA"
+		(at 23.725 27.5 0)
+		(layer "F.SilkS")
+		(uuid "126310c8-0671-483a-a1ac-29d4405fc61e")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.2)
+			)
+		)
+	)
+	(fp_text user "-"
+		(at 3.5 12.7 0)
+		(layer "F.SilkS")
+		(uuid "7270f00f-7b3b-4cc3-9961-f6b33a376e01")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at 3.5 0 0)
+		(layer "F.SilkS")
+		(uuid "bfc52912-a533-4be5-9cc8-7c1a7bcce871")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 23.725 11.75 0)
+		(layer "F.Fab")
+		(uuid "4847e825-6d6e-4768-b5f5-5a9dbbda2a6f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 23.72 0)
+		(size 3.45 3.45)
+		(drill 3.45)
+		(layers "*.Cu" "*.Mask")
+		(uuid "fc481d5c-0cbc-4054-934c-86251107c499")
+	)
+	(pad "" np_thru_hole circle
+		(at 23.72 23.5)
+		(size 3.45 3.45)
+		(drill 3.45)
+		(layers "*.Cu" "*.Mask")
+		(uuid "b1b550a0-89dc-4ea2-a9d9-eb1c83cdf271")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 3 3)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cf13915e-326c-4d8f-b600-10544dab46a7")
+	)
+	(pad "2" thru_hole circle
+		(at 0 12.7)
+		(size 3 3)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a1d14930-a19b-4a55-a985-c824b6427bde")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/BAT_AAA.3dshapes/BatteryHolder_3xAAA_THT.step"
+		(offset
+			(xyz 0 -23.5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

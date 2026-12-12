@@ -1,0 +1,450 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier : Learn Morse, la carte qui apprend le code Morse (FR)</title><style>body{font-family:system-ui,sans-serif;margin:0;line-height:1.55;color:#222;background:#eef0f2}
+main{max-width:960px;margin:0 auto;padding:1em 1em 3em}
+.brand{position:sticky;top:0;z-index:10;background:#eef0f2;border-bottom:2px solid #d3d8dd}
+.brand div{max-width:960px;margin:0 auto;padding:8px 1em;display:flex;align-items:center;gap:12px}
+.brand img{height:40px;width:auto}.brand b{font-size:24px;letter-spacing:.04em}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #d3d8dd;padding-bottom:.2em;margin-top:1.6em;scroll-margin-top:70px}
+table{border-collapse:collapse;margin:.6em 0;background:#fff}td,th{border:1px solid #cdd2d7;padding:.3em .6em;vertical-align:top}th{background:#e4e7ea;text-align:left}
+code{background:#e4e7ea;padding:0 .25em;border-radius:3px}blockquote{border-left:4px solid #ffe600;margin:1em 0;padding:.2em 1em;background:#fff}
+a{color:#185fa5}img{max-width:100%}
+@media print{.brand{position:static}}</style></head><body><header class="brand"><div><img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b></div></header><main><h1>Atelier : Learn Morse, la carte qui apprend le code Morse (FR)</h1>
+<p>Un atelier en 2 séances, <strong>entièrement sur le simulateur</strong> : pas de carte à souder. Les élèves
+découvrent le Morse, puis comprennent <strong>comment une seule petite puce pilote 27 LED et lit 10 touches</strong>.</p>
+<blockquote>
+<p><strong>Où en est la carte.</strong> Le circuit KiCad (<code>learn_morse.kicad_pcb</code>) est <strong>routé</strong> et passe toutes les
+vérifications (DRC sans erreur ni avertissement, conforme au schéma). Il n'est ni commandé ni testé,
+et le <strong>firmware n'est pas encore écrit</strong>. Le simulateur (<code>simulator/index.html</code>) reproduit la carte
+pièce par pièce, à partir du fichier KiCad.</p>
+</blockquote>
+<h2>1. Le cadre (valeurs par défaut, à ajuster)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td>Collège et lycée, 11 à 16 ans (technologie, NSI, physique, club robotique, fablab)</td>
+</tr>
+<tr>
+<td>Groupe</td>
+<td>12 élèves en <strong>6 binômes</strong>, un ordinateur ou une tablette par binôme</td>
+</tr>
+<tr>
+<td>Encadrement</td>
+<td>1 animateur (+ 1 adulte au-delà de 12 élèves)</td>
+</tr>
+<tr>
+<td>Durée</td>
+<td>2 séances de 1 h 30 (ou une demi-journée)</td>
+</tr>
+<tr>
+<td>Prérequis</td>
+<td>Aucun. Un navigateur web récent, sans installation</td>
+</tr>
+<tr>
+<td>Ce qu'on retient</td>
+<td>Le code Morse ; le <strong>charlieplexing</strong> ; lire <strong>plusieurs touches sur une seule entrée analogique</strong> ; lire un schéma simple</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Ce qu'il y a sur la carte</h2>
+<table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Pièces</th>
+<th>Ce qu'on apprend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cerveau</td>
+<td>ESP32-C3 SuperMini (Wi-Fi, Bluetooth, 13 broches utiles)</td>
+<td>Un microcontrôleur a <strong>peu de broches</strong> : il faut ruser</td>
+</tr>
+<tr>
+<td>Arbre Morse</td>
+<td><strong>27 LED de 3 mm</strong> (14 vertes = point, 12 rouges = trait, 1 jaune = départ) sur <strong>6 broches</strong></td>
+<td>Le <strong>charlieplexing</strong> (§ 6)</td>
+</tr>
+<tr>
+<td>Touches</td>
+<td><strong>10 touches 12 × 12</strong> (8 mots + POINT + TRAIT) sur <strong>1 seule broche</strong></td>
+<td>Le <strong>pont diviseur</strong> et l'<strong>ADC</strong> (§ 7)</td>
+</tr>
+<tr>
+<td>Écran</td>
+<td>OLED 128 × 64, bus <strong>I2C</strong> (2 fils : SDA, SCL), résistances de tirage 4,7 kΩ</td>
+<td>Un bus : plusieurs fils partagés, des adresses</td>
+</tr>
+<tr>
+<td>Réglages</td>
+<td>2 potentiomètres RK09K sur 2 entrées analogiques (menu, valeur)</td>
+<td>Une tension qui varie avec un angle</td>
+</tr>
+<tr>
+<td>Son</td>
+<td>Buzzer passif piloté par un <strong>transistor MOSFET</strong> AO3400A, diode de roue libre</td>
+<td>La broche commande, le transistor fournit le courant ; la <strong>fréquence</strong> fait la note</td>
+</tr>
+<tr>
+<td>Lumière</td>
+<td>6 <strong>NeoPixels</strong> XL-5050RGBC-2812B (3 dessus, 3 dessous) sur 1 fil de données</td>
+<td>Des LED « intelligentes » en chaîne, chacune a son adresse dans la chaîne</td>
+</tr>
+<tr>
+<td>Énergie</td>
+<td><strong>USB-C</strong> ou <strong>3 piles AAA</strong>, deux diodes Schottky SS14, interrupteur ON/OFF</td>
+<td>Deux sources qui ne se gênent pas (« OU » de diodes)</td>
+</tr>
+<tr>
+<td>Antenne</td>
+<td>Zone sans cuivre sous l'antenne de l'ESP32-C3</td>
+<td>Le métal près d'une antenne réduit la portée</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Ce qui est fait avant l'atelier (par l'animateur)</h2>
+<ul>
+<li>Ouvrir le simulateur sur chaque poste et vérifier le son (casque ou haut-parleur).</li>
+<li>Ouvrir aussi la page <strong>atelier enfants</strong> (<code>docs/atelier_enfants_fr.html</code>, versions EN et AR) : elle
+  guide les élèves mission par mission, avec le simulateur intégré.</li>
+<li>Préparer la <strong>vidéo teaser</strong> (<code>media/index.html</code>) pour l'accueil.</li>
+<li>Imprimer les fiches avec le <strong>logo WORKSHOP DIY en haut</strong> (§ 10).</li>
+</ul>
+<h2>4. Ce qu'on regarde sur le rendu de la carte</h2>
+<p>Sur le rendu (<code>preview/front_3d.png</code>) ou dans le simulateur, repérer :</p>
+<table>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Où</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L'arbre Morse : 14 LED vertes, 12 rouges, 1 jaune</td>
+<td>moitié gauche</td>
+</tr>
+<tr>
+<td>POINT (vert) et TRAIT (rouge), le logo WORKSHOP DIY</td>
+<td>sous l'arbre</td>
+</tr>
+<tr>
+<td>Le nom LEARN MORSE, la version et la date</td>
+<td>en bas à gauche, et au dos</td>
+</tr>
+<tr>
+<td>Les 8 touches des mots, avec leur code Morse</td>
+<td>moitié droite</td>
+</tr>
+<tr>
+<td>L'écran, les 2 boutons tournants, le buzzer</td>
+<td>en haut à droite</td>
+</tr>
+<tr>
+<td>L'ESP32-C3, l'USB-C, l'interrupteur, les 3 piles</td>
+<td>en bas à droite</td>
+</tr>
+<tr>
+<td>Les pistes de cuivre et les plans de masse</td>
+<td>partout (<code>preview/routing.svg</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Bonnes pratiques</h2>
+<ul>
+<li>Le son des bips peut être fort : régler le volume avant de commencer.</li>
+<li>Pauses écran régulières (toutes les 30 minutes, regarder au loin).</li>
+<li>Ne pas installer de logiciel : tout marche dans le navigateur.</li>
+</ul>
+<h2>6. Notion clé n° 1 : le charlieplexing (27 LED sur 6 fils)</h2>
+<p><strong>Le problème.</strong> Une LED par broche, il faudrait 27 broches. L'ESP32-C3 n'en a que 13 de libres.</p>
+<p><strong>L'idée.</strong> Une broche peut prendre <strong>3 états</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Ce que fait la broche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H</strong></td>
+<td>sortie à 3,3 V</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>sortie à 0 V</td>
+</tr>
+<tr>
+<td><strong>Z</strong></td>
+<td>entrée : elle « flotte », elle ne fournit ni ne prend de courant</td>
+</tr>
+</tbody>
+</table>
+<p>On met <strong>une LED entre chaque paire de fils</strong>, dans les deux sens. Avec 6 fils : 6 × 5 = <strong>30 places</strong>,
+on en utilise 27. Pour allumer une LED : <strong>H sur son anode, L sur sa cathode, tous les autres en Z</strong>.</p>
+<p><strong>Le piège.</strong> On ne peut allumer <strong>qu'une LED à la fois</strong>. Pour afficher un chemin (START → T → N → K),
+le programme allume chaque LED à tour de rôle, très vite (plus de 100 fois par seconde) : l'œil voit
+tout le chemin. Plus il y a de LED dans le chemin, plus chacune est un peu moins lumineuse.</p>
+<p><strong>Activité (simulateur, 20 min).</strong>
+1. Allumer la carte, taper K (trait, point, trait). Regarder le panneau « Lignes charlieplex » : un seul
+   H et un seul L à la fois.
+2. Retrouver dans le tableau de la carte (<code>firmware/learn_morse/pins_presets.h</code>, <code>LED_PAIR</code>) quelle
+   paire de fils allume la lettre E. Vérifier sur le simulateur.
+3. Question : avec 7 fils, combien de LED ? (7 × 6 = 42.) Avec 13 fils ? (156.)
+4. Pour les plus grands : pourquoi une LED rouge <strong>et</strong> une LED verte en série (via un troisième fil) ne
+   s'allument-elles pas ? (1,8 V + 2,1 V = 3,9 V &gt; 3,3 V : il n'y a pas « d'allumage fantôme ».)</p>
+<h2>7. Notion clé n° 2 : 10 touches sur une seule broche (le pont diviseur et l'ADC)</h2>
+<p><strong>Le problème.</strong> 10 touches, 10 broches ? Il n'en reste pas assez.</p>
+<p><strong>L'idée.</strong> Une chaîne de <strong>13 résistances de 1 kΩ</strong> entre 0 V et 3,3 V forme une « échelle » de
+tensions. Chaque touche relie <strong>un barreau</strong> de l'échelle à la même broche <strong>GPIO0</strong>. Une résistance de
+100 kΩ tire la broche à 3,3 V quand rien n'est appuyé. L'<strong>ADC</strong> (convertisseur analogique-numérique)
+mesure la tension et le programme en déduit la touche.</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Tension lue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 GO</td>
+<td>0,00 V</td>
+</tr>
+<tr>
+<td>2 BACK</td>
+<td>0,28 V</td>
+</tr>
+<tr>
+<td>3 LEFT</td>
+<td>0,55 V</td>
+</tr>
+<tr>
+<td>4 RIGHT</td>
+<td>0,82 V</td>
+</tr>
+<tr>
+<td>5 STOP</td>
+<td>1,08 V</td>
+</tr>
+<tr>
+<td>6 FAST</td>
+<td>1,33 V</td>
+</tr>
+<tr>
+<td>7 SLOW</td>
+<td>1,58 V</td>
+</tr>
+<tr>
+<td>8 SOS</td>
+<td>1,83 V</td>
+</tr>
+<tr>
+<td>POINT</td>
+<td>2,07 V</td>
+</tr>
+<tr>
+<td>TRAIT</td>
+<td>2,31 V</td>
+</tr>
+<tr>
+<td>aucune</td>
+<td>3,3 V (l'ADC sature vers 2,5 V)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pourquoi toutes les résistances ont la même valeur ?</strong> La tension d'un barreau dépend seulement du
+<strong>nombre</strong> de résistances en dessous : 3,3 V × k / 13. Si toutes varient de 1 % ensemble, les rapports
+restent justes.</p>
+<p><strong>Le piège.</strong> Deux touches en même temps ? POINT + TRAIT donne environ <strong>2,23 V</strong>, entre les deux
+niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulement si elle est à moins de
+60 mV d'un niveau connu ; sinon il l'ignore. Le simulateur l'affiche : « niveau rejeté ».</p>
+<p><strong>Activité (simulateur + calcul, 25 min).</strong>
+1. Appuyer sur chaque touche et noter la tension (panneau « Mesures »).
+2. Calculer à la main la tension de la touche 3 sans la résistance de 100 kΩ : 3,3 × 2 / 13 = 0,51 V.
+   Pourquoi le simulateur affiche-t-il 0,55 V ? (La 100 kΩ remonte un peu la tension.)
+3. Appuyer sur deux touches ensemble (deux doigts sur l'écran tactile, ou deux touches du clavier).
+4. Pour les plus grands : combien de touches pourrait-on mettre avant que deux niveaux soient trop
+   proches pour l'ADC ?</p>
+<h2>7 bis. Les autres astuces de la carte (5 minutes chacune)</h2>
+<table>
+<thead>
+<tr>
+<th>Astuce</th>
+<th>Ce qu'il faut comprendre</th>
+<th>Petite activité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deux sources d'énergie</strong></td>
+<td>USB-C et piles passent chacune par une diode SS14 vers le 5 V. Une diode ne laisse passer le courant que dans un sens : l'USB ne peut pas « recharger » les piles AAA (ce qui serait dangereux), et les piles ne remontent pas dans le câble USB</td>
+<td>Au multimètre : mesurer le 5 V avec l'USB seul, les piles seules, les deux. Pourquoi un peu moins de 5 V ? (La diode « mange » environ 0,3 V)</td>
+</tr>
+<tr>
+<td><strong>Potentiomètres limités à 2,5 V</strong></td>
+<td>L'ADC de l'ESP32-C3 ne mesure pas au-delà d'environ 2,5 V. Une résistance de 3,3 kΩ au-dessus de chaque potentiomètre de 10 kΩ limite le haut de la course à 3,3 × 10 / 13,3 = 2,48 V</td>
+<td>Simulateur : tourner un bouton à fond et lire POT1 ou POT2 dans les mesures</td>
+</tr>
+<tr>
+<td><strong>Le transistor du buzzer</strong></td>
+<td>Une broche donne quelques milliampères ; le buzzer en veut plus. Le MOSFET AO3400A sert d'interrupteur commandé : la broche ouvre et ferme le transistor, le courant vient du 5 V. La diode protège le transistor quand le buzzer (une bobine) se coupe</td>
+<td>Changer la note dans le menu (TON) et l'écouter : la note, c'est la fréquence à laquelle le transistor s'ouvre et se ferme</td>
+</tr>
+<tr>
+<td><strong>Le bus I2C de l'écran</strong></td>
+<td>2 fils (SDA données, SCL horloge) partagés par tous les appareils I2C, chacun a une adresse (l'écran : 0x3C). Les fils ne sont jamais poussés à 3,3 V : ce sont les résistances de 4,7 kΩ qui les remontent</td>
+<td>Trouver sur la carte les deux résistances de tirage de 4,7 kΩ près de l'écran</td>
+</tr>
+<tr>
+<td><strong>Les NeoPixels en chaîne</strong></td>
+<td>Un seul fil de données : la première LED garde sa couleur et passe la suite à la suivante</td>
+<td>Menu NEO : COULEUR, BLEU, ETEINT ; les 3 du dessous éclairent la table</td>
+</tr>
+<tr>
+<td><strong>Le petit bruit au démarrage</strong></td>
+<td>GPIO21 pilote le buzzer, mais au démarrage l'ESP32-C3 s'en sert pour envoyer des messages série : le buzzer grésille un instant. GPIO2 a besoin d'une résistance de tirage de 10 kΩ, sinon la puce peut démarrer dans le mauvais mode</td>
+<td>L'entendre sur le simulateur en allumant la carte ; discuter : comment l'éviter ? (changer de broche)</td>
+</tr>
+<tr>
+<td><strong>L'antenne</strong></td>
+<td>L'ESP32-C3 a une antenne Wi-Fi gravée. Du cuivre ou des piles juste à côté la « désaccordent » : on a laissé une zone sans cuivre dessous</td>
+<td>Repérer la zone vide autour de l'antenne sur le rendu de la carte</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Déroulé</h2>
+<h3>Séance 1 : « Le Morse » (1 h 30, simulateur)</h3>
+<table>
+<thead>
+<tr>
+<th>Durée</th>
+<th>Étape</th>
+<th>Ce que font les élèves</th>
+<th>Point de contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 min</td>
+<td>Accueil</td>
+<td>Teaser vidéo ; qu'est-ce que le Morse, à quoi il a servi (télégraphe, radio, SOS)</td>
+<td></td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>L'arbre</td>
+<td>Sur le simulateur : LED verte = point, LED rouge = trait ; chaque lettre se trouve au bout de son chemin. Jouer les 8 mots</td>
+<td>Chacun explique le chemin de S et de O</td>
+</tr>
+<tr>
+<td>30 min</td>
+<td>Apprendre</td>
+<td>Mode APPRENDRE : taper son prénom avec POINT et TRAIT</td>
+<td>Le prénom s'affiche sur l'écran</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>Quiz</td>
+<td>Mode QUIZ (bouton MENU) : 10 lettres, noter le score</td>
+<td>Score noté</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td>Bilan</td>
+<td>Une lettre facile, une lettre difficile, pourquoi</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Séance 2 : « Dans la carte » (1 h 30, simulateur)</h3>
+<table>
+<thead>
+<tr>
+<th>Durée</th>
+<th>Étape</th>
+<th>Ce que font les élèves</th>
+<th>Point de contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 min</td>
+<td>Lire la carte</td>
+<td>Repérer les blocs du § 4 : cerveau, arbre, touches, écran, son, énergie</td>
+<td>Chaque binôme trouve 6 blocs</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td>Charlieplexing</td>
+<td>Activité du § 6</td>
+<td>Question 3 juste</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td>Touches sur l'ADC</td>
+<td>Activité du § 7</td>
+<td>Tableau des tensions rempli</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Défi final</td>
+<td>Envoyer un message en Morse à l'autre binôme, qui le décode <strong>à l'oreille</strong></td>
+<td>Message décodé</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td>Bilan</td>
+<td>Les défis cochés sur la page atelier enfants</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>9. Pour aller plus loin, selon le niveau (quand le firmware existera)</h2>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11–13 ans</td>
+<td>Changer un mot des touches (« GO » devient son prénom), la vitesse, la note du buzzer, la couleur des NeoPixels</td>
+</tr>
+<tr>
+<td>13–15 ans</td>
+<td>Ajouter un mode « message secret » ; faire clignoter les NeoPixels en vert pour un point, en rouge pour un trait</td>
+</tr>
+<tr>
+<td>15 ans et plus</td>
+<td>Lire le balayage charlieplex dans le code ; changer le seuil des touches et tester deux touches ensemble ; envoyer le message en Bluetooth ou Wi-Fi à un autre ESP32 (ou au robot 4WD : GO, STOP, LEFT, RIGHT)</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Documents à imprimer (logo en haut)</h2>
+<ol>
+<li><strong>Fiche sécurité</strong> (affichée à chaque poste)</li>
+<li><strong>L'arbre Morse</strong> (rendu de la carte, en A4)</li>
+<li><strong>Fiche charlieplexing</strong> : les 6 fils, le tableau H / L / Z, les questions du § 6</li>
+<li><strong>Fiche touches</strong> : l'échelle de résistances et le tableau des tensions du § 7</li>
+<li><strong>Fiche quiz</strong> : 10 lettres et le score</li>
+<li><strong>Diplôme « Je parle Morse »</strong></li>
+</ol>
+<h2>11. Points à décider</h2>
+<ul>
+<li>Âge exact et nombre d'élèves.</li>
+<li>Fabriquer ou non des cartes pour une suite de l'atelier : assemblage CMS chez JLCPCB recommandé.</li>
+<li>Programmation en blocs ou en code Arduino ; le firmware est à écrire, à partir de la logique validée
+  dans le simulateur.</li>
+<li>Les NeoPixels 5050 ont une empreinte « soudure à la main », et 3 d'entre elles sont <strong>sous la carte</strong> :
+  pour une fabrication, assemblage des deux faces chez JLCPCB (plus cher), ou soudure à la main.</li>
+</ul></main></body></html>

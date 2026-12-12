@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Morse: the workshop</title>
+<meta name="claude:search" content="Interactive workshop page for children about a Morse code learning circuit board. Kids click letters on an animated Morse tree, discover how 6 wires light 27 LEDs (charlieplexing) with a speed slider, and how 10 buttons share one analog pin through a resistor ladder and a voltmeter. Also shows diodes, the buzzer transistor, NeoPixels, I2C, the embedded board simulator and challenges, guided by a robot mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#eef0f2,#eef0f2);--ink:light-dark(#1b1f24,#f1efe6);--mute:light-dark(#5a5f66,#a9adb2);--card:light-dark(#ffffff,#1f2528);--line:light-dark(#d3d8dd,#d3d8dd);--pcb:#1f5136;--pcb2:#174029;--yel:#ffd400;--red:#ff4136;--grn:#3ddc5a;--blu:#2f7fe0;--nav:#16233a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,46px)}h3{font-size:22px}
+p{margin:.4em 0 .8em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1240px;margin:0 auto}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:6px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line)}
+/* brand bar: logo + project name, always visible */
+.brand{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.brand .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-block:6px}
+.brand img{height:40px;width:auto}
+.brand b{font-size:clamp(20px,3vw,28px);letter-spacing:.04em}
+.brand .sub{color:var(--mute);font-weight:600;flex:1}
+@media(max-width:520px){.brand .sub{display:none}.brand b{flex:1}}
+@media(min-width:900px){nav.scroll{position:sticky;top:62px;z-index:5;background:var(--bg)}}
+html{scroll-padding-top:130px}
+/* hero */
+.hero{background:var(--bg);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(40px,7vw,72px);color:var(--ink)}
+.hero p{font-size:20px;color:var(--ink)}
+.morse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.morse i{display:block;height:18px;border-radius:9px;background:var(--nav);opacity:.15;animation:blink 3.6s infinite}
+.morse i.d{width:18px}.morse i.t{width:54px}
+@keyframes blink{0%,8%{opacity:.15}10%,30%{opacity:1}45%,100%{opacity:.15}}
+.logo{height:44px}
+/* mascot speech */
+.bip{display:flex;gap:14px;align-items:flex-start;margin:10px 0 18px}
+.bip svg{flex:none;width:64px;height:64px}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;position:relative;max-width:70ch}
+.bubble:before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+section.m{padding:40px 0;border-top:6px solid var(--line)}
+section.m{background:var(--bg)}
+.tag{display:inline-block;font-weight:700;background:var(--yel);color:#1b1f24;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.pcbbox{background:var(--pcb);border-radius:18px;padding:10px}
+svg text{font-family:Fredoka,system-ui,sans-serif}
+.big{font-size:clamp(28px,5vw,44px);font-weight:700}
+.keys{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.keys button.dot{background:var(--grn);border-color:#1a7d31;color:#08310f;min-width:120px;font-size:22px}
+.keys button.dash{background:var(--red);border-color:#a5150c;color:#fff;min-width:120px;font-size:22px}
+.lcd{font:600 22px/1.3 ui-monospace,monospace;background:#05080d;color:#bfe6ff;border-radius:10px;padding:10px 14px;min-height:76px;letter-spacing:.06em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;height:44px;accent-color:var(--yel)}
+.note{font-size:15px;color:var(--mute)}
+.grid6{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:460px}
+.grid6 div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:clamp(13px,2.4vw,20px);background:light-dark(#eef0f2,#2a3034)}
+.grid6 .h{background:none;color:var(--mute);font-size:13px}
+.grid6 button{min-height:0;padding:0;border-radius:8px;border:2px solid transparent;font-size:clamp(14px,2.6vw,20px)}
+.grid6 button.r{background:#ffe1de;color:#a5150c}.grid6 button.g{background:#dcf8e1;color:#11652a}.grid6 button.y{background:#fff3b0;color:#6a5700}
+.grid6 button.sel{border-color:var(--ink);transform:scale(1.08)}
+.qa{display:grid;gap:10px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.cards .card h3{margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.steps .card b:first-child{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#1b1f24;margin-inline-end:8px}
+.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.chal label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.chal input{width:24px;height:24px;flex:none;accent-color:var(--grn)}
+.meter{height:30px;border-radius:15px;background:light-dark(#eceae0,#2a3034);overflow:hidden}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,#2f7fe0,#ffd400);width:0;transition:width .25s}
+footer{padding:30px 16px;text-align:center;color:var(--mute)}
+.langs{display:flex;gap:6px}.langs a{color:var(--ink);text-decoration:none;font-weight:700;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:44px;display:inline-grid;place-items:center}
+.langs a[aria-current]{background:var(--yel);color:#1b1f24;border-color:var(--yel)}
+svg{direction:ltr}
+svg text{unicode-bidi:plaintext}
+:lang(ar) body,body:lang(ar){font-family:"Noto Kufi Arabic",Fredoka,system-ui,sans-serif;line-height:1.75}
+[dir=rtl] .bubble:before{left:auto;right:-10px;border-right-color:transparent;border-left:8px solid var(--line);border-right:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="wrap"><img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b><span class="sub">Mission Morse</span><nav class="langs" aria-label="Language"><a href="atelier_enfants_fr.html" lang="fr">FR</a><a href="atelier_enfants_en.html" lang="en" aria-current="page">EN</a><a href="atelier_enfants_ar.html" lang="ar">عربي</a></nav></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+            <h1>Mission Morse</h1>
+      <div class="morse" aria-label="S O S in Morse">
+        <i class="d"></i><i class="d"></i><i class="d"></i><span style="width:14px"></span><i class="t"></i><i class="t"></i><i class="t"></i><span style="width:14px"></span><i class="d"></i><i class="d"></i><i class="d"></i>
+      </div>
+      <p>You will learn a secret code, find out how a tiny chip lights 27 lamps with only 6 wires, then run the board in its simulator.</p>
+      <div class="row"><a href="#m1"><button>Start the mission</button></a><a href="../simulator/index.html?lang=en"><button>Open the board simulator</button></a></div>
+    </div>
+    <div class="pcbbox"><img src="../simulator/board.jpg" alt="The Learn Morse board" style="width:100%;border-radius:12px;display:block"></div>
+  </div>
+</div>
+
+<nav class="scroll" aria-label="Missions">
+  <a href="#m1">1. The secret code</a><a href="#m2">2. 27 lamps, 6 wires</a><a href="#m3">3. 10 keys, 1 wire</a><a href="#m4">4. More secrets</a><a href="#m5">5. The simulator</a><a href="#m6">6. Challenges</a><a href="#anim">For the leader</a>
+</nav>
+
+<!-- ============================================================ 1 -->
+<section class="m" id="m1"><div class="wrap">
+  <span class="tag">Mission 1 · 20 min</span>
+  <h2>The secret code</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Hi, I am <b>Bip</b>! In Morse, every letter is made of <b>dots</b> (short) and <b>dashes</b> (long). On the board, each letter sits at the end of a <b>path</b>. A <b style="color:#11a83a">green</b> lamp = a dot, a <b style="color:#e5281c">red</b> lamp = a dash. Click a letter!</div></div>
+  <div class="two">
+    <div class="pcbbox"><svg id="tree" viewBox="0 0 71 100" role="img" aria-label="The board's Morse tree"></svg></div>
+    <div>
+      <div class="lcd" id="lcd" aria-live="polite">Click a letter<br>or tap the keys</div>
+      <div class="keys">
+        <button class="dot" id="kdot" aria-label="Dot">DOT ·</button>
+        <button class="dash" id="kdash" aria-label="Dash">DASH —</button>
+        <button id="kclr">Clear</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button data-word="SOS">Play SOS</button><button data-word="GO">GO</button><button data-word="ROBOT">ROBOT</button><input id="name" placeholder="Your name" aria-label="Your name" style="font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);width:150px"><button id="me">Play</button>
+      </div>
+      <div class="row"><label for="spd">Speed</label><input id="spd" type="range" min="4" max="20" value="9" style="flex:1"></div>
+      <div class="qa" style="margin-top:12px">
+        <details><summary>Little challenge: which letter is · — · ?</summary><p>R! Dot (go to E), dash (go to A), dot (arrive at R).</p></details>
+        <details><summary>Why are E and T so short?</summary><p>They are the most used letters in English, so the inventors of Morse gave them the quickest codes.</p></details>
+        <details><summary>Where does Morse come from?</summary><p>It was invented around 1840 for the electric telegraph: pulses sent down a long wire. Later, ship radios used it: SOS means "help".</p></details>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================================================ 2 -->
+<section class="m" id="m2"><div class="wrap">
+  <span class="tag">Mission 2 · 25 min</span>
+  <h2>27 lamps with only 6 wires</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">My chip does not have 27 outputs! The trick is called <b>charlieplexing</b>. Each wire can do 3 things: <b style="color:#e5281c">H</b> (it pushes current, 3.3 V), <b style="color:#2f7fe0">L</b> (it swallows current, 0 V) or <b>Z</b> (it does nothing, it "floats"). A lamp lights when current goes in through its + leg (H wire) and out through its − leg (L wire).</div></div>
+  <div class="two">
+    <div class="card">
+      <h3>The board's 6 wires</h3>
+      <svg id="cpsvg" viewBox="0 0 400 300" role="img" aria-label="Six wires and one lit lamp"></svg>
+      <p class="note" id="cpnote">Pick a letter in the table.</p>
+    </div>
+    <div class="card">
+      <h3>The secret table</h3>
+      <p class="note">Row = the wire that pushes (H). Column = the wire that swallows (L). The diagonal is empty: a wire cannot push and swallow at the same time. 6 × 5 = 30 squares, 27 lamps.</p>
+      <div class="grid6" id="grid"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>The magic trick: lighting a whole path</h3>
+    <p>Only <b>one lamp at a time</b> can be lit. So the chip lights them <b>one after another, very fast</b>. Your eye keeps the light for a short moment, so it sees the whole path lit. Move the slider!</p>
+    <div class="two">
+      <div class="pcbbox"><svg id="scan" viewBox="0 0 71 100" role="img" aria-label="Scanning the path of letter K"></svg></div>
+      <div>
+        <div class="row"><label for="hz"><b>Scan speed</b></label></div>
+        <input id="hz" type="range" min="0" max="100" value="5">
+        <div class="big" id="hzv">1 per second</div>
+        <p id="hzt">Slow: you see one lamp at a time.</p>
+        <div class="row"><button data-scan="K">Path of K</button><button data-scan="Q">Path of Q</button><button data-scan="P">Path of P</button></div>
+        <details style="margin-top:12px"><summary>Question: with 7 wires, how many lamps?</summary><p>7 × 6 = 42 lamps. With 13 wires: 13 × 12 = 156!</p></details>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================================================ 3 -->
+<section class="m" id="m3"><div class="wrap">
+  <span class="tag">Mission 3 · 25 min</span>
+  <h2>10 keys on a single wire</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Reading 10 keys would need 10 wires. I use <b>just one</b>! I built an <b>electric staircase</b>: 13 identical resistors between 0 V (bottom) and 3.3 V (top). Each key connects one <b>step</b> to my measuring wire. My <b>voltmeter</b> (the ADC) reads the height, and I know which key is pressed.</div></div>
+  <div class="two">
+    <div class="card"><svg id="lad" viewBox="0 0 420 470" role="img" aria-label="Resistor staircase and keys"></svg></div>
+    <div>
+      <div class="card">
+        <h3>My voltmeter</h3>
+        <div class="big" id="volt">3.30 V</div>
+        <div class="meter"><span id="vbar"></span></div>
+        <p id="vsay" style="font-size:20px;margin-top:10px">No key: the wire is pulled all the way up.</p>
+        <label class="row" style="gap:8px"><input type="checkbox" id="two" style="width:24px;height:24px"> Press two keys at the same time</label>
+      </div>
+      <div class="qa" style="margin-top:14px">
+        <details><summary>Why are all the resistors the same?</summary><p>The height of a step only depends on the <b>number</b> of resistors below it: 3.3 V × steps / 13. If they all change a little together (with heat, for example), the steps stay in the same place.</p></details>
+        <details><summary>What if two keys are pressed?</summary><p>Two steps get connected: the voltage lands <b>between</b> two steps. The program sees it is on no known step and ignores it. Try it with the checkbox!</p></details>
+        <details><summary>Maths for older kids: key 3 (LEFT)</summary><p>Without the 100 kΩ resistor: 3.3 × 2 / 13 = 0.51 V. The voltmeter shows 0.55 V: the 100 kΩ, tied to 3.3 V, lifts the voltage a little.</p></details>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================================================ 4 -->
+<section class="m" id="m4"><div class="wrap">
+  <span class="tag">Mission 4 · 20 min</span>
+  <h2>The board's other secrets</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Click each card to see the secret in action.</div></div>
+  <div class="cards">
+    <div class="card">
+      <svg id="s-diode" viewBox="0 0 300 150" role="img" aria-label="Two sources and two diodes"></svg>
+      <h3>One-way doors</h3>
+      <p>The board runs on <b>USB-C</b> or on <b>3 batteries</b>. Each source goes through a <b>diode</b>: a door that only opens one way. USB cannot push current into the batteries (dangerous), and the batteries cannot flow back up the cable.</p>
+      <div class="row"><button data-src="usb" class="on">USB-C</button><button data-src="bat">Batteries</button><button data-src="both">Both</button></div>
+    </div>
+    <div class="card">
+      <svg id="s-buz" viewBox="0 0 300 150" role="img" aria-label="Buzzer wave"></svg>
+      <h3>The buzzer and its tap</h3>
+      <p>My pin is too weak to make the buzzer sing. It drives a <b>transistor</b>, an electric tap: a small signal opens and closes a big current. The faster it opens and closes, the <b>higher</b> the note.</p>
+      <input id="note" type="range" min="300" max="1500" value="700" aria-label="Frequency"><div class="row"><span class="big" id="notev" style="font-size:24px">700 Hz</span><button id="play">Listen</button></div>
+    </div>
+    <div class="card">
+      <svg id="s-neo" viewBox="0 0 300 150" role="img" aria-label="NeoPixels passing colours along"></svg>
+      <h3>NeoPixels pass the message on</h3>
+      <p>One single wire for 6 lamps of any colour! The first keeps its colour and passes the rest to the second, like a message passed down a line.</p>
+      <button id="neogo">Send colours</button>
+    </div>
+    <div class="card">
+      <svg id="s-i2c" viewBox="0 0 300 150" role="img" aria-label="I2C bus to the screen"></svg>
+      <h3>The screen and its two wires</h3>
+      <p>The screen talks to me over the <b>I2C</b> bus: a <b>clock</b> wire (SCL) that beats time, and a <b>data</b> wire (SDA). Each message starts with the screen's <b>address</b>, 0x3C, like on an envelope.</p>
+      <button id="i2cgo">Send "HELLO"</button>
+    </div>
+    <div class="card">
+      <svg id="s-ant" viewBox="0 0 300 150" role="img" aria-label="Wi-Fi antenna"></svg>
+      <h3>Let the antenna breathe</h3>
+      <p>I have a Wi-Fi antenna printed on my board. Metal close by (batteries, copper) blocks the waves. We left an <b>empty zone</b> under the antenna.</p>
+      <div class="row"><button id="antok" class="on">Empty zone</button><button id="antko">Batteries close</button></div>
+    </div>
+    <div class="card">
+      <svg id="s-pot" viewBox="0 0 300 150" role="img" aria-label="Rotary knob and voltage"></svg>
+      <h3>The turning knobs</h3>
+      <p>A potentiometer gives a voltage that follows the angle. My voltmeter cannot read above 2.5 V, so a 3.3 kΩ resistor on top keeps the maximum at 2.48 V.</p>
+      <input id="pot" type="range" min="0" max="100" value="40" aria-label="Knob angle">
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================================================ 5 -->
+<section class="m" id="m5"><div class="wrap">
+  <span class="tag">Mission 5 · 30 min</span>
+  <h2>The board in the simulator</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Here is my board, drawn from its real design file. It works like the real one: the lamps, the screen, the buzzer and the keys. The <b>measurements</b> panel shows what I see: the voltage on the key wire and the state of the 6 wires (H, L or Z).</div></div>
+  <div class="steps">
+    <div class="card"><b>1</b>Switch the <b>batteries</b> on. Listen to the little crackle at start-up.</div>
+    <div class="card"><b>2</b>Press key <b>1 GO</b>: watch the screen, the lamps and the voltage in the measurements.</div>
+    <div class="card"><b>3</b>Key in <b>S O S</b> with DOT and DASH. Meanwhile, watch which wires go <b>H</b> and <b>L</b>.</div>
+    <div class="card"><b>4</b>Press DOT and DASH <b>at the same time</b>: what does the measurements panel say?</div>
+    <div class="card"><b>5</b>Turn the <b>MENU</b> knob, switch to <b>QUIZ</b> mode and play with your team.</div>
+  </div>
+  <div class="card" style="margin-top:18px;padding:8px">
+    <iframe id="sim" src="../simulator/index.html?lang=en" title="Board simulator" style="width:100%;height:min(88vh,980px);border:0;border-radius:12px;display:block"></iframe>
+  </div>
+  <p class="row" style="margin-top:12px"><a href="../simulator/index.html?lang=en" target="_blank"><button>Open the simulator full screen</button></a></p>
+</div></section>
+
+<!-- ============================================================ 6 -->
+<section class="m" id="m6"><div class="wrap">
+  <span class="tag">Mission 6 · 40 min</span>
+  <h2>The challenges</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Tick each challenge you complete. Your score bar goes up!</div></div>
+  <div class="meter" style="margin-bottom:16px"><span id="score"></span></div>
+  <div class="chal" id="chal"></div>
+</div></section>
+
+<!-- ============================================================ teacher -->
+<section class="m" id="anim"><div class="wrap">
+  <h2>For the workshop leader</h2>
+  <p>Runs in 2 sessions of 1 h 30, with no board and no soldering: missions 1, 2 and 3 (session 1), missions 4, 5 and 6 (session 2). One computer or tablet per 2 pupils, with headphones or the sound low. Everything happens in this page and the simulator.</p>
+  <p class="note">The board is not manufactured: the simulator replaces it, with the same wiring. The diagrams on this page come from the board's KiCad file (lamp positions, wiring of the 6 wires, key voltages).</p>
+</div></section>
+
+<footer><img class="logo" src="../simulator/logo.svg" alt="WORKSHOP DIY" style="filter:none;height:36px"><br>Mission Morse · WORKSHOP DIY</footer>
+
+<script src="../simulator/board.js"></script>
+<script>
+{
+/*L*/const L = {
+  dec: ".", letter: "Letter ", start: "Start", wire: "wire ", lit: n => "letter " + n, litStart: "start",
+  cpnote: (n, a, c) => `For ${n === "START" ? "the start lamp" : "letter <b>" + n + "</b>"}: wire ${a} pushes (H), wire ${c} swallows (L), the other 4 wires float (Z). The yellow dots show the path of the current.`,
+  perSec: f => f + " lamp" + (f > 1 ? "s" : "") + " per second",
+  slow: "Slow: you see one lamp at a time.", mid: "Faster: it flickers, you start to see the path.", fast: "Very fast: your eye sees the whole path lit! That is what the board does.",
+  dot: "DOT", dash: "DASH", key: "Key ", res13: "13 resistors of 1 kΩ", measure: "measuring wire (GPIO0)",
+  none: "No key: the wire is pulled all the way up.", reads: k => "Bip reads: it is key <b>" + k + "</b>!", lost: "Bip is lost: <b>between two steps</b>. He ignores the reading.",
+  bat3: "3 batteries", bat: "batteries", diodes: "diodes: current only flows to the right",
+  onoff: f => "open / closed, " + f + " times per second", transistor: "the transistor", neo: "each lamp keeps the 1st colour and passes on the rest",
+  chip: "chip", addr: "screen address: 0x3C", antBad: "the waves are blocked: shorter range", antOk: "the waves travel far", potMax: "maximum 2.48 V",
+  ch: ["Write my name in Morse in the simulator", "Find the path of Q without looking", "Score 8 out of 10 in the QUIZ",
+    "Explain to a friend why 6 wires are enough", "Say which voltage the STOP key gives", "Find which wires are H and L when R lights up",
+    "Light every letter from A to Z", "Decode by ear a word sent by the other team", "Change the speed and the buzzer note in the menu"]
+};/*/L*/
+const B = window.BOARD, CODES = B.codes, BYC = {};
+for (const k in CODES) BYC[CODES[k]] = k;
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const S = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const COL = {red:"#ff4136", green:"#3ddc5a", yellow:"#ffd400"};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- mascot */
+for (const svg of document.querySelectorAll("svg.robot")) {
+  svg.innerHTML = '<line x1="32" y1="4" x2="32" y2="14" stroke="#16233a" stroke-width="3"/><circle cx="32" cy="5" r="4" fill="#ffd400"/>' +
+    '<rect x="8" y="14" width="48" height="38" rx="10" fill="#ffd400" stroke="#16233a" stroke-width="3"/>' +
+    '<rect x="3" y="26" width="5" height="14" rx="2" fill="#16233a"/><rect x="56" y="26" width="5" height="14" rx="2" fill="#16233a"/>' +
+    '<circle class="eye" cx="22" cy="30" r="5" fill="#16233a"/><circle class="eye" cx="42" cy="30" r="5" fill="#16233a"/>' +
+    '<rect x="20" y="41" width="24" height="4" rx="2" fill="#16233a"/>';
+}
+
+/* ---------- sound */
+let ac = null;
+function beep(ms, hz = 700, when = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when / 1000;
+    o.frequency.value = hz; o.type = "sine"; o.connect(g).connect(ac.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .005);
+    g.gain.setValueAtTime(.18, t + ms / 1000 - .005); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+    o.start(t); o.stop(t + ms / 1000 + .02);
+  } catch (e) {}
+}
+
+/* ---------- tree drawing (from the board file) */
+const TOP_ROW = Math.min(...Object.keys(B.leds).filter(n => n !== "START").map(n => B.leds[n].at[1]));
+function drawTree(svg, clickable) {
+  svg.innerHTML = "";
+  S("rect", {x:0, y:0, width:71, height:100, rx:3, fill:"#1f5136"}, svg);
+  const links = {}, leds = {};
+  for (const n in B.links) links[n] = S("polyline", {points:B.links[n].map(p => p.join(",")).join(" "), fill:"none", stroke:"#e9efe6", "stroke-width":.35, "stroke-linecap":"round"}, svg);
+  const anim = {};
+  for (const n in B.links) {
+    const col = CODES[n].endsWith("-") ? COL.red : COL.green;
+    anim[n] = S("polyline", {points:B.links[n].map(p => p.join(",")).join(" "), fill:"none", stroke:col, "stroke-width":1.1, "stroke-linecap":"round", opacity:0}, svg);
+  }
+  for (const n in B.leds) {
+    const [x, y] = B.leds[n].at, c = B.leds[n].colour, dash = n !== "START" && CODES[n].endsWith("-");
+    const g = S("g", {transform:`translate(${x} ${y})`, style:clickable ? "cursor:pointer" : ""}, svg);
+    if (n === "START") S("path", {d:"M-1.6,-5 L1.6,-5 L0,-3 Z", fill:"none", stroke:"#e9efe6", "stroke-width":.35}, g);
+    else if (dash) S("rect", {x:-3.2, y:-2.3, width:6.4, height:4.6, fill:"#1f5136", stroke:"#e9efe6", "stroke-width":.35}, g);
+    else S("circle", {r:2.6, fill:"#1f5136", stroke:"#e9efe6", "stroke-width":.35}, g);
+    const glow = S("circle", {r:4.2, fill:COL[c], opacity:0, style:"filter:blur(.9px)"}, g);
+    const led = S("circle", {r:1.5, fill:COL[c], opacity:.35}, g);
+    if (n !== "START") {                     // labels like the silkscreen: top row above, others up and to the side
+      const top = Math.abs(y - TOP_ROW) < 1, ox = top ? 0 : (n === "U" ? -4.3 : 4.3), oy = top ? -3.6 : -2.6;
+      S("text", {x:ox, y:oy, "text-anchor":"middle", "font-size":3, fill:"#fff", "font-weight":600}, g).textContent = n;
+    }
+    leds[n] = {glow, led, g};
+    if (clickable && n !== "START") { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", L.letter + n); }
+  }
+  return {links:anim, leds};
+}
+function setLed(t, n, v) { const l = t.leds[n]; if (!l) return; l.glow.setAttribute("opacity", (v * .85).toFixed(2)); l.led.setAttribute("opacity", (.35 + v * .65).toFixed(2)); }
+
+/* ---------- mission 1 : tree and keying */
+const T1 = drawTree($("tree"), true);
+let unit = 1200 / 9, busy = 0, typed = "", code = "";
+const lcd = $("lcd");
+$("spd").oninput = e => unit = 1200 / +e.target.value;
+function pathOf(c) { const out = ["START"]; for (let i = 1; i <= c.length; i++) { const n = BYC[c.slice(0, i)]; if (!n) break; out.push(n); } return out; }
+function showPath(t, c, prog) {
+  const p = pathOf(c);
+  for (const n in t.leds) setLed(t, n, p.includes(n) ? 1 : 0);
+  for (const n in t.links) {
+    const e = t.links[n]; const on = p.includes(n);
+    if (!e.len) { e.len = e.getTotalLength(); e.setAttribute("stroke-dasharray", e.len); }
+    e.setAttribute("opacity", on ? 1 : 0); e.setAttribute("stroke-dashoffset", 0);
+  }
+  if (prog && prog.child && t.links[prog.child]) {
+    const e = t.links[prog.child]; e.setAttribute("opacity", 1); e.setAttribute("stroke-dashoffset", e.len * (1 - prog.p));
+  }
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function animEl(t, prefix, el) {
+  const d = unit * (el === "." ? 1 : 3), child = BYC[prefix + el], t0 = performance.now();
+  beep(d);
+  while (performance.now() - t0 < d) { showPath(t, prefix, {child, p:(performance.now() - t0) / d}); await new Promise(requestAnimationFrame); }
+  showPath(t, prefix + el);
+}
+async function playWord(w) {
+  const id = ++busy;
+  for (let i = 0; i < w.length; i++) {
+    const ch = w[i]; if (!CODES[ch]) continue;
+    let pre = "";
+    lcd.innerHTML = esc(w.slice(0, i)) + "<b style='color:#ffd400'>" + ch + "</b>" + esc(w.slice(i + 1)) + "<br>" + CODES[ch].replace(/\./g, "·").replace(/-/g, "—");
+    for (const el of CODES[ch]) { if (id !== busy) return; await animEl(T1, pre, el); pre += el; await sleep(unit); }
+    await sleep(unit * 2);
+  }
+  await sleep(500); if (id === busy) showPath(T1, "");
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+for (const n in T1.leds) {
+  if (n === "START") continue;
+  const go = () => playWord(n);
+  T1.leds[n].g.addEventListener("click", go);
+  T1.leds[n].g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+}
+document.querySelectorAll("[data-word]").forEach(b => b.onclick = () => playWord(b.dataset.word));
+$("me").onclick = () => playWord($("name").value.toUpperCase().replace(/[^A-Z]/g, ""));
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") $("me").click(); });
+let lastKey = 0, commitT = null;
+async function key(el) {
+  busy++; clearTimeout(commitT);
+  if (code.length >= 5) return;
+  const pre = code; code += el;
+  lcd.innerHTML = esc(typed) + "<br>" + code.replace(/\./g, "·").replace(/-/g, "—") + "  → " + (BYC[code] || "?");
+  await animEl(T1, pre, el);
+  commitT = setTimeout(() => { typed = (typed + (BYC[code] || "?")).slice(-14); lcd.innerHTML = esc(typed) + "<br>&nbsp;"; code = ""; setTimeout(() => { if (!code) showPath(T1, ""); }, 900); }, unit * 3 + 400);
+}
+$("kdot").onclick = () => key(".");
+$("kdash").onclick = () => key("-");
+$("kclr").onclick = () => { typed = ""; code = ""; busy++; showPath(T1, ""); lcd.innerHTML = "&nbsp;<br>&nbsp;"; };
+
+/* ---------- mission 2 : charlieplexing */
+const LEDP = B.led_pair, cp = $("cpsvg");
+function drawCP(name) {
+  cp.innerHTML = "";
+  const pair = name ? LEDP[name] : null, ys = [40, 80, 120, 160, 200, 240];
+  for (let i = 0; i < 6; i++) {
+    const st = pair ? (i === pair[0] ? "H" : i === pair[1] ? "L" : "Z") : "Z";
+    const col = st === "H" ? "#ff4136" : st === "L" ? "#2f7fe0" : "#9aa0a6";
+    S("rect", {x:6, y:ys[i] - 15, width:80, height:30, rx:8, fill:col}, cp);
+    S("text", {x:46, y:ys[i] + 6, "text-anchor":"middle", "font-size":17, fill:"#fff", "font-weight":700}, cp).textContent = L.wire + i + " " + st;
+    S("line", {x1:86, y1:ys[i], x2:390, y2:ys[i], stroke:col, "stroke-width":st === "Z" ? 3 : 6, "stroke-dasharray":st === "Z" ? "6 6" : ""}, cp);
+  }
+  if (!pair) return;
+  const [a, c] = pair, x = 250, ya = ys[a], yc = ys[c], col = COL[B.leds[name].colour];
+  // hop over the wires in between: they are not connected
+  for (let i = Math.min(a, c) + 1; i < Math.max(a, c); i++) S("rect", {x:x - 9, y:ys[i] - 5, width:18, height:10, fill:"var(--card)"}, cp);
+  S("line", {x1:x, y1:ya, x2:x, y2:yc, stroke:"#ffd400", "stroke-width":5}, cp);
+  S("circle", {cx:x, cy:ya, r:7, fill:"#ff4136", stroke:"#1b1f24", "stroke-width":2}, cp);
+  S("circle", {cx:x, cy:yc, r:7, fill:"#2f7fe0", stroke:"#1b1f24", "stroke-width":2}, cp);
+  const my = (ya + yc) / 2, dir = yc > ya ? 1 : -1;
+  S("path", {d:`M${x - 16},${my - 12 * dir} L${x + 16},${my - 12 * dir} L${x},${my + 10 * dir} Z`, fill:col, stroke:"#1b1f24", "stroke-width":2}, cp);
+  S("line", {x1:x - 16, y1:my + 10 * dir, x2:x + 16, y2:my + 10 * dir, stroke:"#1b1f24", "stroke-width":3}, cp);
+  S("circle", {cx:x, cy:my, r:34, fill:col, opacity:.35, style:"filter:blur(6px)"}, cp);
+  S("text", {x:x + 44, y:my + 8, "font-size":26, "font-weight":700, fill:"currentColor"}, cp).textContent = name === "START" ? L.litStart : L.lit(name);
+  // electrons flowing from H to the LED then to L
+  for (let k = 0; k < 6; k++) {
+    const dot = S("circle", {r:5, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":1}, cp);
+    const path = `M100,${ya} L${x},${ya} L${x},${yc} L100,${yc}`;
+    if (!reduce) S("animateMotion", {dur:"2.4s", repeatCount:"indefinite", begin:(-k * .4) + "s", path}, dot);
+    else { dot.setAttribute("cx", x); dot.setAttribute("cy", my); }
+  }
+  $("cpnote").innerHTML = L.cpnote(name, a, c);
+}
+const grid = $("grid");
+grid.appendChild(Object.assign(document.createElement("div"), {className:"h", textContent:"H \\ L"}));
+for (let c = 0; c < 6; c++) grid.appendChild(Object.assign(document.createElement("div"), {className:"h", textContent:L.wire + c}));
+const byPair = {}; for (const n in LEDP) byPair[LEDP[n].join(",")] = n;
+for (let a = 0; a < 6; a++) {
+  grid.appendChild(Object.assign(document.createElement("div"), {className:"h", textContent:L.wire + a}));
+  for (let c = 0; c < 6; c++) {
+    const n = byPair[a + "," + c];
+    if (!n) { grid.appendChild(document.createElement("div")); continue; }
+    const b = document.createElement("button");
+    b.textContent = n === "START" ? "▲" : n; b.setAttribute("aria-label", n === "START" ? L.start : L.letter + n);
+    b.className = B.leds[n].colour === "red" ? "r" : B.leds[n].colour === "green" ? "g" : "y";
+    b.onclick = () => { grid.querySelectorAll("button").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); drawCP(n); beep(80, 900); };
+    grid.appendChild(b);
+  }
+}
+drawCP(null);
+
+// scan demo with persistence of vision
+const T2 = drawTree($("scan"), false);
+let scanWord = "K", scanIdx = 0, scanAcc = 0, glowV = {}, lastT = performance.now();
+document.querySelectorAll("[data-scan]").forEach(b => b.onclick = () => { scanWord = b.dataset.scan; scanIdx = 0; });
+const hzOf = v => Math.round(Math.pow(10, v / 100 * 2.6));        // 1 .. 400 per second
+function hzLabel() {
+  const f = hzOf(+$("hz").value);
+  $("hzv").textContent = L.perSec(f);
+  $("hzt").textContent = f < 8 ? L.slow : f < 60 ? L.mid : L.fast;
+}
+$("hz").oninput = hzLabel; hzLabel();
+for (const n in T2.links) { const e = T2.links[n]; e.len = e.getTotalLength(); }
+function scanFrame(now) {
+  const dt = Math.min(.1, (now - lastT) / 1000); lastT = now;
+  const f = hzOf(+$("hz").value), path = pathOf(CODES[scanWord]);
+  scanAcc += dt * f;
+  const steps = Math.floor(scanAcc); scanAcc -= steps;
+  for (const n in glowV) glowV[n] *= Math.exp(-dt / .06);        // the eye keeps light about 60 ms
+  const per = steps ? 1 : 0;
+  for (let s = 0; s < Math.min(steps, 50); s++) { const n = path[scanIdx++ % path.length]; glowV[n] = 1; }
+  if (!steps) { const n = path[(scanIdx - 1 + path.length) % path.length]; glowV[n] = Math.max(glowV[n] || 0, f < 8 ? 1 : 0); }
+  for (const n in T2.leds) setLed(T2, n, Math.min(1, glowV[n] || 0));
+  for (const n in T2.links) T2.links[n].setAttribute("opacity", path.includes(n) ? .55 : 0);
+  requestAnimationFrame(scanFrame);
+}
+requestAnimationFrame(scanFrame);
+
+/* ---------- mission 3 : the ladder */
+const lad = $("lad"), N = B.chain.n, TAP = B.chain.tap_mv, NAMES = ["1 GO","2 BACK","3 LEFT","4 RIGHT","5 STOP","6 FAST","7 SLOW","8 SOS",L.dot,L.dash];
+const pressed = new Set();
+function adc() {   // nodal solve: 13 x 1k chain, 100k pull-up, a key = 0.1 ohm from its tap to the ADC
+  const n = N, R = B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10, A = n - 1, M = Array.from({length:n}, () => new Float64Array(n + 1));
+  const fx = k => k === 0 ? 0 : (k === n ? 3300 : null), ix = k => k === "A" ? A : (fx(k) === null ? k - 1 : -1);
+  const add = (a, b, g) => { for (const [p, q] of [[a, b], [b, a]]) { const pi = ix(p); if (pi < 0) continue; M[pi][pi] += g; const fq = q === "A" ? null : fx(q); if (fq !== null) M[pi][n] += g * fq; else M[pi][ix(q)] -= g; } };
+  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R);
+  add(n, "A", Gp); for (const k of pressed) add(k, "A", Gk);
+  for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c && M[r][c]) { const f = M[r][c] / M[c][c]; for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j]; } }
+  return M[A][n] / M[A][A];
+}
+const ladKeys = [];
+let liftY = null, lift;
+function drawLad() {
+  lad.innerHTML = "";
+  const x0 = 70, top = 20, h = 420, step = h / N, yOf = k => top + h - k * step;   // node k height
+  S("text", {x:x0, y:top - 4, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#ff4136"}, lad).textContent = "3" + L.dec + "3 V";
+  S("text", {x:x0, y:top + h + 18, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#2f7fe0"}, lad).textContent = "0 V";
+  for (let k = 0; k < N; k++) {      // resistor between node k and k+1, drawn as a zigzag
+    const y1 = yOf(k), y2 = yOf(k + 1), m = (y1 + y2) / 2, zz = [];
+    for (let j = 0; j <= 6; j++) zz.push(`${x0 + (j % 2 ? 9 : -9) * (j && j < 6 ? 1 : 0)},${m + 11 - j * 22 / 6}`);
+    S("polyline", {points:`${x0},${y1} ${zz.join(" ")} ${x0},${y2}`, fill:"none", stroke:"currentColor", "stroke-width":2.2}, lad);
+  }
+  S("text", {x:x0 - 34, y:top + h / 2, "font-size":13, fill:"currentColor", transform:`rotate(-90 ${x0 - 34} ${top + h / 2})`, "text-anchor":"middle"}, lad).textContent = L.res13;
+  // the measuring wire, on the right
+  const xw = 250;
+  S("line", {x1:xw, y1:top, x2:xw, y2:top + h, stroke:"#ffd400", "stroke-width":5}, lad);
+  S("text", {x:xw + 24, y:top + 8, "font-size":13, "font-weight":700, fill:"currentColor"}, lad).textContent = L.measure;
+  for (let k = 0; k < 10; k++) {
+    const y = yOf(k);
+    S("circle", {cx:x0, cy:y, r:3.5, fill:"currentColor"}, lad);
+    S("line", {x1:x0, y1:y, x2:150, y2:y, stroke:"currentColor", "stroke-width":1.5}, lad);
+    const g = S("g", {style:"cursor:pointer", tabindex:"0", role:"button", "aria-label":L.key + NAMES[k]}, lad);
+    const sw = S("line", {x1:150, y1:y, x2:186, y2:y - 10, stroke:"currentColor", "stroke-width":3}, g);
+    S("line", {x1:190, y1:y, x2:xw, y2:y, stroke:"currentColor", "stroke-width":1.5}, g);
+    const r = S("rect", {x:296, y:y - 13, width:118, height:26, rx:8, fill:k === 8 ? "#3ddc5a" : k === 9 ? "#ff4136" : "#2f7fe0"}, g);
+    S("text", {x:355, y:y + 5, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#fff"}, g).textContent = NAMES[k];
+    S("rect", {x:140, y:y - 16, width:280, height:32, fill:"transparent"}, g);
+    const press = () => {
+      if (!$("two").checked) pressed.clear();
+      if (pressed.has(k)) pressed.delete(k); else pressed.add(k);
+      if ($("two").checked && pressed.size > 2) { const first = [...pressed][0]; pressed.delete(first); }
+      update(); beep(60, 500 + k * 60);
+    };
+    g.addEventListener("click", press);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
+    ladKeys.push({sw, r, y});
+  }
+  lift = S("g", {}, lad);
+  S("rect", {x:xw - 18, y:-12, width:36, height:24, rx:6, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":2}, lift);
+  S("text", {x:xw, y:5, "text-anchor":"middle", "font-size":12, "font-weight":700, fill:"#1b1f24"}, lift).textContent = "V";
+  lad.yOfMv = mv => top + h - mv / 3300 * h;
+}
+drawLad();
+let shownMv = 3300;
+function update() {
+  ladKeys.forEach((k, i) => { const on = pressed.has(i); k.sw.setAttribute("x2", on ? 190 : 186); k.sw.setAttribute("y2", on ? k.y : k.y - 10); k.r.setAttribute("stroke", on ? "#ffd400" : "none"); k.r.setAttribute("stroke-width", 4); });
+  const mv = adc();
+  $("volt").textContent = (mv / 1000).toFixed(2).replace(".", L.dec) + " V";
+  $("vbar").style.width = (mv / 3300 * 100) + "%";
+  let best = 0; for (let i = 1; i < TAP.length; i++) if (Math.abs(TAP[i] - mv) < Math.abs(TAP[best] - mv)) best = i;
+  const say = $("vsay");
+  if (!pressed.size) say.textContent = L.none;
+  else if (Math.abs(TAP[best] - mv) <= 60) say.innerHTML = L.reads(NAMES[best]);
+  else say.innerHTML = L.lost;
+  target = mv;
+}
+let target = 3300;
+function liftFrame() { shownMv += (target - shownMv) * (reduce ? 1 : .15); lift.setAttribute("transform", `translate(0 ${lad.yOfMv(shownMv)})`); requestAnimationFrame(liftFrame); }
+requestAnimationFrame(liftFrame);
+$("two").onchange = () => { pressed.clear(); update(); };
+update();
+
+/* ---------- mission 4 : the other secrets */
+// diodes
+const sd = $("s-diode");
+function drawDiode(src) {
+  sd.innerHTML = "";
+  const box = (x, y, t, on) => { S("rect", {x, y, width:80, height:36, rx:8, fill:on ? "#2f7fe0" : "#9aa0a6"}, sd); S("text", {x:x + 40, y:y + 23, "text-anchor":"middle", "font-size":15, fill:"#fff", "font-weight":700}, sd).textContent = t; };
+  box(8, 20, "USB-C", src !== "bat"); box(8, 94, L.bat3, src !== "usb");
+  for (const [y, on] of [[38, src !== "bat"], [112, src !== "usb"]]) {
+    S("line", {x1:88, y1:y, x2:200, y2:y, stroke:on ? "#ffd400" : "#9aa0a6", "stroke-width":4}, sd);
+    S("path", {d:`M130,${y - 12} L130,${y + 12} L152,${y} Z`, fill:"currentColor"}, sd);
+    S("line", {x1:154, y1:y - 12, x2:154, y2:y + 12, stroke:"currentColor", "stroke-width":3}, sd);
+    if (on && !reduce) for (let k = 0; k < 3; k++) { const d = S("circle", {r:4, fill:"#ffd400"}, sd); S("animateMotion", {dur:"1.4s", repeatCount:"indefinite", begin:(-k * .45) + "s", path:`M90,${y} L200,${y} L200,75 L230,75`}, d); }
+  }
+  S("line", {x1:200, y1:38, x2:200, y2:112, stroke:"currentColor", "stroke-width":3}, sd);
+  S("rect", {x:230, y:57, width:62, height:36, rx:8, fill:"#3ddc5a"}, sd);
+  S("text", {x:261, y:80, "text-anchor":"middle", "font-size":15, "font-weight":700, fill:"#08310f"}, sd).textContent = "5 V";
+  S("text", {x:140, y:146, "text-anchor":"middle", "font-size":12, fill:"currentColor"}, sd).textContent = L.diodes;
+}
+document.querySelectorAll("[data-src]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-src]").forEach(x => x.classList.toggle("on", x === b)); drawDiode(b.dataset.src); });
+drawDiode("usb");
+// buzzer wave
+const sb = $("s-buz");
+function drawBuz() {
+  const f = +$("note").value; $("notev").textContent = f + " Hz";
+  sb.innerHTML = "";
+  const per = 3000 / f * 6; let d = "M10,110";
+  for (let x = 10; x < 290; x += per) d += ` L${x},40 L${x + per / 2},40 L${x + per / 2},110 L${Math.min(290, x + per)},110`;
+  S("path", {d, fill:"none", stroke:"#2f7fe0", "stroke-width":3}, sb);
+  S("text", {x:10, y:140, "font-size":13, fill:"currentColor"}, sb).textContent = L.onoff(f);
+  S("text", {x:10, y:28, "font-size":13, fill:"currentColor"}, sb).textContent = L.transistor;
+}
+$("note").oninput = drawBuz; drawBuz();
+$("play").onclick = () => beep(500, +$("note").value);
+// neopixels
+const sn = $("s-neo");
+let neoCols = Array(6).fill("#333");
+function drawNeo(pkt) {
+  sn.innerHTML = "";
+  S("line", {x1:10, y1:75, x2:290, y2:75, stroke:"currentColor", "stroke-width":3}, sn);
+  for (let i = 0; i < 6; i++) {
+    S("rect", {x:22 + i * 45, y:52, width:34, height:34, rx:6, fill:"#f4f4f2", stroke:"#1b1f24", "stroke-width":2}, sn);
+    S("circle", {cx:39 + i * 45, cy:69, r:11, fill:neoCols[i]}, sn);
+    if (neoCols[i] !== "#333") S("circle", {cx:39 + i * 45, cy:69, r:20, fill:neoCols[i], opacity:.35, style:"filter:blur(5px)"}, sn);
+  }
+  if (pkt) pkt.forEach((c, j) => S("rect", {x:pkt.x + j * 14, y:100, width:12, height:12, rx:3, fill:c}, sn));
+  S("text", {x:150, y:140, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, sn).textContent = L.neo;
+}
+drawNeo();
+$("neogo").onclick = async () => {
+  const pal = ["#ff4136", "#ffd400", "#3ddc5a", "#2f7fe0", "#b14cff", "#ff8a00"].sort(() => Math.random() - .5);
+  neoCols = Array(6).fill("#333"); let rest = pal.slice();
+  for (let i = 0; i < 6; i++) {
+    const pkt = rest.slice(); pkt.x = 22 + i * 45; drawNeo(pkt); await sleep(reduce ? 50 : 420);
+    neoCols[i] = rest.shift(); drawNeo(); beep(40, 600 + i * 90);
+  }
+};
+// I2C
+const si = $("s-i2c");
+function drawI2C(bits, lit) {
+  si.innerHTML = "";
+  S("rect", {x:8, y:40, width:70, height:60, rx:8, fill:"#ffd400"}, si);
+  S("text", {x:43, y:76, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#1b1f24"}, si).textContent = L.chip;
+  S("rect", {x:222, y:30, width:70, height:80, rx:6, fill:"#05080d"}, si);
+  S("text", {x:257, y:76, "text-anchor":"middle", "font-size":13, fill:"#bfe6ff", "font-family":"ui-monospace,monospace"}, si).textContent = lit || "";
+  for (const [y, t] of [[55, "SCL"], [85, "SDA"]]) { S("line", {x1:78, y1:y, x2:222, y2:y, stroke:"currentColor", "stroke-width":2}, si); S("text", {x:150, y:y - 6, "text-anchor":"middle", "font-size":11, fill:"currentColor"}, si).textContent = t; }
+  if (bits) {
+    let d = "M90,62"; for (let i = 0; i < 8; i++) d += ` L${90 + i * 16},62 L${90 + i * 16},50 L${98 + i * 16},50 L${98 + i * 16},62`;
+    S("path", {d, fill:"none", stroke:"#2f7fe0", "stroke-width":2}, si);
+    let e = ""; bits.forEach((b, i) => e += `${i ? "L" : "M"}${90 + i * 16},${b ? 78 : 92} L${106 + i * 16},${b ? 78 : 92} `);
+    S("path", {d:e, fill:"none", stroke:"#ff4136", "stroke-width":2}, si);
+  }
+  S("text", {x:150, y:135, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, si).textContent = bits ? bits.join("") : L.addr;
+}
+drawI2C();
+$("i2cgo").onclick = async () => {
+  const msg = [0x3C << 1, ..."HELLO".split("").map(c => c.charCodeAt(0))];
+  let shown = "";
+  for (let i = 0; i < msg.length; i++) {
+    const bits = [...msg[i].toString(2).padStart(8, "0")].map(Number);
+    if (i) shown += "HELLO"[i - 1];
+    drawI2C(bits, shown); await sleep(reduce ? 50 : 600);
+  }
+};
+// antenna
+const sa = $("s-ant");
+function drawAnt(bad) {
+  sa.innerHTML = "";
+  S("rect", {x:20, y:55, width:70, height:40, rx:6, fill:"#1b1f24"}, sa);
+  S("path", {d:"M90,62 l10,0 l0,8 l10,0 l0,-8 l10,0 l0,8 l10,0 l0,-8 l10,0", fill:"none", stroke:"#ffd400", "stroke-width":3}, sa);
+  if (bad) { S("rect", {x:150, y:30, width:40, height:90, rx:8, fill:"#2f7fe0"}, sa); S("text", {x:170, y:80, "text-anchor":"middle", "font-size":13, fill:"#fff", "font-weight":700}, sa).textContent = L.bat; }
+  for (let i = 0; i < 4; i++) {
+    const r = S("circle", {cx:130, cy:66, r:10, fill:"none", stroke:"#3ddc5a", "stroke-width":3, opacity:0}, sa);
+    if (!reduce) { S("animate", {attributeName:"r", from:10, to:bad ? 30 : 130, dur:"2s", begin:i * .5 + "s", repeatCount:"indefinite"}, r); S("animate", {attributeName:"opacity", values:"0.9;0", dur:"2s", begin:i * .5 + "s", repeatCount:"indefinite"}, r); }
+  }
+  S("text", {x:150, y:140, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, sa).textContent = bad ? L.antBad : L.antOk;
+}
+$("antok").onclick = () => { $("antok").classList.add("on"); $("antko").classList.remove("on"); drawAnt(false); };
+$("antko").onclick = () => { $("antko").classList.add("on"); $("antok").classList.remove("on"); drawAnt(true); };
+drawAnt(false);
+// potentiometer
+const sp = $("s-pot");
+function drawPot() {
+  const p = +$("pot").value / 100, v = p * 3.3 * 10 / 13.3, a = -135 + 270 * p;
+  sp.innerHTML = "";
+  S("circle", {cx:70, cy:75, r:44, fill:"#d5d5d0", stroke:"#1b1f24", "stroke-width":3}, sp);
+  S("line", {x1:70, y1:75, x2:70, y2:38, stroke:"#1b1f24", "stroke-width":6, "stroke-linecap":"round", transform:`rotate(${a} 70 75)`}, sp);
+  S("rect", {x:150, y:30, width:130, height:24, rx:12, fill:"#eceae0"}, sp);
+  S("rect", {x:150, y:30, width:130 * v / 2.5, height:24, rx:12, fill:"#ffd400"}, sp);
+  S("text", {x:215, y:90, "text-anchor":"middle", "font-size":30, "font-weight":700, fill:"currentColor"}, sp).textContent = v.toFixed(2).replace(".", L.dec) + " V";
+  S("text", {x:215, y:120, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, sp).textContent = L.potMax;
+}
+$("pot").oninput = drawPot; drawPot();
+
+/* ---------- mission 6 : challenges */
+const CH = L.ch;
+const chal = $("chal");
+let saved = []; try { saved = JSON.parse(localStorage.getItem("mm-chal") || "[]"); } catch (e) {}
+CH.forEach((t, i) => {
+  const l = document.createElement("label"), c = document.createElement("input");
+  c.type = "checkbox"; c.checked = saved.includes(i);
+  c.onchange = () => { saveCh(); if (c.checked) beep(120, 1000); };
+  l.append(c, document.createTextNode(t)); chal.appendChild(l);
+});
+function saveCh() {
+  const on = [...chal.querySelectorAll("input")].map((c, i) => c.checked ? i : -1).filter(i => i >= 0);
+  $("score").style.width = (on.length / CH.length * 100) + "%";
+  try { localStorage.setItem("mm-chal", JSON.stringify(on)); } catch (e) {}
+}
+saveCh();
+
+/* mascot blinks */
+if (!reduce) setInterval(() => { document.querySelectorAll(".robot .eye").forEach(e => { e.setAttribute("r", 1); setTimeout(() => e.setAttribute("r", 5), 140); }); }, 3800);
+}
+</script>
+</body>
+</html>

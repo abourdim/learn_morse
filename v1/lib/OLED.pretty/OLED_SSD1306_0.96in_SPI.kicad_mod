@@ -1,0 +1,301 @@
+(footprint "OLED_SSD1306_0.96in_SPI"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SSD1306 0.96in 128x64 OLED module, SPI, 7-pin header 2.54mm, 27x27mm, 4x M2 holes 22.3x23mm (measured, verify). Module sits on male header (2.5mm spacer); for a female socket set the 3D Z offset to 8.5mm. Origin = module centre")
+	(tags "OLED SSD1306 display module 0.96in SPI")
+	(property "Reference" "REF**"
+		(at 0 15 0)
+		(layer "F.SilkS")
+		(uuid "5643a541-91e7-4c7b-bef2-117082adc21d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "OLED_SSD1306_0.96in_SPI"
+		(at 0 16.5 0)
+		(layer "F.Fab")
+		(uuid "fa82c23f-59e0-4210-b526-bdbe83aba413")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f780a0cd-e359-4672-b7ab-56455fe93a69")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "31e3f179-3479-4db6-8efe-b113b4fbadfa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -13.61 -13.61)
+		(end 13.61 13.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "4469d08e-54f9-40cf-bd77-e4bf2c2c47d1")
+	)
+	(fp_rect
+		(start -14 -14)
+		(end 14 14)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "8d85e205-5b9f-4332-9f5d-8b4665b56ccc")
+	)
+	(fp_rect
+		(start -13.5 -13.5)
+		(end 13.5 13.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "41196ee0-f297-4718-a206-95000d5a6815")
+	)
+	(fp_rect
+		(start -13.35 -8.88)
+		(end 13.35 10.38)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7f77fe18-c20e-48eb-9721-42c2d8f7f7bc")
+	)
+	(fp_rect
+		(start -10.87 -6.33)
+		(end 10.87 4.53)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "63ec7ecd-fad4-4e0c-bd91-0b5f0dc0ca45")
+	)
+	(fp_text user "D1"
+		(at 0 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "29a5c78d-c98d-4252-ade1-7002be96d15b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "CS"
+		(at 7.62 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "2b6c2405-4bc7-4c6e-a223-6287b8ff2e93")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "VCC"
+		(at -5.08 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "4a8c830b-4a34-4ef1-aa68-a02dcabb85b1")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "D0"
+		(at -2.54 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "66d11042-af5a-4b0b-8901-c717917bb5b0")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "RES"
+		(at 2.54 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "6bda22dc-8ffb-43cd-9175-658886e50a51")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "DC"
+		(at 5.08 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "8de9cb05-9e1f-4c4c-8d2f-a9b2f597a3e2")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "GND"
+		(at -7.62 -9.8 90)
+		(layer "F.SilkS")
+		(uuid "98280c6f-0353-4e41-b8b0-72ba8b276346")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0.75 0)
+		(layer "F.Fab")
+		(uuid "686d7a05-b50e-45b7-aabe-cd2ae2851794")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -11.15 -11.5)
+		(size 2.5 2.5)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "2cf99d3d-2edd-441e-99bb-3252cc2efd8d")
+	)
+	(pad "" np_thru_hole circle
+		(at -11.15 11.5)
+		(size 2.5 2.5)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "895d8dc2-8548-40b0-a315-5996b9d8f096")
+	)
+	(pad "" np_thru_hole circle
+		(at 11.15 -11.5)
+		(size 2.5 2.5)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "bb8f03ea-cb7e-4d39-9c0d-414bf0685795")
+	)
+	(pad "" np_thru_hole circle
+		(at 11.15 11.5)
+		(size 2.5 2.5)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4cfd3fd7-dfab-449d-876f-8fc5ba39e196")
+	)
+	(pad "1" thru_hole rect
+		(at -7.62 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ef04265c-64d3-4a3f-b718-ae48d69641b5")
+	)
+	(pad "2" thru_hole oval
+		(at -5.08 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "713df5d8-5453-468b-95a0-8e3bc68e47b9")
+	)
+	(pad "3" thru_hole oval
+		(at -2.54 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1f17be38-d2dd-4add-afed-3520aefdcc3c")
+	)
+	(pad "4" thru_hole oval
+		(at 0 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5faad56c-265b-4733-b875-bd41ec7d0938")
+	)
+	(pad "5" thru_hole oval
+		(at 2.54 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "42cf89b9-5405-41c0-b9fc-108263105d64")
+	)
+	(pad "6" thru_hole oval
+		(at 5.08 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "241a0f24-a7e2-47e1-aae2-f4df2e86e173")
+	)
+	(pad "7" thru_hole oval
+		(at 7.62 -12)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "54ce6041-2643-446d-ad45-f22f59a04faa")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/OLED.3dshapes/OLED_SSD1306_0.96in_SPI.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

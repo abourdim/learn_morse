@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Morse — Vidéos</title>
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--ink:#16191d;--muted:#5a6068;--line:#d3d8dd;--card:#fff;--acc:#d66000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg)}
+:lang(ar) body,body:lang(ar){font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif}
+.brand{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.brand div{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand img{height:40px;width:auto}
+.brand b{font-size:24px;letter-spacing:.04em;flex:1}
+.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+header.intro{max-width:1100px;margin:0 auto;padding:22px 20px 4px}
+h1{margin:0;font-size:clamp(26px,4vw,34px)}
+.sub{margin:4px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--acc);padding:3px 10px;border-radius:6px}
+h2{margin:8px 0 2px;font-size:22px}
+.card p{margin:0 0 12px;color:var(--muted)}
+video{width:100%;max-width:400px;display:block;margin:0 auto;border-radius:10px;background:#000;aspect-ratio:9/16}
+.meta{margin-top:10px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
+.meta a{color:inherit}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="brand"><div>
+  <img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b>
+  <div class="lang" id="lang" role="group" aria-label="Langue">
+    <button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ar" aria-pressed="false">عربي</button>
+  </div>
+</div></header>
+
+<header class="intro">
+  <h1 data-t="title">Vidéos</h1>
+  <p class="sub" data-t="sub">Un teaser court pour donner envie, et une vidéo qui explique la carte.</p>
+</header>
+
+<main>
+  <section class="card">
+    <span class="tag" data-t="t_tag">Teaser · 27 s</span>
+    <h2 data-t="t_h">Tu sais lire ça ?</h2>
+    <p data-t="t_p">Le code SOS, l'arbre Morse qui s'allume, les touches et ce qu'il y a sur la carte.</p>
+    <video controls preload="none" playsinline data-vid="teaser"></video>
+    <div class="meta"><span data-t="dl">Télécharger :</span><a data-file="teaser" data-fmt="9x16" download></a><a data-file="teaser" data-fmt="4x5" download></a></div>
+  </section>
+
+  <section class="card">
+    <span class="tag" data-t="v_tag">Explications · 1 min 12</span>
+    <h2 data-t="v_h">Comment marche la carte</h2>
+    <p data-t="v_p">Les lettres pas à pas, les touches, le quiz, le menu, le charlieplexing et les 10 touches sur une seule broche.</p>
+    <video controls preload="none" playsinline data-vid="video"></video>
+    <div class="meta"><span data-t="dl">Télécharger :</span><a data-file="video" data-fmt="9x16" download></a><a data-file="video" data-fmt="4x5" download></a></div>
+  </section>
+</main>
+
+<footer data-t="foot">Ouvrez cette page depuis le dossier media/ du projet. Format 9:16 pour les stories et Shorts, 4:5 pour les fils d'actualité.</footer>
+
+<script>
+const T={
+ fr:{title:'Vidéos',sub:'Un teaser court pour donner envie, et une vidéo qui explique la carte.',
+  t_tag:'Teaser · 27 s',t_h:'Tu sais lire ça ?',t_p:"Le code SOS, l'arbre Morse qui s'allume, les touches et ce qu'il y a sur la carte.",
+  v_tag:'Explications · 1 min 12',v_h:'Comment marche la carte',v_p:'Les lettres pas à pas, les touches, le quiz, le menu, le charlieplexing et les 10 touches sur une seule broche.',
+  dl:'Télécharger :',foot:"Ouvrez cette page depuis le dossier media/ du projet. Format 9:16 pour les stories et Shorts, 4:5 pour les fils d'actualité.",doc:'Learn Morse — Vidéos',grp:'Langue'},
+ en:{title:'Videos',sub:'A short teaser to spark interest, and a video that explains the board.',
+  t_tag:'Teaser · 27 s',t_h:'Can you read this?',t_p:'The SOS code, the Morse tree lighting up, the keys and what is on the board.',
+  v_tag:'Explainer · 1 min 12',v_h:'How the board works',v_p:'Letters step by step, the keys, the quiz, the menu, charlieplexing and 10 keys on a single pin.',
+  dl:'Download:',foot:'Open this page from the project’s media/ folder. 9:16 for stories and Shorts, 4:5 for feeds.',doc:'Learn Morse — Videos',grp:'Language'},
+ ar:{title:'الفيديوهات',sub:'فيديو قصير يثير الفضول، وفيديو يشرح اللوحة.',
+  t_tag:'إعلان قصير · 27 ثانية',t_h:'هل تستطيع قراءة هذا؟',t_p:'شفرة SOS، وشجرة مورس وهي تضيء، والأزرار، وما تحتويه اللوحة.',
+  v_tag:'شرح · دقيقة و12 ثانية',v_h:'كيف تعمل اللوحة',v_p:'الحروف خطوة بخطوة، والأزرار، والاختبار، والقائمة، والشارلي بليكسينغ، و10 أزرار على منفذ واحد.',
+  dl:'تحميل:',foot:'افتح هذه الصفحة من مجلد media/ في المشروع. صيغة 9:16 للقصص و Shorts، وصيغة 4:5 للمنشورات.',doc:'Learn Morse — الفيديوهات',grp:'اللغة'}
+};
+function setL(l){
+  const d=T[l]; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t])e.textContent=d[e.dataset.t]});
+  document.title=d.doc; document.getElementById('lang').setAttribute('aria-label',d.grp);
+  document.querySelectorAll('video[data-vid]').forEach(v=>{
+    const f=v.dataset.vid+'_'+l+'_9x16'; if(v.getAttribute('src')===f+'.mp4')return;
+    v.pause(); v.poster='posters/'+v.dataset.vid+'_'+l+'.jpg'; v.src=f+'.mp4';
+  });
+  document.querySelectorAll('a[data-file]').forEach(a=>{const f=a.dataset.file+'_'+l+'_'+a.dataset.fmt+'.mp4';a.href=f;a.textContent=f});
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('lm-vlang',l)}catch(e){}
+}
+document.getElementById('lang').onclick=e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)};
+let start='fr'; try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lm-vlang')||'fr'}catch(e){}
+setL(T[start]?start:'fr');
+</script>
+</body>
+</html>

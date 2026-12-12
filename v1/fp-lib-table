@@ -1,0 +1,9 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ESP32-C3_SUPERMINI")(type "KiCad")(uri "${KIPRJMOD}/lib/ESP32-C3_SUPERMINI.pretty")(options "")(descr "ESP32-C3 SuperMini"))
+  (lib (name "BAT_AAA")(type "KiCad")(uri "${KIPRJMOD}/lib/BAT_AAA.pretty")(options "")(descr "AAA holders"))
+  (lib (name "SK12D07VG4")(type "KiCad")(uri "${KIPRJMOD}/lib/SK12D07VG4.pretty")(options "")(descr "slide switch"))
+  (lib (name "OLED")(type "KiCad")(uri "${KIPRJMOD}/lib/OLED.pretty")(options "")(descr "SSD1306 OLED modules"))
+  (lib (name "TYPE-C-31-M-17")(type "KiCad")(uri "${KIPRJMOD}/lib/TYPE-C-31-M-17.pretty")(options "")(descr "USB-C 6-pin power"))
+  (lib (name "haksys")(type "KiCad")(uri "${KIPRJMOD}/lib/haksys.pretty")(options "")(descr "5050 NeoPixel footprint from the v5.1 robot"))
+)

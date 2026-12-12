@@ -1,0 +1,8 @@
+Nouveau projet à l'atelier WORKSHOP DIY : Learn Morse.
+Une carte électronique pour apprendre le code Morse en s'amusant : on tape des points et des traits, le chemin de la lettre s'allume dans un arbre de 27 LED, l'écran affiche la lettre et le buzzer la joue. 8 touches envoient des mots (GO, STOP, LEFT, RIGHT, SOS…), un mode quiz pour s'entraîner.
+
+Et derrière, de vraies notions d'électronique : 27 LED pilotées par 6 fils (charlieplexing), 10 touches lues sur une seule broche (pont diviseur et ADC), écran I2C, NeoPixels, USB-C ou piles.
+
+Atelier pour collèges et lycées : découvrir, comprendre, jouer dans le simulateur. Écoles, clubs et fablabs intéressés : contactez-nous.
+
+#morse #electronique #esp32 #atelier #makers #STEM #WorkshopDIY
