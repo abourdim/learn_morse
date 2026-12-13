@@ -115,6 +115,10 @@ part("J3", "Connector:Conn_01x02_Pin", "JST-PH BAT IN", "Connector_JST:JST_PH_S2
 part("J4", "Connector:Screw_Terminal_01x02", "Screw_Terminal_01x02",
      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",
      {"1": "VBAT", "2": "GND"}, lcsc="C5188442", pcb=dict(pos=(157.98, 216.4), rot=0, back=False), desc=BATIN_DESC)
+# socket for the wired 3xAAA holder MYOUNG BH-AA-B1AJ017 (LCSC C5290185, 2.5 mm plug); J4 on the board
+part("J5", "Connector:Conn_01x02_Pin", "XH 3xAAA", "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+     {"1": "VBAT", "2": "GND"}, lcsc="C158012", pcb=dict(pos=(143.2, 207.7), rot=0, back=False),
+     desc="wired 3xAAA holder MYOUNG BH-AA-B1AJ017 (LCSC C5290185) plugs in here; instead of BT1, never both")
 part("C2", "Device:C", "100nF", C_FP, {"1": "+3V3", "2": "GND"}, lcsc="C314285")
 # second power input: 6-pin USB-C (power only), CC pull-downs so a USB-C charger gives 5V
 part("J2", "TYPE-C-31-M-17:TYPE-C-31-M-17", "USB-C 6P TYPE-C-31-M-17", "haksys:USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder",

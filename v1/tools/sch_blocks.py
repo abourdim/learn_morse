@@ -190,7 +190,7 @@ def write_sch_blocks(g, path):
     P = S.pin
 
     # ================================================================ POWER
-    S.box(10.16, 10.16, 116.84, 96.52, "POWER", "3xAAA or J2 / J3 battery input, USB-C J1 or the SuperMini USB-C")
+    S.box(10.16, 10.16, 116.84, 96.52, "POWER", "3xAAA (BT1 or J4), J2 / J3 battery input, USB-C J1 or the SuperMini USB-C")
     S.part("BT1", 25.4, 60.96, ref_at=(29.21, 59.69, "left"), val_at=(29.21, 62.23, "left"))
     S.part("SW1", 50.8, 43.18, ref_at=(55.88, 43.18, "left"), val_at=(55.88, 45.72, "left"))
     S.part("D1", 66.04, 30.48, 180, ref_at=(66.04, 26.67, None), val_at=(66.04, 34.29, None))
@@ -205,8 +205,12 @@ def write_sch_blocks(g, path):
     S.stub("J3", "1"); S.stub("J3", "2")
     S.part("J4", 91.44, 60.96, ref_at=(93.98, 60.96, "left"), val_at=(93.98, 63.5, "left"))
     S.stub("J4", "1"); S.stub("J4", "2")
-    S.text("J2 JST-PH / J3 screw: external 3.6-5.5 V battery,", 45.72, 73.66)
-    S.text("instead of the AAA cells - never both at once.", 45.72, 76.2)
+    # socket for the wired 3xAAA holder C5290185 (J5 here, J4 on the board)
+    S.part("J5", 27.94, 78.74, ref_at=(25.4, 78.74, "right"), val_at=(25.4, 81.28, "right"))
+    S.stub("J5", "1"); S.stub("J5", "2")
+    S.text("J2 JST-PH / J3 screw: external 3.6-5.5 V battery;", 45.72, 73.66)
+    S.text("J4 XH: wired 3xAAA holder (LCSC C5290185).", 45.72, 76.2)
+    S.text("Use one battery source at a time, never two.", 45.72, 78.74)
     sx, sy = P("SW1", "1")
     S.wire((sx, sy), (sx, 30.48), P("D1", "2"))
     kx, ky = P("D1", "1")
