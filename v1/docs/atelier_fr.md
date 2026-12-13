@@ -30,7 +30,7 @@ découvrent le Morse, puis comprennent **comment une seule petite puce pilote 27
 | Réglages | 2 potentiomètres RK09K sur 2 entrées analogiques (menu, valeur) | Une tension qui varie avec un angle |
 | Son | Buzzer passif piloté par un **transistor MOSFET** AO3400A, résistance de 100 kΩ grille-masse, diode de roue libre | La broche commande, le transistor fournit le courant ; la **fréquence** fait la note |
 | Lumière | 6 **NeoPixels** XL-5050RGBC-2812B (3 dessus, 3 dessous) sur 1 fil de données | Des LED « intelligentes » en chaîne, chacune a son adresse dans la chaîne |
-| Énergie | **USB-C** ou **3 piles AAA**, deux diodes Schottky SS14, interrupteur ON/OFF | Deux sources qui ne se gênent pas (« OU » de diodes) |
+| Énergie | **USB-C**, **3 piles AAA** ou une **batterie externe** 3,6 à 5,5 V (bornier à vis J3 ou prise JST-PH J2), deux diodes Schottky SS14, interrupteur ON/OFF | Deux sources qui ne se gênent pas (« OU » de diodes) |
 | Antenne | Zone sans cuivre sous l'antenne de l'ESP32-C3 | Le métal près d'une antenne réduit la portée |
 
 ## 3. Ce qui est fait avant l'atelier (par l'animateur)
@@ -53,6 +53,7 @@ Sur le rendu (`preview/front_3d.png`) ou dans le simulateur, repérer :
 | Les 8 touches des mots, avec leur code Morse | moitié droite |
 | L'écran, les 2 boutons tournants, le buzzer | en haut à droite |
 | L'ESP32-C3, l'USB-C, l'interrupteur, les 3 piles | en bas à droite |
+| L'entrée batterie externe (bornier vert J3, prise blanche JST J2) | en bas, sous la touche DASH |
 | Les pistes de cuivre et les plans de masse | partout (`preview/routing.svg`) |
 
 ## 5. Bonnes pratiques
@@ -132,7 +133,7 @@ niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulemen
 
 | Astuce | Ce qu'il faut comprendre | Petite activité |
 |---|---|---|
-| **Deux sources d'énergie** | USB-C et piles passent chacune par une diode SS14 vers le 5 V. Une diode ne laisse passer le courant que dans un sens : l'USB ne peut pas « recharger » les piles AAA (ce qui serait dangereux), et les piles ne remontent pas dans le câble USB | Au multimètre : mesurer le 5 V avec l'USB seul, les piles seules, les deux. Pourquoi un peu moins de 5 V ? (La diode « mange » environ 0,3 V) |
+| **Deux sources d'énergie** | USB-C et piles passent chacune par une diode SS14 vers le 5 V. Une diode ne laisse passer le courant que dans un sens : l'USB ne peut pas « recharger » les piles AAA (ce qui serait dangereux), et les piles ne remontent pas dans le câble USB. Une batterie externe sur J2 ou J3 prend le même chemin que les piles (interrupteur puis diode D1) : la diode bloque aussi une batterie branchée à l'envers. Jamais les piles et une batterie externe en même temps. | Au multimètre : mesurer le 5 V avec l'USB seul, les piles seules, les deux. Pourquoi un peu moins de 5 V ? (La diode « mange » environ 0,3 V) |
 | **Potentiomètres limités à 2,5 V** | L'ADC de l'ESP32-C3 ne mesure pas au-delà d'environ 2,5 V. Une résistance de 3,3 kΩ au-dessus de chaque potentiomètre de 10 kΩ limite le haut de la course à 3,3 × 10 / 13,3 = 2,48 V | Simulateur : tourner un bouton à fond et lire POT1 ou POT2 dans les mesures |
 | **Le transistor du buzzer** | Une broche donne quelques milliampères ; le buzzer en veut plus. Le MOSFET AO3400A sert d'interrupteur commandé : la broche ouvre et ferme le transistor, le courant vient du 5 V. La diode protège le transistor quand le buzzer (une bobine) se coupe. Une résistance de 100 kΩ entre la grille et la masse garde le transistor bloqué quand la broche flotte (démarrage, téléversement) | Changer la note dans le menu (TON) et l'écouter : la note, c'est la fréquence à laquelle le transistor s'ouvre et se ferme |
 | **Le bus I2C de l'écran** | 2 fils (SDA données, SCL horloge) partagés par tous les appareils I2C, chacun a une adresse (l'écran : 0x3C). Les fils ne sont jamais poussés à 3,3 V : ce sont les résistances de 4,7 kΩ qui les remontent | Trouver sur la carte les deux résistances de tirage de 4,7 kΩ près de l'écran |
@@ -185,5 +186,6 @@ niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulemen
 - Fabriquer ou non des cartes pour une suite de l'atelier : assemblage CMS chez JLCPCB recommandé.
 - Programmation en blocs ou en code Arduino ; le firmware est à écrire, à partir de la logique validée
   dans le simulateur.
-- Les NeoPixels 5050 ont une empreinte « soudure à la main », et 3 d'entre elles sont **sous la carte** :
+- Toutes les empreintes CMS sont en version « soudure à la main » (pastilles allongées : 0805, SOT-23, SMA,
+  SOD-123, USB-C, NeoPixels 5050), et 3 NeoPixels sont **sous la carte** :
   pour une fabrication, assemblage des deux faces chez JLCPCB (plus cher), ou soudure à la main.

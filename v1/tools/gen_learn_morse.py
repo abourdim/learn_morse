@@ -81,8 +81,8 @@ ROW_PITCH = 23.5 / 3      # preset rows: 3 pitches = AAA holder hole spacing
 # ---------------------------------------------------------------- parts
 LED_FP = "LED_THT:LED_D3.0mm"
 SW_FP = "Button_Switch_THT:SW_PUSH-12mm"   # 12x12 mm tact switch, THT
-R_FP = "Resistor_SMD:R_0805_2012Metric"
-C_FP = "Capacitor_SMD:C_0805_2012Metric"
+R_FP = "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+C_FP = "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 
 parts = []
 def part(ref, lib_id, value, fp, pins, lcsc="", pcb=None, desc=""):
@@ -103,19 +103,27 @@ part("BT1", "BAT_AAA:BatteryHolder_3xAAA", "3xAAA", "BAT_AAA:BatteryHolder_3xAAA
      {"1": "VBAT", "2": "GND"}, pcb=dict(pos=(181.3, 179.0), rot=0, back=False))  # right half, under the preset keys
 part("SW1", "SK12D07VG4:SK12D07VG4", "ON/OFF", "SK12D07VG4:SK12D07VG4",
      {"COM": "VBAT", "1": "VBAT_SW", "2": NC}, lcsc="C393937")
-part("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA",
+part("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA_Handsoldering",
      {"1": "+5V", "2": "VBAT_SW"}, lcsc="C2480",
      desc="blocks USB 5V from pushing current into the AAA cells")
 part("C1", "Device:C", "10uF", C_FP, {"1": "+5V", "2": "GND"}, lcsc="C15850")
+# external battery input, same pair as the 2WD / 4WD robots (final board refs: J2 JST-PH, J3 screw terminal).
+# In parallel with the AAA holder, so it also goes through SW1 and D1 (D1 blocks a reversed plug). 3.6-5.5 V.
+BATIN_DESC = "external battery 3.6-5.5 V (+ on pin 1), fit instead of the AAA cells; goes through SW1 and D1"
+part("J3", "Connector:Conn_01x02_Pin", "JST-PH BAT IN", "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+     {"1": "VBAT", "2": "GND"}, lcsc="C173752", pcb=dict(pos=(165.6, 214.55), rot=0, back=False), desc=BATIN_DESC)
+part("J4", "Connector:Screw_Terminal_01x02", "Screw_Terminal_01x02",
+     "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",
+     {"1": "VBAT", "2": "GND"}, lcsc="C5188442", pcb=dict(pos=(157.98, 216.4), rot=0, back=False), desc=BATIN_DESC)
 part("C2", "Device:C", "100nF", C_FP, {"1": "+3V3", "2": "GND"}, lcsc="C314285")
 # second power input: 6-pin USB-C (power only), CC pull-downs so a USB-C charger gives 5V
-part("J2", "TYPE-C-31-M-17:TYPE-C-31-M-17", "USB-C 6P TYPE-C-31-M-17", "TYPE-C-31-M-17:TYPEC31M17",
+part("J2", "TYPE-C-31-M-17:TYPE-C-31-M-17", "USB-C 6P TYPE-C-31-M-17", "haksys:USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder",
      {"A5": "CC1", "A9": "VUSB", "A12": "GND", "B5": "CC2", "B9": "VUSB", "B12": "GND",
       "MH1": "GND", "MH2": "GND", "MH3": "GND", "MH4": "GND"},
      desc="power-only USB-C input on the board edge")
 part("R23", "Device:R", "5.1k", R_FP, {"1": "CC1", "2": "GND"}, lcsc="C27834", desc="USB-C CC1 sink pull-down")
 part("R24", "Device:R", "5.1k", R_FP, {"1": "CC2", "2": "GND"}, lcsc="C27834", desc="USB-C CC2 sink pull-down")
-part("D3", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", {"1": "+5V", "2": "VUSB"}, lcsc="C2480",
+part("D3", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA_Handsoldering", {"1": "+5V", "2": "VUSB"}, lcsc="C2480",
      desc="keeps J2, the SuperMini USB and the cells from feeding each other")
 # OLED 128x64 I2C (module pin order GND VCC SCL SDA)
 part("U2", "OLED:SSD1306_0.96in_I2C", "OLED 128x64 SSD1306 I2C", "OLED:OLED_SSD1306_0.96in_I2C",
@@ -154,13 +162,13 @@ for i in range(6):
 part("BZ1", "Device:Buzzer", "Passive buzzer 5V 12x9.5", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
      {"1": "+5V", "2": "BUZ_N"}, pcb=dict(pos=(131.2, 204.0), rot=0, back=False),
      desc="passive (driven by PWM tone) - top side, next to the battery holder")
-part("Q1", "Transistor_FET:Q_NMOS_GSD", "AO3400A", "Package_TO_SOT_SMD:SOT-23",
+part("Q1", "Transistor_FET:Q_NMOS_GSD", "AO3400A", "Package_TO_SOT_SMD:SOT-23_Handsoldering",
      {"1": "BUZ_B", "2": "GND", "3": "BUZ_N"}, lcsc="C347475",
      desc="N-MOSFET 30V 5.8A, Vgs(th) ~1V: fully on from 3.3V (in stock)")
 part("R19", "Device:R", "1k", R_FP, {"1": "BUZ", "2": "BUZ_B"}, lcsc="C17513", desc="gate resistor")
 part("R30", "Device:R", "100k", R_FP, {"1": "BUZ_B", "2": "GND"}, lcsc="C17407",
      desc="gate pull-down: keeps Q1 off while GPIO10 floats (reset, flashing)")
-part("D2", "Device:D", "1N4148W", "Diode_SMD:D_SOD-123", {"1": "+5V", "2": "BUZ_N"}, lcsc="C81598",
+part("D2", "Device:D", "1N4148W", "haksys:D_SOD-123_HandSolder", {"1": "+5V", "2": "BUZ_N"}, lcsc="C81598",
      desc="flyback diode across the buzzer coil")
 # two menu knobs ALPS RK09K1130A6S 10k (LCSC C209770); 3.3k on top keeps the wiper <= 2.5V (C3 ADC range)
 for i, py in enumerate((106.0, 120.5)):
@@ -215,7 +223,7 @@ LIBFILES = {
     "ESP32-C3_SUPERMINI": f"{LIB}/ESP32-C3_SUPERMINI.kicad_sym",
     "BAT_AAA": f"{LIB}/BAT_AAA.kicad_sym", "SK12D07VG4": f"{LIB}/SK12D07VG4.kicad_sym",
     "OLED": f"{LIB}/OLED.kicad_sym",
-    "LED": f"{KSYM}/LED.kicad_sym",
+    "LED": f"{KSYM}/LED.kicad_sym", "Connector": f"{KSYM}/Connector.kicad_sym",
     "TYPE-C-31-M-17": f"{LIB}/TYPE-C-31-M-17.kicad_sym",
 }
 _libtext = {}
@@ -543,7 +551,8 @@ def write_pcb(path, netmap):
     # keys and preset table
     text("DOT  .", 111.0, 194.6, 1.4, 0.22)
     text("DASH  -", 159.0, 194.6, 1.4, 0.22)
-    text("MENU", 208.5, 133.8, 1.0, 0.18)
+    text("MENU", 185.39, 134.3, 1.6, 0.25)       # under the left knob (RV2): picks the setting
+    text("VALUE", 244.64, 134.3, 1.6, 0.25)      # under the right knob (RV1): changes it
     add_logo(b, 135.0, 190.0)
     for k, word in enumerate(PRESETS):
         col, row = divmod(k, 4)

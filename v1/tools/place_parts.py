@@ -54,7 +54,7 @@ MODELS = {   # footprint -> (model, offset mm, rotate deg); the libraries ship n
     "ESP32-C3_SUPERMINI:MODULE_ESP32-C3_SUPERMINI":
         ("${KIPRJMOD}/lib/ESP32-C3_SUPERMINI.3dshapes/ESP32-C3_SUPERMINI.step", (0, 0, 0), (-90, 0, 0)),
     "SK12D07VG4:SK12D07VG4": ("${KIPRJMOD}/lib/SK12D07VG4.3dshapes/SK12D07VG4_standin.step", (0, 0, 0), (0, 0, 0)),
-    "TYPE-C-31-M-17:TYPEC31M17":     # GCT USB4125 6P: same pads, shifted 3.4 mm towards the board edge
+    "haksys:USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder":     # GCT USB4125 6P: same pads, shifted 3.4 mm towards the board edge
         (K3D + "/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal.step", (0, 3.4, 0), (0, 0, 0)),
     "Button_Switch_THT:SW_PUSH-12mm":
         (K3D + "/Button_Switch_THT.3dshapes/SW_PUSH-12mm_Wuerth-430476085716.step", (0, 0, 0), (0, 0, 0)),
