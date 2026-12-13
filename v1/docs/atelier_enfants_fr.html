@@ -95,10 +95,15 @@ svg text{unicode-bidi:plaintext}
 #flow .blk:focus-visible rect{stroke:var(--yel);stroke-width:6}
 @media print{.brand,nav.scroll,iframe{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.torch{display:flex;justify-content:center;padding:14px;background:#16233a;border-radius:12px}#torch{width:84px;height:84px;border-radius:50%;background:#39424e;border:4px solid #5b6573}#torch.on{background:#fff6b0;border-color:#ffd400;box-shadow:0 0 36px 14px #ffd400}
+#qa button.ok{background:#3ddc5a;border-color:#1a7d31}#qa button.ko{background:#ff4136;border-color:#a5150c;color:#fff}
+.flag{width:28px;height:19px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.langs a{padding:4px 8px;align-items:center;justify-items:center}
 </style>
 </head>
 <body>
-<header class="brand"><div class="wrap"><img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b><span class="sub">Mission Morse</span><nav class="langs" aria-label="Langue"><a href="atelier_enfants_fr.html" lang="fr" aria-current="page">FR</a><a href="atelier_enfants_en.html" lang="en">EN</a><a href="atelier_enfants_ar.html" lang="ar">عربي</a></nav></div></header>
+<header class="brand"><div class="wrap"><img src="../simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b><span class="sub">Mission Morse</span><nav class="langs" aria-label="Langue"><a href="atelier_enfants_fr.html" lang="fr" aria-current="page" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg><span class="vh">Français</span></a><a href="atelier_enfants_en.html" lang="en" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><g><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#c8102e" stroke-width="6"/></g></svg><span class="vh">English</span></a><a href="atelier_enfants_ar.html" lang="ar" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="15" height="20" fill="#006233"/><rect x="15" width="15" height="20" fill="#fff"/><path d="M17.3,5.6 A5,5 0 1 0 17.3,14.4 A4,4 0 1 1 17.3,5.6 Z" fill="#d21034"/><path d="M18.6,7.7 L19.1,9.3 L20.8,9.3 L19.4,10.3 L19.9,11.9 L18.6,10.9 L17.2,11.9 L17.7,10.3 L16.4,9.3 L18,9.3 Z" fill="#d21034"/></svg><span class="vh">العربية</span></a></nav></div></header>
 
 <div class="hero">
   <div class="wrap">
@@ -153,6 +158,11 @@ svg text{unicode-bidi:plaintext}
         <svg id="rhy" viewBox="0 0 640 86" role="img" aria-label="Rythme du mot joué"></svg>
         <p class="note"><b>1 unité</b> = un point. Un trait = 3 unités. Silence : 1 unité entre deux signes, 3 entre deux lettres, 7 entre deux mots.</p>
       </div>
+      <div class="card" style="margin-top:12px;padding:10px 12px">
+        <h3 style="font-size:18px">La lampe de poche Morse</h3>
+        <div class="torch"><div id="torch"></div></div>
+        <p class="note">La nuit, les marins envoyaient le Morse d’un bateau à l’autre avec une grosse lampe. Joue un mot et regarde la lampe clignoter.</p>
+      </div>
       <div class="qa" style="margin-top:12px">
         <details><summary>Petit défi : quelle lettre fait · — · ?</summary><p>R ! Point (on va sur E), trait (on va sur A), point (on arrive sur R).</p></details>
         <details><summary>Pourquoi E et T sont si courts ?</summary><p>Ce sont les lettres les plus utilisées en anglais : les inventeurs du Morse leur ont donné les codes les plus rapides.</p></details>
@@ -167,6 +177,19 @@ svg text{unicode-bidi:plaintext}
   <span class="tag">Mission 2 · 25 min</span>
   <h2>27 lampes avec seulement 6 fils</h2>
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Ma puce n'a pas 27 sorties ! L'astuce s'appelle le <b>charlieplexing</b>. Chaque fil peut faire 3 choses : <b style="color:#e5281c">H</b> (il pousse le courant, 3,3 V), <b style="color:#2f7fe0">L</b> (il avale le courant, 0 V) ou <b>Z</b> (il ne fait rien, il « flotte »). Une lampe s'allume quand le courant entre par sa patte + (fil H) et sort par sa patte − (fil L).</div></div>
+  <div class="card" style="margin-bottom:20px">
+    <h3>D’abord : comment s’allume une LED ?</h3>
+    <div class="two">
+      <svg id="ledc" viewBox="0 0 400 230" role="img" aria-label="Pile, résistance et LED en boucle"></svg>
+      <div>
+        <p>Le courant part du <b>+</b> de la pile, traverse la <b>résistance</b> puis la <b>LED</b>, et revient au <b>−</b>. Une LED est une <b>porte à sens unique</b> : retournée, plus rien ne passe.</p>
+        <div class="row"><button id="ledflip">Retourner la LED</button></div>
+        <div class="row" style="margin-top:8px"><label for="ledr"><b>Résistance</b></label><input id="ledr" type="range" min="100" max="2000" step="10" value="330" style="flex:1"></div>
+        <p class="big" id="ledi" style="font-size:26px" aria-live="polite"></p>
+        <p class="note">Petite résistance : beaucoup de courant, la LED brille fort. Grande résistance : peu de courant. C’est pour ça qu’un fil <b>H</b> et un fil <b>L</b> suffisent : le courant va seulement du H vers le L.</p>
+      </div>
+    </div>
+  </div>
   <div class="two">
     <div class="card">
       <h3>Les 6 fils de la carte</h3>
@@ -220,6 +243,13 @@ svg text{unicode-bidi:plaintext}
         <div class="meter"><span id="vbar"></span></div>
         <p id="vsay" style="font-size:20px;margin-top:10px">Aucune touche : le fil est tiré tout en haut.</p>
         <label class="row" style="gap:8px"><input type="checkbox" id="two" style="width:24px;height:24px"> Appuyer sur deux touches en même temps</label>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Comment je mesure : l’ADC</h3>
+        <p>Ma puce transforme la tension en <b>nombre</b>, de 0 à 4095 : une règle à 4096 graduations, jusqu’à 2,5 V. Bouge la tension et regarde le nombre.</p>
+        <input id="adcv" type="range" min="0" max="3300" step="5" value="1200" aria-label="Tension">
+        <svg id="adcsvg" viewBox="0 0 420 96" role="img" aria-label="Règle de l’ADC avec les marches des touches"></svg>
+        <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>
       </div>
       <div class="qa" style="margin-top:14px">
         <details><summary>Pourquoi toutes les résistances sont pareilles ?</summary><p>La hauteur d'une marche dépend seulement du <b>nombre</b> de résistances en dessous : 3,3 V × marches / 13. Si toutes changent un peu ensemble (la chaleur, par exemple), les marches restent au même endroit.</p></details>
@@ -298,6 +328,11 @@ svg text{unicode-bidi:plaintext}
   <span class="tag">Mission 6 · 40 min</span>
   <h2>Les défis</h2>
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Coche chaque défi réussi. Ta barre de score monte !</div></div>
+  <div class="card" style="margin-bottom:18px">
+    <h3>Le quiz express de Bip</h3>
+    <div class="row" style="align-items:flex-start;gap:16px"><svg viewBox="0 0 64 64" class="robot" id="qbot" style="width:72px;height:72px;flex:none"></svg><div style="flex:1;min-width:220px"><p id="qq" style="font-size:20px;font-weight:600;margin:0 0 10px"></p><div class="row" id="qa"></div><p id="qr" aria-live="polite" style="min-height:1.6em"></p></div></div>
+    <div class="row"><button id="qnext">Question suivante</button><span class="big" id="qs" style="font-size:24px"></span></div>
+  </div>
   <div class="meter" style="margin-bottom:16px"><span id="score"></span></div>
   <div class="chal" id="chal"></div>
 </div></section>
@@ -339,6 +374,17 @@ svg text{unicode-bidi:plaintext}
       "La puce mesure 2312 mV et reconnaît la marche : c’est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s’allume en rouge.",
       "En même temps, elle ouvre et ferme le transistor 700 fois par seconde : biiip !", "Elle écrit la lettre sur l’écran par les 2 fils I2C.",
       "Et elle envoie des couleurs aux NeoPixels sur un seul fil."]},
+  cell: "pile 3,3 V", resw: "résistance", ledI: (ma, r) => ma + " mA avec " + r + " Ω", ledOff: "LED retournée : 0 mA, la porte est fermée",
+  adcTop: "Au-dessus de 2,5 V : la règle est pleine, aucune touche", adcKey: k => "C’est la marche de la touche <b>" + k + "</b>", adcNone: "Entre deux marches : aucune touche",
+  qok: "Bravo !", qko: "Pas tout à fait…", qend: (n, t) => "Score : " + n + " / " + t, qagain: "Rejouer",
+  quiz: [
+    {q:"Quelle lettre fait · — ?", a:["E", "A", "N", "T"], ok:1, why:"Point : on va sur E. Trait : on arrive sur A."},
+    {q:"Combien de lampes peut-on allumer avec 6 fils en charlieplexing ?", a:["6", "12", "30", "36"], ok:2, why:"6 × 5 = 30. La carte en utilise 27."},
+    {q:"Que fait une LED montée à l’envers ?", a:["Elle brille plus fort", "Elle ne s’allume pas", "Elle change de couleur"], ok:1, why:"C’est une porte à sens unique : le courant ne passe plus."},
+    {q:"Combien de fils pour lire les 10 touches ?", a:["1", "2", "10"], ok:0, why:"Un seul : chaque touche donne une tension différente."},
+    {q:"À quoi sert le transistor du buzzer ?", a:["À faire de la lumière", "À ouvrir et fermer le courant très vite", "À mesurer la tension"], ok:1, why:"C’est un robinet électrique : 700 fois par seconde, ça fait une note."},
+    {q:"Quel est le code de SOS ?", a:["··· ——— ···", "——— ··· ———", "·—· ·—·"], ok:0, why:"S = trois points, O = trois traits."}
+  ],
   units: n => n + " unités", lamps: n => n + " lampe" + (n > 1 ? "s" : ""),
   ch: ["Écrire mon prénom en Morse dans le simulateur", "Trouver le chemin de Q sans regarder", "Gagner 8 sur 10 au QUIZ",
     "Expliquer à un copain pourquoi 6 fils suffisent", "Dire quelle tension donne la touche STOP", "Trouver quels fils sont H et L quand R s'allume",
@@ -425,7 +471,7 @@ function showPath(t, c, prog) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function animEl(t, prefix, el) {
   const d = unit * (el === "." ? 1 : 3), child = BYC[prefix + el], t0 = performance.now();
-  beep(d);
+  beep(d); torch(d);
   while (performance.now() - t0 < d) { showPath(t, prefix, {child, p:(performance.now() - t0) / d}); await new Promise(requestAnimationFrame); }
   showPath(t, prefix + el);
 }
@@ -851,6 +897,92 @@ function saveCh() {
 saveCh();
 
 /* mascot blinks */
+
+/* ---------- torch (mission 1) */
+function torch(ms) { const t = $("torch"); if (!t) return; t.classList.add("on"); clearTimeout(torch.k); torch.k = setTimeout(() => t.classList.remove("on"), ms); }
+
+/* ---------- LED circuit (mission 2) */
+const lc = $("ledc"); let ledFlip = false, ledPhase = 0, ledLast = 0;
+const LOOP = "M60,95 L60,40 L340,40 L340,190 L60,190 L60,135";
+function drawLedC() {
+  lc.innerHTML = "";
+  S("path", {d:LOOP, fill:"none", stroke:"currentColor", "stroke-width":3}, lc);
+  // battery (long + plate on top)
+  S("rect", {x:40, y:95, width:40, height:40, fill:"var(--card)"}, lc);
+  S("line", {x1:38, y1:105, x2:82, y2:105, stroke:"#ff4136", "stroke-width":5}, lc);
+  S("line", {x1:48, y1:125, x2:72, y2:125, stroke:"#2f7fe0", "stroke-width":5}, lc);
+  S("text", {x:92, y:103, "font-size":18, "font-weight":700, fill:"#ff4136"}, lc).textContent = "+";
+  S("text", {x:92, y:133, "font-size":18, "font-weight":700, fill:"#2f7fe0"}, lc).textContent = "−";
+  S("text", {x:112, y:122, "font-size":14, fill:"currentColor"}, lc).textContent = L.cell;
+  // resistor on top
+  S("rect", {x:150, y:30, width:100, height:20, fill:"var(--card)"}, lc);
+  const zz = []; for (let j = 0; j <= 8; j++) zz.push(`${150 + j * 12.5},${40 + (j % 2 ? -9 : 9) * (j && j < 8 ? 1 : 0)}`);
+  S("polyline", {points:zz.join(" "), fill:"none", stroke:"currentColor", "stroke-width":3}, lc);
+  S("text", {x:200, y:22, "text-anchor":"middle", "font-size":14, fill:"currentColor"}, lc).textContent = L.resw;
+  // LED on the right side, current flows down
+  S("rect", {x:325, y:95, width:30, height:42, fill:"var(--card)"}, lc);
+  lc.glow = S("circle", {cx:340, cy:115, r:26, fill:"#ff4136", opacity:0, style:"filter:blur(6px)"}, lc);
+  const g = S("g", {transform:ledFlip ? "rotate(180 340 115)" : ""}, lc);
+  S("path", {d:"M326,100 L354,100 L340,124 Z", fill:"#ff4136", stroke:"currentColor", "stroke-width":2}, g);
+  S("line", {x1:324, y1:126, x2:356, y2:126, stroke:"currentColor", "stroke-width":3}, g);
+  S("text", {x:366, y:120, "font-size":15, "font-weight":700, fill:"currentColor"}, lc).textContent = "LED";
+  lc.dots = []; for (let i = 0; i < 14; i++) lc.dots.push(S("circle", {r:5, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":1}, lc));
+  lc.path = S("path", {d:LOOP, fill:"none", stroke:"none"}, lc); lc.len = lc.path.getTotalLength();
+}
+function ledMa() { return ledFlip ? 0 : (3.3 - 2.0) / +$("ledr").value * 1000; }
+function ledText() { const ma = ledMa(); $("ledi").textContent = ledFlip ? L.ledOff : L.ledI(ma.toFixed(1).replace(".", L.dec), $("ledr").value); lc.glow.setAttribute("opacity", Math.min(1, ma / 13).toFixed(2)); }
+function ledFrame(now) {
+  const dt = ledLast ? Math.min(50, now - ledLast) : 0; ledLast = now;
+  const ma = ledMa(); ledPhase = (ledPhase + dt * ma * (reduce ? 0 : .012)) % (lc.len / lc.dots.length);
+  lc.dots.forEach((d, i) => { const p = lc.path.getPointAtLength((i * lc.len / lc.dots.length + ledPhase) % lc.len); d.setAttribute("cx", p.x); d.setAttribute("cy", p.y); d.setAttribute("opacity", ma ? 1 : 0); });
+  requestAnimationFrame(ledFrame);
+}
+drawLedC(); ledText(); requestAnimationFrame(ledFrame);
+$("ledr").oninput = ledText;
+$("ledflip").onclick = () => { ledFlip = !ledFlip; $("ledflip").classList.toggle("on", ledFlip); drawLedC(); ledText(); };
+
+/* ---------- ADC ruler (mission 3) */
+const as = $("adcsvg"), KS = ["1", "2", "3", "4", "5", "6", "7", "8", "·", "—"];
+function drawAdc() {
+  const mv = +$("adcv").value, n = Math.round(Math.min(mv, 2500) / 2500 * 4095), x0 = 20, w = 380, X = v => x0 + Math.min(v, 2500) / 2500 * w;
+  as.innerHTML = "";
+  S("rect", {x:x0, y:30, width:w, height:22, rx:4, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":2}, as);
+  S("rect", {x:x0, y:30, width:X(mv) - x0, height:22, rx:4, fill:"#2f7fe0", opacity:.55}, as);
+  for (let k = 0; k <= 4096; k += 256) { const x = x0 + k / 4096 * w; S("line", {x1:x, y1:30, x2:x, y2:k % 1024 ? 38 : 46, stroke:"#1b1f24", "stroke-width":1}, as); }
+  for (const k of [0, 1024, 2048, 3072, 4095]) S("text", {x:x0 + k / 4095 * w, y:90, "text-anchor":"middle", "font-size":11, fill:"currentColor"}, as).textContent = k;
+  TAP.forEach((v, i) => { const x = X(v); S("line", {x1:x, y1:22, x2:x, y2:30, stroke:i === 8 ? "#1a7d31" : i === 9 ? "#a5150c" : "#2f7fe0", "stroke-width":3}, as);
+    S("text", {x, y:16, "text-anchor":"middle", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = KS[i]; });
+  const x = X(mv); S("path", {d:`M${x},56 l-7,12 l14,0 Z`, fill:"#ff4136"}, as);
+  S("text", {x:x > x0 + w - 60 ? x - 10 : x + 10, y:68, "text-anchor":x > x0 + w - 60 ? "end" : "start", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = (mv / 1000).toFixed(2).replace(".", L.dec) + " V";
+  $("adcn").textContent = n;
+  let best = 0; for (let i = 1; i < TAP.length; i++) if (Math.abs(TAP[i] - mv) < Math.abs(TAP[best] - mv)) best = i;
+  $("adck").innerHTML = mv > 2500 ? L.adcTop : Math.abs(TAP[best] - mv) <= 60 ? L.adcKey(NAMES[best]) : L.adcNone;
+}
+$("adcv").oninput = drawAdc; drawAdc();
+
+/* ---------- Bip's quiz (mission 6) */
+let qi = 0, qn = 0, qdone = false;
+function quizShow() {
+  const Q = L.quiz[qi]; qdone = false;
+  $("qq").textContent = (qi + 1) + ". " + Q.q; $("qr").textContent = ""; $("qs").textContent = L.qend(qn, L.quiz.length);
+  const box = $("qa"); box.innerHTML = "";
+  Q.a.forEach((txt, i) => { const b = document.createElement("button"); b.textContent = txt; b.onclick = () => quizPick(i, b); box.appendChild(b); });
+  $("qnext").textContent = $("qnext").dataset.t || ($("qnext").dataset.t = $("qnext").textContent);
+}
+function quizPick(i, b) {
+  if (qdone) return; qdone = true;
+  const Q = L.quiz[qi], ok = i === Q.ok, head = $("qbot").querySelector('rect[x="8"]');
+  b.classList.add(ok ? "ok" : "ko"); if (!ok) $("qa").children[Q.ok].classList.add("ok");
+  if (ok) qn++;
+  $("qr").innerHTML = "<b>" + (ok ? L.qok : L.qko) + "</b> " + Q.why;
+  head.setAttribute("fill", ok ? "#3ddc5a" : "#ff4136"); setTimeout(() => head.setAttribute("fill", "#ffd400"), 900);
+  beep(ok ? 120 : 260, ok ? 990 : 220);
+  $("qs").textContent = L.qend(qn, L.quiz.length);
+  if (qi === L.quiz.length - 1) $("qnext").textContent = L.qagain;
+}
+$("qnext").onclick = () => { if (qi === L.quiz.length - 1) { qi = 0; qn = 0; } else qi++; quizShow(); };
+quizShow();
+
 if (!reduce) setInterval(() => { document.querySelectorAll(".robot .eye").forEach(e => { e.setAttribute("r", 1); setTimeout(() => e.setAttribute("r", 5), 140); }); }, 3800);
 }
 </script>

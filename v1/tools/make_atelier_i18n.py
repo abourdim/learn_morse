@@ -13,6 +13,19 @@ SRC = os.path.join(DOCS, "atelier_enfants_fr.html")
 
 # (French, English, Arabic). Longest pieces first so a short piece never cuts a long one.
 T = [
+# ---- enrichment: torch, LED circuit, ADC ruler, quiz
+('<div class="card" style="margin-top:12px;padding:10px 12px">\n        <h3 style="font-size:18px">La lampe de poche Morse</h3>\n        <div class="torch"><div id="torch"></div></div>\n        <p class="note">La nuit, les marins envoyaient le Morse d’un bateau à l’autre avec une grosse lampe. Joue un mot et regarde la lampe clignoter.</p>\n      </div>\n      ',
+ '<div class="card" style="margin-top:12px;padding:10px 12px">\n        <h3 style="font-size:18px">The Morse flashlight</h3>\n        <div class="torch"><div id="torch"></div></div>\n        <p class="note">At night, sailors sent Morse from ship to ship with a big lamp. Play a word and watch the lamp blink.</p>\n      </div>\n      ',
+ '<div class="card" style="margin-top:12px;padding:10px 12px">\n        <h3 style="font-size:18px">مصباح مورس</h3>\n        <div class="torch"><div id="torch"></div></div>\n        <p class="note">في الليل، كان البحّارة يرسلون شفرة مورس من سفينة إلى أخرى بمصباح كبير. شغّل كلمة وشاهد المصباح يومض.</p>\n      </div>\n      '),
+('<div class="card" style="margin-bottom:20px">\n    <h3>D’abord : comment s’allume une LED ?</h3>\n    <div class="two">\n      <svg id="ledc" viewBox="0 0 400 230" role="img" aria-label="Pile, résistance et LED en boucle"></svg>\n      <div>\n        <p>Le courant part du <b>+</b> de la pile, traverse la <b>résistance</b> puis la <b>LED</b>, et revient au <b>−</b>. Une LED est une <b>porte à sens unique</b> : retournée, plus rien ne passe.</p>\n        <div class="row"><button id="ledflip">Retourner la LED</button></div>\n        <div class="row" style="margin-top:8px"><label for="ledr"><b>Résistance</b></label><input id="ledr" type="range" min="100" max="2000" step="10" value="330" style="flex:1"></div>\n        <p class="big" id="ledi" style="font-size:26px" aria-live="polite"></p>\n        <p class="note">Petite résistance : beaucoup de courant, la LED brille fort. Grande résistance : peu de courant. C’est pour ça qu’un fil <b>H</b> et un fil <b>L</b> suffisent : le courant va seulement du H vers le L.</p>\n      </div>\n    </div>\n  </div>\n  ',
+ '<div class="card" style="margin-bottom:20px">\n    <h3>First: how does an LED light up?</h3>\n    <div class="two">\n      <svg id="ledc" viewBox="0 0 400 230" role="img" aria-label="Battery, resistor and LED in a loop"></svg>\n      <div>\n        <p>The current leaves the <b>+</b> of the battery, goes through the <b>resistor</b> then the <b>LED</b>, and comes back to the <b>−</b>. An LED is a <b>one-way door</b>: turned around, nothing gets through.</p>\n        <div class="row"><button id="ledflip">Turn the LED around</button></div>\n        <div class="row" style="margin-top:8px"><label for="ledr"><b>Resistor</b></label><input id="ledr" type="range" min="100" max="2000" step="10" value="330" style="flex:1"></div>\n        <p class="big" id="ledi" style="font-size:26px" aria-live="polite"></p>\n        <p class="note">Small resistor: lots of current, the LED shines brightly. Big resistor: little current. That is why one <b>H</b> wire and one <b>L</b> wire are enough: the current only goes from H to L.</p>\n      </div>\n    </div>\n  </div>\n  ',
+ '<div class="card" style="margin-bottom:20px">\n    <h3>أولًا: كيف يُضيء مصباح LED؟</h3>\n    <div class="two">\n      <svg id="ledc" viewBox="0 0 400 230" role="img" aria-label="بطارية ومقاومة ومصباح LED في دائرة"></svg>\n      <div>\n        <p>يخرج التيار من قطب <b>+</b> للبطارية، ويمرّ عبر <b>المقاومة</b> ثم <b>مصباح LED</b>، ويعود إلى القطب <b>−</b>. مصباح LED <b>باب باتجاه واحد</b>: إذا قلبناه لا يمرّ شيء.</p>\n        <div class="row"><button id="ledflip">اقلب مصباح LED</button></div>\n        <div class="row" style="margin-top:8px"><label for="ledr"><b>المقاومة</b></label><input id="ledr" type="range" min="100" max="2000" step="10" value="330" style="flex:1"></div>\n        <p class="big" id="ledi" style="font-size:26px" aria-live="polite"></p>\n        <p class="note">مقاومة صغيرة: تيار كبير ويُضيء المصباح بقوة. مقاومة كبيرة: تيار قليل. لهذا يكفي سلك <b>H</b> وسلك <b>L</b>: التيار يذهب فقط من H إلى L.</p>\n      </div>\n    </div>\n  </div>\n  '),
+('<div class="card" style="margin-top:14px">\n        <h3>Comment je mesure : l’ADC</h3>\n        <p>Ma puce transforme la tension en <b>nombre</b>, de 0 à 4095 : une règle à 4096 graduations, jusqu’à 2,5 V. Bouge la tension et regarde le nombre.</p>\n        <input id="adcv" type="range" min="0" max="3300" step="5" value="1200" aria-label="Tension">\n        <svg id="adcsvg" viewBox="0 0 420 96" role="img" aria-label="Règle de l’ADC avec les marches des touches"></svg>\n        <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>\n      </div>\n      ',
+ '<div class="card" style="margin-top:14px">\n        <h3>How I measure: the ADC</h3>\n        <p>My chip turns the voltage into a <b>number</b> from 0 to 4095: a ruler with 4096 marks, up to 2.5 V. Move the voltage and watch the number.</p>\n        <input id="adcv" type="range" min="0" max="3300" step="5" value="1200" aria-label="Voltage">\n        <svg id="adcsvg" viewBox="0 0 420 96" role="img" aria-label="ADC ruler with the key steps"></svg>\n        <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>\n      </div>\n      ',
+ '<div class="card" style="margin-top:14px">\n        <h3>كيف أقيس: محوّل ADC</h3>\n        <p>تحوّل شريحتي الجهد إلى <b>عدد</b> من 0 إلى 4095: مسطرة فيها 4096 تدريجة، حتى 2.5 فولت. حرّك الجهد وشاهد العدد.</p>\n        <input id="adcv" type="range" min="0" max="3300" step="5" value="1200" aria-label="الجهد">\n        <svg id="adcsvg" viewBox="0 0 420 96" role="img" aria-label="مسطرة ADC مع درجات الأزرار"></svg>\n        <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>\n      </div>\n      '),
+('<div class="card" style="margin-bottom:18px">\n    <h3>Le quiz express de Bip</h3>\n    <div class="row" style="align-items:flex-start;gap:16px"><svg viewBox="0 0 64 64" class="robot" id="qbot" style="width:72px;height:72px;flex:none"></svg><div style="flex:1;min-width:220px"><p id="qq" style="font-size:20px;font-weight:600;margin:0 0 10px"></p><div class="row" id="qa"></div><p id="qr" aria-live="polite" style="min-height:1.6em"></p></div></div>\n    <div class="row"><button id="qnext">Question suivante</button><span class="big" id="qs" style="font-size:24px"></span></div>\n  </div>\n  ',
+ '<div class="card" style="margin-bottom:18px">\n    <h3>Bip\'s quick quiz</h3>\n    <div class="row" style="align-items:flex-start;gap:16px"><svg viewBox="0 0 64 64" class="robot" id="qbot" style="width:72px;height:72px;flex:none"></svg><div style="flex:1;min-width:220px"><p id="qq" style="font-size:20px;font-weight:600;margin:0 0 10px"></p><div class="row" id="qa"></div><p id="qr" aria-live="polite" style="min-height:1.6em"></p></div></div>\n    <div class="row"><button id="qnext">Next question</button><span class="big" id="qs" style="font-size:24px"></span></div>\n  </div>\n  ',
+ '<div class="card" style="margin-bottom:18px">\n    <h3>اختبار بيب السريع</h3>\n    <div class="row" style="align-items:flex-start;gap:16px"><svg viewBox="0 0 64 64" class="robot" id="qbot" style="width:72px;height:72px;flex:none"></svg><div style="flex:1;min-width:220px"><p id="qq" style="font-size:20px;font-weight:600;margin:0 0 10px"></p><div class="row" id="qa"></div><p id="qr" aria-live="polite" style="min-height:1.6em"></p></div></div>\n    <div class="row"><button id="qnext">السؤال التالي</button><span class="big" id="qs" style="font-size:24px"></span></div>\n  </div>\n  '),
 # ---- head, hero, nav
 ('<html lang="fr">', '<html lang="en">', '<html lang="ar" dir="rtl">'),
 ("<title>Mission Morse : l'atelier</title>", "<title>Mission Morse: the workshop</title>", "<title>مهمة مورس: الورشة</title>"),
@@ -260,6 +273,17 @@ L_EN = r'''/*L*/const L = {
       "The chip measures 2312 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
       "At the same time it opens and closes the transistor 700 times per second: beeep!", "It writes the letter on the screen over the 2 I2C wires.",
       "And it sends colours to the NeoPixels over a single wire."]},
+  cell: "3.3 V battery", resw: "resistor", ledI: (ma, r) => ma + " mA with " + r + " Ω", ledOff: "LED turned around: 0 mA, the door is closed",
+  adcTop: "Above 2.5 V: the ruler is full, no key", adcKey: k => "This is the step of key <b>" + k + "</b>", adcNone: "Between two steps: no key",
+  qok: "Well done!", qko: "Not quite…", qend: (n, t) => "Score: " + n + " / " + t, qagain: "Play again",
+  quiz: [
+    {q:"Which letter is · — ?", a:["E", "A", "N", "T"], ok:1, why:"Dot: we go to E. Dash: we arrive at A."},
+    {q:"How many lamps can 6 wires light with charlieplexing?", a:["6", "12", "30", "36"], ok:2, why:"6 × 5 = 30. The board uses 27."},
+    {q:"What does an LED do when it is fitted backwards?", a:["It shines brighter", "It does not light up", "It changes colour"], ok:1, why:"It is a one-way door: the current cannot get through."},
+    {q:"How many wires are needed to read the 10 keys?", a:["1", "2", "10"], ok:0, why:"Only one: each key gives a different voltage."},
+    {q:"What is the buzzer transistor for?", a:["Making light", "Opening and closing the current very fast", "Measuring the voltage"], ok:1, why:"It is an electric tap: 700 times per second makes a note."},
+    {q:"What is the code for SOS?", a:["··· ——— ···", "——— ··· ———", "·—· ·—·"], ok:0, why:"S = three dots, O = three dashes."}
+  ],
   units: n => n + " units", lamps: n => n + " lamp" + (n > 1 ? "s" : ""),
   ch: ["Write my name in Morse in the simulator", "Find the path of Q without looking", "Score 8 out of 10 in the QUIZ",
     "Explain to a friend why 6 wires are enough", "Say which voltage the STOP key gives", "Find which wires are H and L when R lights up",
@@ -281,6 +305,17 @@ L_AR = r'''/*L*/const L = {
       "تقيس الشريحة 2312 ميلي فولت وتتعرّف على الدرجة: إنها شرطة!", "تجعل سلكًا H وسلكًا آخر L: يُضيء المصباح T بالأحمر.",
       "وفي الوقت نفسه تفتح الترانزستور وتغلقه 700 مرة في الثانية: بيييب!", "تكتب الحرف على الشاشة عبر سلكَي I2C.",
       "وترسل ألوانًا إلى NeoPixels عبر سلك واحد."]},
+  cell: "بطارية 3.3 فولت", resw: "مقاومة", ledI: (ma, r) => ma + " ميلي أمبير مع " + r + " Ω", ledOff: "المصباح مقلوب: 0 ميلي أمبير، الباب مغلق",
+  adcTop: "فوق 2.5 فولت: المسطرة ممتلئة، لا يوجد زرّ", adcKey: k => "هذه درجة الزر <b>" + k + "</b>", adcNone: "بين درجتين: لا يوجد زرّ",
+  qok: "أحسنت!", qko: "ليس تمامًا…", qend: (n, t) => "النتيجة: " + n + " / " + t, qagain: "العب من جديد",
+  quiz: [
+    {q:"أيّ حرف هو · — ؟", a:["E", "A", "N", "T"], ok:1, why:"نقطة: نذهب إلى E. شرطة: نصل إلى A."},
+    {q:"كم مصباحًا يمكن إضاءته بستة أسلاك بطريقة charlieplexing؟", a:["6", "12", "30", "36"], ok:2, why:"6 × 5 = 30. اللوحة تستعمل 27."},
+    {q:"ماذا يحدث لمصباح LED مركّب بالمقلوب؟", a:["يُضيء أقوى", "لا يُضيء", "يغيّر لونه"], ok:1, why:"إنه باب باتجاه واحد: التيار لا يمرّ."},
+    {q:"كم سلكًا نحتاج لقراءة الأزرار العشرة؟", a:["1", "2", "10"], ok:0, why:"سلك واحد فقط: كل زرّ يعطي جهدًا مختلفًا."},
+    {q:"ما فائدة ترانزستور الطنّان؟", a:["صنع الضوء", "فتح التيار وإغلاقه بسرعة كبيرة", "قياس الجهد"], ok:1, why:"إنه صنبور كهربائي: 700 مرة في الثانية تصنع نغمة."},
+    {q:"ما شفرة SOS؟", a:["··· ——— ···", "——— ··· ———", "·—· ·—·"], ok:0, why:"S = ثلاث نقاط، O = ثلاث شرطات."}
+  ],
   units: n => n + " وحدة", lamps: n => n + " مصباح",
   ch: ["أكتب اسمي بشفرة مورس في المحاكي", "أجد مسار Q دون أن أنظر", "أحصل على 8 من 10 في QUIZ",
     "أشرح لصديق لماذا تكفي 6 أسلاك", "أقول ما الجهد الذي يعطيه زرّ STOP", "أجد أيّ الأسلاك H وأيّها L عندما يُضيء R",
@@ -300,7 +335,7 @@ def build(lang):
         s = s.replace(row[0], row[i])
     a, b = s.index("/*L*/"), s.index("/*/L*/") + len("/*/L*/")
     s = s[:a] + (L_EN if lang == "en" else L_AR) + s[b:]
-    s = s.replace(' aria-current="page">FR</a>', '>FR</a>')
+    s = s.replace(' aria-current="page" title="Français">', ' title="Français">')
     s = s.replace(f'href="atelier_enfants_{lang}.html" lang="{lang}"', f'href="atelier_enfants_{lang}.html" lang="{lang}" aria-current="page"')
     if lang == "ar":
         s = s.replace('rel="stylesheet">', 'rel="stylesheet">\n' + AR_FONT, 1)
@@ -310,7 +345,7 @@ def build(lang):
     body = s[s.index("<body>"):]
     body = re.sub(r"<script>.*?/\*L\*/", "", body, flags=re.S)
     left = sorted(set(re.findall(r"[^<>\"`]*[éèêàçôûîœ][^<>\"`]*", body)))
-    left = [x.strip() for x in left if x.strip()]
+    left = [x.strip() for x in left if x.strip() and "Fran" not in x]
     print(out, "OK" if not left else "LEFT IN FRENCH: " + " | ".join(left[:12]))
 
 
