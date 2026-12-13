@@ -1,5 +1,5 @@
 """Patch the hand-edited learn_morse.kicad_pcb in place (never regenerate it):
-- add footprints that are new in the schematic (J2 USB-C, R23, R24, D3)
+- add footprints that are new in the schematic
 - re-link every footprint to its schematic symbol (stable uuid per reference) and refresh pad nets
 - place the parts that were waiting beside the board
 
@@ -38,8 +38,6 @@ PLACE = {   # ref: (x, y, rot) in generator frame
     # bottom band: battery (turned so its pads face the power corner) | power corner on the edge
     "BT1": (226.6, 211.5, 180),
     "SW1": (238.0, 216.5, 0), "D1": (238.0, 209.5, 0), "C1": (244.5, 209.0, 90),
-    "J2": (251.0, 221.0, 0), "R23": (249.0, 209.5, 90), "R24": (253.0, 209.5, 90),
-    "D3": (251.0, 202.0, 0),
 }
 for k, (x, y) in enumerate(PRESET_AT):
     PLACE[f"SW{4 + k}"] = btn(x, y)

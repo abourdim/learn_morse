@@ -190,7 +190,7 @@ def write_sch_blocks(g, path):
     P = S.pin
 
     # ================================================================ POWER
-    S.box(10.16, 10.16, 116.84, 96.52, "POWER", "3xAAA (BT1 or J4), J2 / J3 battery input, USB-C J1 or the SuperMini USB-C")
+    S.box(10.16, 10.16, 116.84, 96.52, "POWER", "3xAAA, J1 / J2 battery input or the SuperMini USB-C")
     S.part("BT1", 25.4, 60.96, ref_at=(29.21, 59.69, "left"), val_at=(29.21, 62.23, "left"))
     S.part("SW1", 50.8, 43.18, ref_at=(55.88, 43.18, "left"), val_at=(55.88, 45.72, "left"))
     S.part("D1", 66.04, 30.48, 180, ref_at=(66.04, 26.67, None), val_at=(66.04, 34.29, None))
@@ -200,17 +200,13 @@ def write_sch_blocks(g, path):
     S.label("VBAT", 38.1, 48.26, (0, -1))
     S.stub("BT1", "2")
     S.nc(*P("SW1", "2"))
-    # external battery input: JST-PH (J3 here, J2 on the board) and screw terminal (J4 here, J3 on the board)
+    # external battery input: JST-PH (J3 here, J1 on the board) and screw terminal (J4 here, J2 on the board)
     S.part("J3", 55.88, 60.96, ref_at=(53.34, 60.96, "right"), val_at=(53.34, 63.5, "right"))
     S.stub("J3", "1"); S.stub("J3", "2")
     S.part("J4", 91.44, 60.96, ref_at=(93.98, 60.96, "left"), val_at=(93.98, 63.5, "left"))
     S.stub("J4", "1"); S.stub("J4", "2")
-    # socket for the wired 3xAAA holder C5290185 (J5 here, J4 on the board)
-    S.part("J5", 27.94, 78.74, ref_at=(25.4, 78.74, "right"), val_at=(25.4, 81.28, "right"))
-    S.stub("J5", "1"); S.stub("J5", "2")
-    S.text("J2 JST-PH / J3 screw: external 3.6-5.5 V battery;", 45.72, 73.66)
-    S.text("J4 XH: wired 3xAAA holder (LCSC C5290185).", 45.72, 76.2)
-    S.text("Use one battery source at a time, never two.", 45.72, 78.74)
+    S.text("J1 JST-PH / J2 screw: external 3.6-5.5 V battery,", 45.72, 73.66)
+    S.text("instead of the AAA cells - never both at once.", 45.72, 76.2)
     sx, sy = P("SW1", "1")
     S.wire((sx, sy), (sx, 30.48), P("D1", "2"))
     kx, ky = P("D1", "1")
@@ -223,25 +219,6 @@ def write_sch_blocks(g, path):
         S.wire((x, 83.82), (x + 5.08, 83.82))
         S.power(net, x, 83.82)
         S.flag(x + 5.08, 83.82)
-
-    # ================================================================ USB-C POWER (J2)
-    S.box(299.72, 256.54, 408.94, 287.02, "USB-C POWER", "6-pin, power only")
-    jx, jy = 322.58, 269.24
-    S.part("J2", jx, jy, ref_at=(338.0, 264.2, None), val_at=(338.0, 284.5, None))
-    for n in ("A5", "A9", "B5", "B9"):          # CC1 VUSB CC2 VUSB -> labels
-        S.stub("J2", n)
-    gx, gy = P("J2", "A12")                      # GND on the left: long wire past the labels
-    S.wire((gx, gy), (304.8, gy)); S.power("GND", 304.8, gy)
-    rx = 358.14                                  # GND_2 + shell pins tied together on the right
-    for n in ("B12", "MH1", "MH2", "MH3", "MH4"):
-        x, y = P("J2", n); S.wire((x, y), (rx, y))
-    S.wire((rx, P("J2", "B12")[1]), (rx, P("J2", "MH4")[1]), (rx, P("J2", "MH4")[1] + 2.54))
-    S.power("GND", rx, P("J2", "MH4")[1] + 2.54)
-    S.part("R23", 368.3, 276.86); S.stub("R23", "1"); S.stub("R23", "2")
-    S.part("R24", 378.46, 276.86); S.stub("R24", "1"); S.stub("R24", "2")
-    S.part("D3", 396.24, 271.78, 180, ref_at=(396.24, 267.97, None), val_at=(396.24, 275.59, None))
-    S.stub("D3", "2"); S.stub("D3", "1")
-    S.text("5.1k on CC1/CC2: a USB-C charger gives 5V.", 362, 284.5, 1.0)
 
     # ================================================================ BRAIN
     S.box(121.92, 10.16, 233.68, 96.52, "BRAIN", "ESP32-C3 SuperMini (USB-C = power + programming)")

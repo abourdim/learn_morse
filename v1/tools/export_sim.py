@@ -82,7 +82,9 @@ def main():
     data["buzzer"] = centre_f(one(lambda f: fpid(f).startswith("Buzzer")))
     data["oled"] = centre_f(one(lambda f: fpid(f).startswith("OLED")))
     data["power_switch"] = centre_f(one(lambda f: fpid(f) == "SK12D07VG4"))
-    data["usb"] = centre_f(one(lambda f: fpid(f) == "USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder"))
+    sm = one(lambda f: "SUPERMINI" in fpid(f))                       # its USB-C opens on the right board edge
+    sbb = sm.GetBoundingBox(False)
+    data["usb"] = P(M(sbb.GetRight()) - 3.5, M(sbb.GetCenter().y))
     data["supermini"] = centre_f(one(lambda f: "SUPERMINI" in fpid(f)))
     assert len(data["leds"]) == 27 and len(data["keys"]) == 10 and len(pots) == 2, "board parts not found"
 

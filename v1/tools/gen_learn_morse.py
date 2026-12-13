@@ -107,7 +107,7 @@ part("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA_Handsoldering",
      {"1": "+5V", "2": "VBAT_SW"}, lcsc="C2480",
      desc="blocks USB 5V from pushing current into the AAA cells")
 part("C1", "Device:C", "10uF", C_FP, {"1": "+5V", "2": "GND"}, lcsc="C15850")
-# external battery input, same pair as the 2WD / 4WD robots (final board refs: J2 JST-PH, J3 screw terminal).
+# external battery input, same pair as the 2WD / 4WD robots (final board refs: J1 JST-PH, J2 screw terminal).
 # In parallel with the AAA holder, so it also goes through SW1 and D1 (D1 blocks a reversed plug). 3.6-5.5 V.
 BATIN_DESC = "external battery 3.6-5.5 V (+ on pin 1), fit instead of the AAA cells; goes through SW1 and D1"
 part("J3", "Connector:Conn_01x02_Pin", "JST-PH BAT IN", "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
@@ -115,20 +115,7 @@ part("J3", "Connector:Conn_01x02_Pin", "JST-PH BAT IN", "Connector_JST:JST_PH_S2
 part("J4", "Connector:Screw_Terminal_01x02", "Screw_Terminal_01x02",
      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",
      {"1": "VBAT", "2": "GND"}, lcsc="C5188442", pcb=dict(pos=(157.98, 216.4), rot=0, back=False), desc=BATIN_DESC)
-# socket for the wired 3xAAA holder MYOUNG BH-AA-B1AJ017 (LCSC C5290185, 2.5 mm plug); J4 on the board
-part("J5", "Connector:Conn_01x02_Pin", "XH 3xAAA", "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     {"1": "VBAT", "2": "GND"}, lcsc="C158012", pcb=dict(pos=(143.2, 207.7), rot=0, back=False),
-     desc="wired 3xAAA holder MYOUNG BH-AA-B1AJ017 (LCSC C5290185) plugs in here; instead of BT1, never both")
 part("C2", "Device:C", "100nF", C_FP, {"1": "+3V3", "2": "GND"}, lcsc="C314285")
-# second power input: 6-pin USB-C (power only), CC pull-downs so a USB-C charger gives 5V
-part("J2", "TYPE-C-31-M-17:TYPE-C-31-M-17", "USB-C 6P TYPE-C-31-M-17", "haksys:USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder",
-     {"A5": "CC1", "A9": "VUSB", "A12": "GND", "B5": "CC2", "B9": "VUSB", "B12": "GND",
-      "MH1": "GND", "MH2": "GND", "MH3": "GND", "MH4": "GND"},
-     desc="power-only USB-C input on the board edge")
-part("R23", "Device:R", "5.1k", R_FP, {"1": "CC1", "2": "GND"}, lcsc="C27834", desc="USB-C CC1 sink pull-down")
-part("R24", "Device:R", "5.1k", R_FP, {"1": "CC2", "2": "GND"}, lcsc="C27834", desc="USB-C CC2 sink pull-down")
-part("D3", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA_Handsoldering", {"1": "+5V", "2": "VUSB"}, lcsc="C2480",
-     desc="keeps J2, the SuperMini USB and the cells from feeding each other")
 # OLED 128x64 I2C (module pin order GND VCC SCL SDA)
 part("U2", "OLED:SSD1306_0.96in_I2C", "OLED 128x64 SSD1306 I2C", "OLED:OLED_SSD1306_0.96in_I2C",
      {"1": "GND", "2": "+3V3", "3": "SCL", "4": "SDA"},
@@ -228,7 +215,6 @@ LIBFILES = {
     "BAT_AAA": f"{LIB}/BAT_AAA.kicad_sym", "SK12D07VG4": f"{LIB}/SK12D07VG4.kicad_sym",
     "OLED": f"{LIB}/OLED.kicad_sym",
     "LED": f"{KSYM}/LED.kicad_sym", "Connector": f"{KSYM}/Connector.kicad_sym",
-    "TYPE-C-31-M-17": f"{LIB}/TYPE-C-31-M-17.kicad_sym",
 }
 _libtext = {}
 def block_at(text, start):
@@ -597,8 +583,7 @@ def write_project():
         json.dump({"meta": {"filename": NAME + ".kicad_pro", "version": 3},
                    "board": {}, "schematic": {}, "libraries": {}}, open(pro, "w"), indent=2)
     libs = [("ESP32-C3_SUPERMINI", "ESP32-C3 SuperMini"), ("BAT_AAA", "AAA holders"),
-            ("SK12D07VG4", "slide switch"), ("OLED", "SSD1306 OLED modules"),
-            ("TYPE-C-31-M-17", "USB-C 6-pin power")]
+            ("SK12D07VG4", "slide switch"), ("OLED", "SSD1306 OLED modules")]
     open(os.path.join(PRJ, "sym-lib-table"), "w").write(
         "(sym_lib_table\n  (version 7)\n" + "".join(
             f'  (lib (name "{n}")(type "KiCad")(uri "${{KIPRJMOD}}/lib/{n}.kicad_sym")(options "")(descr "{d}"))\n'

@@ -1,0 +1,120 @@
+(footprint "ZipTie_Slots_3xAAA"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Four 1.5 x 4 mm slots for two zip ties holding a 3xAAA holder (about 53 x 38 mm), ties run lengthwise")
+	(tags "zip tie cable tie slot battery holder 3xAAA")
+	(property "Reference" "TIE1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "3ce071f5-f386-4488-ac70-57cdd9a03d03")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ZipTie_Slots_3xAAA"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "35c62453-5c3f-41f9-a0e5-a8bff97f2d58")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6b4040e6-77a0-49cb-838f-bc88310972b4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2f14bd12-62c9-4c43-9cdd-e781f62586a8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_line
+		(start -27.765 -9.4)
+		(end 27.765 -9.4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1bbda259-e3d4-463e-8609-7145c35adbaf")
+	)
+	(fp_line
+		(start -27.765 9.4)
+		(end 27.765 9.4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a2d24c41-5096-48b5-bd5e-cefa3634c7db")
+	)
+	(fp_rect
+		(start -26.365 -18.8)
+		(end 26.365 18.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5f067ab3-d968-44f6-b014-fd7dda30de08")
+	)
+	(pad "" np_thru_hole oval
+		(at -27.765 -9.4)
+		(size 1.5 4)
+		(drill oval 1.5 4)
+		(layers "*.Cu" "*.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "ac434b8e-e374-4f86-a770-84817448c306")
+	)
+	(pad "" np_thru_hole oval
+		(at -27.765 9.4)
+		(size 1.5 4)
+		(drill oval 1.5 4)
+		(layers "*.Cu" "*.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "cbb679e9-126a-4ef9-b658-604a888213bd")
+	)
+	(pad "" np_thru_hole oval
+		(at 27.765 -9.4)
+		(size 1.5 4)
+		(drill oval 1.5 4)
+		(layers "*.Cu" "*.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "ce007286-d187-4089-881e-77ddf36662af")
+	)
+	(pad "" np_thru_hole oval
+		(at 27.765 9.4)
+		(size 1.5 4)
+		(drill oval 1.5 4)
+		(layers "*.Cu" "*.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "0466170a-0804-4c89-9d8f-9d8f25f699a6")
+	)
+	(embedded_fonts no)
+)

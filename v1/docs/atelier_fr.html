@@ -98,7 +98,7 @@ pièce par pièce, à partir du fichier KiCad.</p>
 </tr>
 <tr>
 <td>Énergie</td>
-<td><strong>USB-C</strong>, <strong>3 piles AAA</strong> ou une <strong>batterie externe</strong> 3,6 à 5,5 V (bornier à vis J3 ou prise JST-PH J2), deux diodes Schottky SS14, interrupteur ON/OFF</td>
+<td>L'<strong>USB-C du SuperMini</strong>, <strong>3 piles AAA</strong> ou une <strong>batterie externe</strong> 3,6 à 5,5 V (prise JST-PH J1 ou bornier à vis J2), une diode Schottky SS14 (D1), interrupteur ON/OFF</td>
 <td>Deux sources qui ne se gênent pas (« OU » de diodes)</td>
 </tr>
 <tr>
@@ -147,12 +147,20 @@ pièce par pièce, à partir du fichier KiCad.</p>
 <td>en haut à droite</td>
 </tr>
 <tr>
-<td>L'ESP32-C3, l'USB-C, l'interrupteur, les 3 piles</td>
+<td>L'ESP32-C3 (avec son USB-C sur le bord droit), l'interrupteur, les 3 piles</td>
 <td>en bas à droite</td>
 </tr>
 <tr>
-<td>L'entrée batterie externe (bornier vert J3, prise blanche JST J2)</td>
-<td>en bas, sous la touche DASH</td>
+<td>L'entrée batterie externe (prise blanche JST J1, bornier vert J2)</td>
+<td>en bas à droite, près de l'interrupteur</td>
+</tr>
+<tr>
+<td>Les fentes pour colliers de serrage, autour des piles</td>
+<td>de chaque côté du support de piles</td>
+</tr>
+<tr>
+<td>Deux QR codes : GITHUB (les fichiers) et SIMULATOR (le simulateur en ligne)</td>
+<td>dessus et dessous</td>
 </tr>
 <tr>
 <td>Les pistes de cuivre et les plans de masse</td>
@@ -289,7 +297,7 @@ niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulemen
 <tbody>
 <tr>
 <td><strong>Deux sources d'énergie</strong></td>
-<td>USB-C et piles passent chacune par une diode SS14 vers le 5 V. Une diode ne laisse passer le courant que dans un sens : l'USB ne peut pas « recharger » les piles AAA (ce qui serait dangereux), et les piles ne remontent pas dans le câble USB. Une batterie externe sur J2 ou J3 prend le même chemin que les piles (interrupteur puis diode D1) : la diode bloque aussi une batterie branchée à l'envers. Jamais les piles et une batterie externe en même temps.</td>
+<td>Les piles passent par l'interrupteur puis par la diode SS14 (D1) vers le 5 V ; l'USB-C du SuperMini arrive directement sur le 5 V. Une diode ne laisse passer le courant que dans un sens : l'USB ne peut pas « recharger » les piles AAA (ce qui serait dangereux). Une batterie externe sur J1 ou J2 prend le même chemin que les piles (interrupteur puis diode D1) : la diode bloque aussi une batterie branchée à l'envers. Jamais les piles et une batterie externe en même temps.</td>
 <td>Au multimètre : mesurer le 5 V avec l'USB seul, les piles seules, les deux. Pourquoi un peu moins de 5 V ? (La diode « mange » environ 0,3 V)</td>
 </tr>
 <tr>
@@ -450,6 +458,11 @@ niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulemen
 <li>Programmation en blocs ou en code Arduino ; le firmware est à écrire, à partir de la logique validée
   dans le simulateur.</li>
 <li>Toutes les empreintes CMS sont en version « soudure à la main » (pastilles allongées : 0805, SOT-23, SMA,
-  SOD-123, USB-C, NeoPixels 5050), et 3 NeoPixels sont <strong>sous la carte</strong> :
+  SOD-123, NeoPixels 5050), et 3 NeoPixels sont <strong>sous la carte</strong> :
   pour une fabrication, assemblage des deux faces chez JLCPCB (plus cher), ou soudure à la main.</li>
+<li>Le support de piles peut être tenu par <strong>deux colliers de serrage</strong> (au moins 150 mm) passés dans les
+  4 fentes autour de BT1 ; elles servent aussi à fixer à cet endroit le boîtier 3×AAA à fils (LCSC C5290185),
+  branché sur le bornier J2 (prise coupée, fils dénudés) à la place des piles soudées.</li>
+<li>Deux QR codes sur chaque face : <strong>GITHUB</strong> (https://github.com/abourdim/learn_morse) et <strong>SIMULATOR</strong>
+  (https://abourdim.github.io/learn_morse/v1/simulator/).</li>
 </ul></main></body></html>
