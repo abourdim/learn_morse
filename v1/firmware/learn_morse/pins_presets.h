@@ -2,8 +2,8 @@
 #pragma once
 #include <Arduino.h>
 
-static const uint8_t CP_PINS[6] = {1, 5, 6, 7, 10, 20};  // CP0..CP5
-static const uint8_t PIN_NEOPIXEL = 2, PIN_BUZZER = 21, PIN_KEYS_ADC = 0, PIN_POT1 = 3, PIN_POT2 = 4, PIN_SDA = 8, PIN_SCL = 9;
+static const uint8_t CP_PINS[6] = {1, 5, 6, 7, 21, 20};  // CP0..CP5
+static const uint8_t PIN_NEOPIXEL = 2, PIN_BUZZER = 10, PIN_KEYS_ADC = 0, PIN_POT1 = 3, PIN_POT2 = 4, PIN_SDA = 8, PIN_SCL = 9;
 static const uint8_t NEOPIXEL_COUNT = 6;   // XL-5050RGBC-2812B, GRB; 0..2 top ring, 3..5 bottom side
 static const uint16_t DOT_MV = 2069, DASH_MV = 2312;   // on KEYS_ADC (GPIO0), taps 8 / 9
 

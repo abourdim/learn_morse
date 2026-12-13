@@ -3918,7 +3918,7 @@
 		)
 		(uuid "15585d75-d590-4478-913c-87bced9cb9be")
 	)
-	(text "GPIO21  BUZ  buzzer PWM"
+	(text "GPIO10  BUZ  buzzer PWM"
 		(exclude_from_sim no)
 		(at 350.5 243 0)
 		(effects
@@ -3940,7 +3940,7 @@
 		)
 		(uuid "1df73c21-baec-40a0-b36f-d7412a637ff0")
 	)
-	(text "passive buzzer, PWM tone on GPIO21"
+	(text "passive buzzer, PWM tone on GPIO10"
 		(exclude_from_sim no)
 		(at 327.12 18.66 0)
 		(effects
@@ -4165,7 +4165,7 @@
 		)
 		(uuid "a4a5b107-e9a8-4865-bc0e-f64567d03217")
 	)
-	(text "27 x 3mm LEDs charlieplexed on 6 lines (GPIO1,5,6,7,10,20) - scanned, one LED on at a time.   green = letter ends in DOT (GaP yellow-green, Vf~2.1V)   red = ends in DASH   yellow = START"
+	(text "27 x 3mm LEDs charlieplexed on 6 lines (GPIO1,5,6,7,21,20) - scanned, one LED on at a time.   green = letter ends in DOT (GaP yellow-green, Vf~2.1V)   red = ends in DASH   yellow = START"
 		(exclude_from_sim no)
 		(at 12.16 110.1 0)
 		(effects
@@ -4244,7 +4244,7 @@
 		)
 		(uuid "d0030af5-e3eb-4c52-9e0c-6adf2407b5b4")
 	)
-	(text "GPIO1,5,6,7,10,20  CP0..5  LEDs"
+	(text "GPIO1,5,6,7,21,20  CP0..5  LEDs"
 		(exclude_from_sim no)
 		(at 350.5 219 0)
 		(effects
@@ -7343,13 +7343,49 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 63.5) (xy 355.6 63.5)
+			(xy 349.25 63.5) (xy 351.79 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b0923ae6-3674-456b-9617-e81f5ceae952")
+		(uuid "91e2ee8e-757b-4ff2-b5e0-6f45a3c33ace")
+	)
+	(wire
+		(pts
+			(xy 351.79 63.5) (xy 355.6 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed788416-a251-472b-8fc4-502f1bb85bea")
+	)
+	(wire
+		(pts
+			(xy 351.79 63.5) (xy 351.79 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65bfcf7c-6735-46d8-9de4-e1e7f4320e2b")
+	)
+	(wire
+		(pts
+			(xy 351.79 73.66) (xy 351.79 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f3e0ce6-6a2a-4207-8255-1751931d9049")
+	)
+	(junction
+		(at 351.79 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "49351801-9e04-4d05-8bb8-4bfc128a3e32")
 	)
 	(wire
 		(pts
@@ -8421,7 +8457,7 @@
 		)
 		(uuid "1dcbecd6-e695-429a-b195-0865768fc0b3")
 	)
-	(label "CP4"
+	(label "BUZ"
 		(at 200.66 53.34 0)
 		(effects
 			(font
@@ -8531,7 +8567,7 @@
 		)
 		(uuid "5515b2a7-2226-444c-8cfe-f2df4e48fa43")
 	)
-	(label "BUZ"
+	(label "CP4"
 		(at 200.66 58.42 0)
 		(effects
 			(font
@@ -14482,6 +14518,148 @@
 			(project "learn_morse"
 				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
 					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 351.79 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c113dc12-df12-5aa1-a961-821b394069b0")
+		(property "Reference" "R30"
+			(at 354.33 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 354.33 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 351.79 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 351.79 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "gate pull-down: keeps Q1 off while GPIO10 floats (reset, flashing)"
+			(at 351.79 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17407"
+			(at 351.79 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "811b8420-518b-48e5-9026-48ec0c58356f")
+		)
+		(pin "2"
+			(uuid "fef41888-c4fa-402f-b294-5360af1008d6")
+		)
+		(instances
+			(project "learn_morse"
+				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 351.79 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b54650a3-45ff-4ea4-9f01-069db80d4df0")
+		(property "Reference" "#PWR061"
+			(at 351.79 81.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 351.79 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 351.79 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 351.79 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 351.79 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb50e216-0075-4b6a-acb9-06722c5d5bd8")
+		)
+		(instances
+			(project "learn_morse"
+				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)

@@ -257,7 +257,7 @@ def write_sch_blocks(g, path):
     S.part("C9", 251.46, 66.04); S.stub("C9", "1"); S.stub("C9", "2")
 
     # ================================================================ BUZZER
-    S.box(325.12, 10.16, 408.94, 96.52, "SOUND", "passive buzzer, PWM tone on GPIO21")
+    S.box(325.12, 10.16, 408.94, 96.52, "SOUND", "passive buzzer, PWM tone on GPIO10")
     S.part("BZ1", 373.38, 45.72, ref_at=(375.92, 44.45, "left"), val_at=(375.92, 50.8, "left"))
     S.part("D2", 355.6, 45.72, 270, ref_at=(350.52, 44.45, "right"), val_at=(350.52, 46.99, "right"))
     S.part("Q1", 360.68, 63.5, ref_at=(365.76, 62.23, "left"), val_at=(365.76, 64.77, "left"))
@@ -269,12 +269,15 @@ def write_sch_blocks(g, path):
     S.wire(da, (da[0], 53.34), (363.22, 53.34)); S.wire(b2, (b2[0], 53.34), (363.22, 53.34))
     S.wire((363.22, 53.34), P("Q1", "3"))
     S.stub("Q1", "2")
-    S.wire(P("R19", "2"), P("Q1", "1"))
+    S.wire(P("R19", "2"), (351.79, 63.5), P("Q1", "1"))
+    S.part("R30", 351.79, 69.85, ref_at=(354.33, 68.58, "left"), val_at=(354.33, 71.12, "left"))
+    S.wire((351.79, 63.5), P("R30", "1"))
+    S.stub("R30", "2")
     S.stub("R19", "1")
 
     # ================================================================ LED MATRIX (charlieplex)
     S.box(10.16, 101.6, 408.94, 190.5, "LED MATRIX",
-          "27 x 3mm LEDs charlieplexed on 6 lines (GPIO1,5,6,7,10,20) - scanned, one LED on at a time."
+          "27 x 3mm LEDs charlieplexed on 6 lines (GPIO1,5,6,7,21,20) - scanned, one LED on at a time."
           "   green = letter ends in DOT (GaP yellow-green, Vf~2.1V)   red = ends in DASH   yellow = START")
     bus_y = [116.84 + 7.62 * k for k in range(6)]
     xs = [50.8 + 12.7 * i for i in range(27)]
@@ -368,9 +371,9 @@ def write_sch_blocks(g, path):
 
     # ================================================================ NOTES
     S.box(347.98, 195.58, 408.94, 252.73, "PIN MAP")
-    lines = ["GPIO0  KEYS_ADC  presets+DOT/DASH", "GPIO1,5,6,7,10,20  CP0..5  LEDs",
+    lines = ["GPIO0  KEYS_ADC  presets+DOT/DASH", "GPIO1,5,6,7,21,20  CP0..5  LEDs",
              "GPIO2  NEO  NeoPixel data", "GPIO3 / 4  POT1 / POT2  knobs",
-             "GPIO8 / 9  SDA / SCL  OLED", "GPIO21  BUZ  buzzer PWM"]
+             "GPIO8 / 9  SDA / SCL  OLED", "GPIO10  BUZ  buzzer PWM"]
     for i, t in enumerate(lines):
         S.text(t, 350.5, 213 + 6 * i, 1.27)
 

@@ -81,7 +81,7 @@ kbd{font:13px/1 ui-monospace,monospace;border:1px solid var(--line);border-radiu
         <span id="t-key">Touche lue</span><b id="m-key">—</b>
         <span>POT1 (GPIO3)</span><b id="m-p1">—</b>
         <span>POT2 (GPIO4)</span><b id="m-p2">—</b>
-        <span id="t-buz">Buzzer (GPIO21)</span><b id="m-buz">—</b>
+        <span id="t-buz">Buzzer (GPIO10)</span><b id="m-buz">—</b>
         <span id="t-lit">LED allumées</span><b id="m-lit">—</b>
       </div>
       <h2 style="margin-top:12px" id="t-cp">Lignes charlieplex CP0–CP5</h2>
@@ -109,33 +109,33 @@ const NS = "http://www.w3.org/2000/svg";
 const T = {
   fr: {dir:"ltr", title:"Learn Morse — simulateur de la carte", pwr:["Piles : OFF","Piles : ON"], usb:["USB-C : débranché","USB-C : branché"],
     snd:["Son : non","Son : oui"], lnk:["Pistes animées : non","Pistes animées : oui"], meas:"Mesures (comme à l'oscilloscope)", key:"Touche lue",
-    buz:"Buzzer (GPIO21)", lit:"LED allumées", cp:"Lignes charlieplex CP0–CP5",
+    buz:"Buzzer (GPIO10)", lit:"LED allumées", cp:"Lignes charlieplex CP0–CP5",
     cpnote:"H = 3,3 V, L = 0 V, Z = entrée (haute impédance). Une seule LED est allumée à la fois ; le balayage rapide donne l'impression qu'elles sont toutes allumées.",
     use:"Utilisation", backh:"Face arrière (NeoPixels D7–D9)", backn:"éclairage sous la carte",
     foot:"Image et positions tirées du fichier KiCad learn_morse. Les pistes sérigraphiées ne s'allument pas sur la vraie carte : seules les LED s'allument. L'animation des pistes est une aide pour apprendre.",
     list:["Allumez la carte : interrupteur ON/OFF (en bas à droite) ou prise USB-C.","Touches POINT (verte) et TRAIT (rouge) : tapez une lettre, elle s'affiche après une courte pause.","Les 8 touches bleues jouent un mot : le chemin s'allume dans l'arbre et le buzzer sonne.","Bouton gauche MENU : choisir un réglage. Bouton droit : changer sa valeur (glisser ou molette).","Clavier : <kbd>.</kbd> ou <kbd>J</kbd> point, <kbd>-</kbd> ou <kbd>K</kbd> trait, <kbd>1</kbd>–<kbd>8</kbd> mots."],
     none:"aucune", bad:"niveau rejeté", off:"arrêt", two:"Deux touches en même temps : la tension tombe entre deux niveaux, le programme l'ignore.",
-    boot:"Démarrage : GPIO21 est aussi la sortie série de l'ESP32-C3, le buzzer grésille un instant (comme sur la vraie carte).",
+    boot:"Démarrage : GPIO21 est la sortie série de l'ESP32-C3. Il pilote une ligne de LED, pas le buzzer : la carte démarre en silence.",
     oled:{learn:"APPRENDRE", quiz:"QUIZ", items:["MODE","VITESSE","TON","LUMIERE","NEO"], modes:["APPRENDRE","QUIZ"], neo:["COULEUR","BLEU","ETEINT"], ok:"BRAVO", no:"NON", score:"SCORE", play:"MOT", type:"TAPEZ", hello:"BONJOUR"}},
   en: {dir:"ltr", title:"Learn Morse — board simulator", pwr:["Batteries: OFF","Batteries: ON"], usb:["USB-C: unplugged","USB-C: plugged in"],
     snd:["Sound: off","Sound: on"], lnk:["Animated traces: off","Animated traces: on"], meas:"Measurements (like a scope)", key:"Key read",
-    buz:"Buzzer (GPIO21)", lit:"LEDs lit", cp:"Charlieplex lines CP0–CP5",
+    buz:"Buzzer (GPIO10)", lit:"LEDs lit", cp:"Charlieplex lines CP0–CP5",
     cpnote:"H = 3.3 V, L = 0 V, Z = input (high impedance). Only one LED is on at a time; fast scanning makes them all look lit.",
     use:"How to use", backh:"Back side (NeoPixels D7–D9)", backn:"glow under the board",
     foot:"Picture and positions come from the KiCad file learn_morse. On the real board the silkscreen traces do not light, only the LEDs do. The trace animation is a learning aid.",
     list:["Power the board: the ON/OFF switch (bottom right) or the USB-C plug.","DOT (green) and DASH (red) keys: key a letter, it shows after a short pause.","The 8 blue keys play a word: the path lights up in the tree and the buzzer sounds.","Left knob MENU: choose a setting. Right knob: change its value (drag or mouse wheel).","Keyboard: <kbd>.</kbd> or <kbd>J</kbd> dot, <kbd>-</kbd> or <kbd>K</kbd> dash, <kbd>1</kbd>–<kbd>8</kbd> words."],
     none:"none", bad:"level rejected", off:"off", two:"Two keys at once: the voltage falls between two levels, the program ignores it.",
-    boot:"Boot: GPIO21 is also the ESP32-C3 serial output, so the buzzer crackles for a moment (as on the real board).",
+    boot:"Boot: GPIO21 is the ESP32-C3 serial output. It drives an LED line, not the buzzer, so the board starts silently.",
     oled:{learn:"LEARN", quiz:"QUIZ", items:["MODE","SPEED","TONE","LIGHT","NEO"], modes:["LEARN","QUIZ"], neo:["COLOUR","BLUE","OFF"], ok:"GOOD", no:"NO", score:"SCORE", play:"WORD", type:"KEY IT", hello:"HELLO"}},
   ar: {dir:"rtl", title:"Learn Morse — محاكي اللوحة", pwr:["البطاريات: مطفأة","البطاريات: تعمل"], usb:["USB-C: غير موصول","USB-C: موصول"],
     snd:["الصوت: لا","الصوت: نعم"], lnk:["تحريك المسارات: لا","تحريك المسارات: نعم"], meas:"القياسات (كما في راسم الإشارة)", key:"الزر المقروء",
-    buz:"الطنّان (GPIO21)", lit:"المصابيح المضاءة", cp:"خطوط التعدد CP0–CP5",
+    buz:"الطنّان (GPIO10)", lit:"المصابيح المضاءة", cp:"خطوط التعدد CP0–CP5",
     cpnote:"H = 3.3 فولت، L = 0 فولت، Z = مدخل (ممانعة عالية). يضيء مصباح واحد فقط في كل لحظة، والمسح السريع يجعلها تبدو مضاءة معًا.",
     use:"طريقة الاستعمال", backh:"الوجه الخلفي (NeoPixels D7–D9)", backn:"إضاءة تحت اللوحة",
     foot:"الصورة والمواضع مأخوذة من ملف KiCad learn_morse. في اللوحة الحقيقية لا تضيء الخطوط المطبوعة، بل المصابيح فقط. تحريك المسارات وسيلة للتعلّم.",
     list:["شغّل اللوحة: مفتاح ON/OFF (أسفل اليمين) أو مقبس USB-C.","زرّا النقطة (أخضر) والشرطة (أحمر): اكتب حرفًا، فيظهر بعد توقف قصير.","الأزرار الزرقاء الثمانية تعزف كلمة: يضيء المسار في الشجرة ويرنّ الطنّان.","المقبض الأيسر MENU: اختر إعدادًا. المقبض الأيمن: غيّر قيمته (اسحب أو استعمل العجلة).","لوحة المفاتيح: <kbd>.</kbd> أو <kbd>J</kbd> نقطة، <kbd>-</kbd> أو <kbd>K</kbd> شرطة، <kbd>1</kbd>–<kbd>8</kbd> كلمات."],
     none:"لا شيء", bad:"مستوى مرفوض", off:"متوقف", two:"زرّان معًا: يقع الجهد بين مستويين، فيتجاهله البرنامج.",
-    boot:"الإقلاع: المنفذ GPIO21 هو أيضًا مخرج الاتصال التسلسلي لـ ESP32-C3، فيطقطق الطنّان لحظة (كما في اللوحة الحقيقية).",
+    boot:"الإقلاع: المنفذ GPIO21 هو مخرج الاتصال التسلسلي لـ ESP32-C3، وهو يقود خط مصابيح وليس الطنّان، لذلك تقلع اللوحة بصمت.",
     oled:null}
 };
 let lang = "fr";
@@ -468,7 +468,7 @@ for (const [id, at] of [["pwr", B.power_switch], ["usb", B.usb]]) {
 }
 
 /* ---------------------------------------------------------------- audio */
-let ac = null, osc = null, gain = null, sound = true, boot = 0;
+let ac = null, osc = null, gain = null, sound = true;
 function audio() {
   if (ac) return;
   try {
@@ -482,7 +482,6 @@ document.addEventListener("keydown", audio, {capture:true});
 function soundOut(now) {
   if (!ac) return;
   let on = HW.buzz.on, hz = HW.buzz.hz;
-  if (HW.power && now - boot < 140) { on = true; hz = 300 + Math.random() * 2400; }   // UART TX on GPIO21 at boot
   osc.frequency.setTargetAtTime(hz || 440, ac.currentTime, 0.002);
   gain.gain.setTargetAtTime(on && sound ? 0.06 : 0, ac.currentTime, 0.004);
 }
@@ -498,7 +497,7 @@ addEventListener("keydown", ev => { const k = KB[ev.key]; if (k && !ev.repeat &&
 addEventListener("keyup", ev => { const k = KB[ev.key]; if (k) press(k, false); });
 function powerUpdate(now) {
   const on = HW.batt || HW.usb;
-  if (on && !HW.power) { HW.power = true; boot = now; fwReset(now); flashWarn(T[lang].boot, 5000); }
+  if (on && !HW.power) { HW.power = true; fwReset(now); flashWarn(T[lang].boot, 5000); }
   if (!on && HW.power) { HW.power = false; tone(false); HW.keys.clear(); for (let i = 0; i < 6; i++) HW.cp[i] = "Z"; neoAll([0,0,0]); }
   labels();
 }
