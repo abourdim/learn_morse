@@ -43,7 +43,7 @@
 				(thickness 0.15))))
 	(attr smd)
 	(fp_line
-		(start -2.36 -1)
+		(start -3 -1)
 		(end 1.65 -1)
 		(stroke
 			(width 0.12)
@@ -51,7 +51,7 @@
 		(layer "F.SilkS")
 		(uuid "e1b647a2-f10b-41c9-a10d-290cc557cf1b"))
 	(fp_line
-		(start -2.36 1)
+		(start -3 1)
 		(end 1.65 1)
 		(stroke
 			(width 0.12)
@@ -154,6 +154,16 @@
 			(font
 				(size 1 1)
 				(thickness 0.15))))
+	(fp_line
+		(start -3 -1)
+		(end -3 1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ca90eab8-75ba-47c5-ba4b-772f8b66b44f")
+	)
 	(pad "1" smd roundrect
 		(at -1.95 0)
 		(size 1.5 1.2)

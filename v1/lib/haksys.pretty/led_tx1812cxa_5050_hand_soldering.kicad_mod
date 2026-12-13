@@ -164,6 +164,18 @@
 			)
 		)
 	)
+	(fp_poly
+		(pts
+			(xy 1.3 1.85) (xy 1.3 2.5) (xy 0.65 2.5)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "7a909d4d-ddce-4454-bb99-acf50f81f57c")
+	)
 	(pad "1" smd rect
 		(at -2.7 -1.8)
 		(size 2 1.5)

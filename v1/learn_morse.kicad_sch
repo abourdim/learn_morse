@@ -3943,7 +3943,7 @@
 		)
 		(uuid "2b373a6d-2508-489d-89ca-08fd8c4b1e21")
 	)
-	(text "J1 JST-PH / J2 screw: external 3.6-5.5 V battery,"
+	(text "J1 JST-PH / J2 screw: external 3.6-5.5 V battery (max 5.5 V),"
 		(exclude_from_sim no)
 		(at 45.72 73.66 0)
 		(effects
@@ -4225,7 +4225,7 @@
 		)
 		(uuid "daa2996b-ac87-4e57-b881-50d217273628")
 	)
-	(text "instead of the AAA cells - never both at once."
+	(text "or the AAA cells. Each source has its own diode (D1, D9, D10)."
 		(exclude_from_sim no)
 		(at 45.72 76.2 0)
 		(effects
@@ -6515,16 +6515,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 60.96) (xy 81.28 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78b99c80-4955-4575-99f5-c19deb6a97c0")
-	)
-	(wire
-		(pts
 			(xy 63.5 163.83) (xy 63.5 116.84)
 		)
 		(stroke
@@ -7725,16 +7715,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 48.26) (xy 50.8 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da6c30bf-f677-4c5d-ac74-42e6d4056624")
-	)
-	(wire
-		(pts
 			(xy 114.3 124.46) (xy 127 124.46)
 		)
 		(stroke
@@ -8195,16 +8175,6 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 60.96) (xy 66.04 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe080fac-77e4-4003-83cb-e1529beb10b5")
-	)
-	(wire
-		(pts
 			(xy 31.75 124.46) (xy 26.67 124.46)
 		)
 		(stroke
@@ -8353,8 +8323,78 @@
 		)
 		(uuid "6334a718-ea92-41e0-b67f-967af26855c8")
 	)
+	(wire
+		(pts
+			(xy 25.4 48.26) (xy 29.21 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7878dda1-ac5a-45df-a5ab-92c82b95a0e6")
+	)
+	(wire
+		(pts
+			(xy 36.83 48.26) (xy 50.8 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea0080dc-15ed-49f8-9ebd-ffcdd08c03af")
+	)
+	(wire
+		(pts
+			(xy 62.23 30.48) (xy 69.85 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a70e3997-bf92-49b1-accc-4e58d0f25ae7")
+	)
+	(wire
+		(pts
+			(xy 60.96 60.96) (xy 62.23 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0d22a0e-c27e-4667-a108-865cb8c97908")
+	)
+	(wire
+		(pts
+			(xy 69.85 60.96) (xy 71.12 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9974cdb8-ad8e-4643-938c-6105e8ce771b")
+	)
+	(wire
+		(pts
+			(xy 86.36 60.96) (xy 83.82 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd989edb-c284-4eb0-96e8-83b611bd3ec8")
+	)
+	(wire
+		(pts
+			(xy 76.2 60.96) (xy 74.93 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1b1c434-2636-40f2-b7ce-d72f417127c0")
+	)
 	(label "VBAT"
-		(at 66.04 60.96 0)
+		(at 71.12 60.96 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8554,12 +8594,12 @@
 		(uuid "d93859e7-59e0-4c28-b6e0-bc7e3229db18")
 	)
 	(label "VBAT"
-		(at 81.28 60.96 180)
+		(at 74.93 60.96 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "dde7f505-718f-484b-ac8b-0266d9f6ca46")
 	)
@@ -8824,7 +8864,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 66.04 30.48 180)
+		(at 33.02 48.26 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8832,7 +8872,7 @@
 		(dnp no)
 		(uuid "08a2ed86-cf13-512d-bd0d-7e1bc14f4710")
 		(property "Reference" "D1"
-			(at 66.04 26.67 0)
+			(at 33.02 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8840,7 +8880,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 66.04 34.29 0)
+			(at 33.02 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8848,7 +8888,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMA_Handsoldering"
-			(at 66.04 30.48 0)
+			(at 33.02 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8857,7 +8897,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 30.48 0)
+			(at 33.02 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8865,8 +8905,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "blocks USB 5V from pushing current into the AAA cells"
-			(at 66.04 30.48 0)
+		(property "Description" "AAA cells to VBAT: one diode per source, blocks USB and the other inputs"
+			(at 33.02 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8875,7 +8915,7 @@
 			)
 		)
 		(property "LCSC" "C2480"
-			(at 66.04 30.48 0)
+			(at 33.02 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8884,15 +8924,167 @@
 			)
 		)
 		(pin "1"
-			(uuid "50e072c5-824c-4ead-bc00-6a32c2a1d6a3")
+			(uuid "3fdb4e7b-e50e-4926-a793-b91a97bb8ba9")
 		)
 		(pin "2"
-			(uuid "bfcc330d-1a2c-4fdb-afcb-b59023592784")
+			(uuid "75ebff71-f434-49b3-b3f4-4af63f145206")
 		)
 		(instances
 			(project "learn_morse"
 				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 66.04 60.96 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ce84a025-763f-4b92-9552-f090bfd5c92d")
+		(property "Reference" "D9"
+			(at 66.04 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS14"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA_Handsoldering"
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "J1 to VBAT: one diode per source, blocks a reversed plug and back-feed"
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2480"
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2235a5ff-8a1e-4c9e-ab13-176e68ce5582")
+		)
+		(pin "2"
+			(uuid "b5b56aee-1265-46fe-ae0d-436e130c3229")
+		)
+		(instances
+			(project "learn_morse"
+				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 80.01 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "23edf0cf-c26a-4ec9-b8e2-eaaf95358271")
+		(property "Reference" "D10"
+			(at 80.01 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS14"
+			(at 80.01 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA_Handsoldering"
+			(at 80.01 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "J2 to VBAT: one diode per source, blocks a reversed plug and back-feed"
+			(at 80.01 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2480"
+			(at 80.01 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "339c81fa-1a50-4a4b-b01e-25de663695ce")
+		)
+		(pin "2"
+			(uuid "b8b04c17-10f9-48ed-b540-a7c1f1073366")
+		)
+		(instances
+			(project "learn_morse"
+				(path "/a7ffe58c-1066-4a4a-ae87-7cccd42e048c"
+					(reference "D10")
 					(unit 1)
 				)
 			)
