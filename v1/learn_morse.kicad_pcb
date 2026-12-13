@@ -610,13 +610,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R24"
-			(at 0 -1.3 0)
+			(at 0.017501 1.63 0)
 			(layer "F.SilkS")
 			(uuid "7d62b985-7e44-4604-8493-4a98a658faa4")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -764,13 +764,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C7"
-			(at 0 -1.68 0)
+			(at -0.0125 1.66 0)
 			(layer "F.SilkS")
 			(uuid "ebec9d37-a044-492f-b1ca-457ce44705bf")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -918,13 +918,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R12"
-			(at 0 -1.3 0)
+			(at 0.017501 1.63 0)
 			(layer "F.SilkS")
 			(uuid "143150ce-82ab-4337-bd7c-b776eec3130b")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -1755,13 +1755,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R6"
-			(at 0 -1.65 0)
+			(at -2.6975 -0.02 0)
 			(layer "F.SilkS")
 			(uuid "dad66554-82e3-4ebd-87d9-02fa98d56deb")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -2134,13 +2134,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R11"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "3bca59b5-dcc9-4c78-a46b-937480e029f4")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -2288,13 +2288,13 @@
 		(descr "Generic Buzzer, D12mm height 9.5mm with RM7.6mm")
 		(tags "buzzer")
 		(property "Reference" "BZ1"
-			(at 3.8 -7.2 0)
+			(at 3.79 6.93 0)
 			(layer "F.SilkS")
 			(uuid "eca14dde-d5aa-4d0f-8980-425500b4f191")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -2460,13 +2460,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R1"
-			(at -5.3 0 0)
+			(at 2.549999 0 0)
 			(layer "F.SilkS")
 			(uuid "d936ec28-16d7-45a2-b9f8-66619e915d9a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -2839,13 +2839,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R20"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "c38aeef2-4639-48fb-907b-34e6aa77a6bb")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -3218,13 +3218,13 @@
 		(descr "SSD1306 0.96in 128x64 OLED module, I2C, 4-pin header 2.54mm, 27x27mm, 4x M2 holes 22.3x23mm (measured, verify). Module sits on male header (2.5mm spacer); for a female socket set the 3D Z offset to 8.5mm. Origin = module centre")
 		(tags "OLED SSD1306 display module 0.96in I2C")
 		(property "Reference" "U2"
-			(at 0 15 0)
+			(at -14.87 0.01 0)
 			(layer "F.SilkS")
 			(uuid "8459e3cb-15fd-4b97-a3a4-fea60eff1547")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -4254,13 +4254,13 @@
 		(descr "3xAAA battery holder, cells in series, 4.5 V nominal, through-hole, 52.63x37.5mm. Pad 1 +, pad 2 -. Based on Keystone 2479 (KiCad official dimensions)")
 		(tags "battery holder AAA 3xAAA series THT")
 		(property "Reference" "BT1"
-			(at 23.725 -8.5 180)
+			(at 51.590878 11.75 0)
 			(layer "F.SilkS")
 			(uuid "64078dbb-c6d9-44e1-942b-e3b362be2868")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -4622,13 +4622,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R19"
-			(at 0 -1.3 0)
+			(at 0.017501 1.63 0)
 			(layer "F.SilkS")
 			(uuid "29c8cc01-cd4c-4c5e-b006-cfcc5c3d9387")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -4777,13 +4777,13 @@
 		(descr "Terminal Block Phoenix MPT-0,5-2-2.54, 2 pins, pitch 2.54mm, size 5.54x6.2mm, drill diameter 1.1mm, pad diameter 2.2mm, http://www.mouser.com/ds/2/324/ItemDetail_1725656-920552.pdf, script-generated using https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/tree/master/scripts/TerminalBlock_Phoenix")
 		(tags "THT Terminal Block Phoenix MPT-0,5-2-2.54 pitch 2.54mm size 5.54x6.2mm drill 1.1mm pad 2.2mm")
 		(property "Reference" "J2"
-			(at -2.98 2.5 90)
+			(at -2.67 0.33 0)
 			(layer "F.SilkS")
 			(uuid "c3364b2f-89b3-4ce1-b533-4cde84c9d84f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -5387,13 +5387,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R10"
-			(at 0 -1.65 0)
+			(at 0.0025 1.629999 0)
 			(layer "F.SilkS")
 			(uuid "cb0e2f43-e55c-4a7a-84bb-887e0be54cf1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -5541,13 +5541,13 @@
 		(descr "Diode SMA (DO-214AC) Handsoldering")
 		(tags "Diode SMA (DO-214AC) Handsoldering")
 		(property "Reference" "D1"
-			(at 0 -2.5 0)
+			(at 5.34 0.010001 0)
 			(layer "F.SilkS")
 			(uuid "56d712a4-758f-4a3d-a998-ace72e78b550")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -6052,13 +6052,13 @@
 		(descr "SOT-23, Handsoldering")
 		(tags "SOT-23")
 		(property "Reference" "Q1"
-			(at 0 -2.4 0)
+			(at 3.525 -0.114999 0)
 			(layer "F.SilkS")
 			(uuid "6f30b26e-1bbf-4821-b3de-a75a20fde76d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -6329,13 +6329,13 @@
 		(descr "Hand-soldering variant (pads +0.6 mm outward). SOD-123")
 		(tags "SOD-123")
 		(property "Reference" "D2"
-			(at 3 -2 90)
+			(at 0.025 1.835001 0)
 			(layer "F.SilkS")
 			(uuid "2beaccc0-ee77-424f-bd58-ae71b83b717c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -7063,13 +7063,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C2"
-			(at 2.49 -0.14 0)
+			(at -0.0025 1.69 0)
 			(layer "F.SilkS")
 			(uuid "d2eb8449-e076-4796-91e8-cd7df005f09f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -8528,13 +8528,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R2"
-			(at -3.7 0 0)
+			(at 2.549999 0 0)
 			(layer "F.SilkS")
 			(uuid "451cee29-c9aa-407d-b1db-8ad332e001d1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -8682,13 +8682,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R14"
-			(at 0 1.900001 0)
+			(at -2.15 1.8 0)
 			(layer "F.SilkS")
 			(uuid "e1bab18c-eae7-4deb-9263-3dce0d0e9d51")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -9061,13 +9061,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R16"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "61188e92-fe7d-49ad-852f-237c0b1166c7")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -10798,13 +10798,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R4"
-			(at -2.3 -0.65 90)
+			(at -3.915 -0.005 90)
 			(layer "F.SilkS")
 			(uuid "f7d9dd6a-74e7-49eb-a557-94078b1d89bf")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -11688,13 +11688,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R28"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "302110dd-32ea-4a3e-8125-0d1c96b1fcfa")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -11842,13 +11842,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R27"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "33115b00-8bcf-4a3d-8a83-33d100d5dbfc")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -11996,13 +11996,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R3"
-			(at -3 -1.65 0)
+			(at -2.685 0.015 0)
 			(layer "F.SilkS")
 			(uuid "fd2867d3-269c-455c-beec-22b1e2adc46c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -12150,13 +12150,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R7"
-			(at 0 -1.65 0)
+			(at -2.6975 -0.020001 0)
 			(layer "F.SilkS")
 			(uuid "efd6d882-2527-4212-a61b-bde086c5e767")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -12304,13 +12304,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R15"
-			(at -0.0125 1.610001 0)
+			(at -0.02 -1.66 0)
 			(layer "F.SilkS")
 			(uuid "7db232da-6232-40c6-bad2-e33173468e19")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -12458,13 +12458,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R8"
-			(at 0 -1.65 0)
+			(at -2.6975 -0.020001 0)
 			(layer "F.SilkS")
 			(uuid "8335398a-f8f9-45fa-a82c-1a643d82ffdd")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -13062,12 +13062,12 @@
 		(descr "JST PH series connector, S2B-PH-K (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST PH horizontal")
 		(property "Reference" "J1"
-			(at 5.25 3.15 0)
+			(at -3.2 2.45 0)
 			(layer "F.SilkS")
 			(uuid "3c69d79e-377a-492c-8d5e-6ec1513b523e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 0.6 0.6)
 					(thickness 0.12)
 				)
 			)
@@ -13491,13 +13491,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
-			(at 0 -1.68 0)
+			(at 2.7125 0 0)
 			(layer "F.SilkS")
 			(uuid "80ec120e-3c9e-4f1f-8f6a-7885857a801e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -14225,13 +14225,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R23"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "d3c80abf-c378-4d7a-a075-137e199282f9")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -14761,13 +14761,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C6"
-			(at 0 -1.68 0)
+			(at 0 1.680001 0)
 			(layer "F.SilkS")
 			(uuid "2fe5c420-55dc-454b-ac36-99a955c7c993")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -14915,13 +14915,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R17"
-			(at 0 -1.3 0)
+			(at 0.017501 1.63 0)
 			(layer "F.SilkS")
 			(uuid "0d3d5d75-3419-465c-bc58-181e32c279de")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -15294,13 +15294,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R25"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "87c105a8-32a8-4e82-82a4-bc10dced1b4b")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -15448,13 +15448,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C4"
-			(at 0 -1.68 0)
+			(at 0.15 1.55 0)
 			(layer "F.SilkS")
 			(uuid "bd942b55-9065-4133-8acb-7b7fac3f5450")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -16304,13 +16304,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C5"
-			(at 0 -1.68 0)
+			(at 0.01 1.69 0)
 			(layer "F.SilkS")
 			(uuid "abdf1e52-c248-412d-90b0-191cf4c4592d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -17141,13 +17141,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R22"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "6bbfd7d7-89dd-4095-9f84-70e0233455ea")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -17677,13 +17677,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C3"
-			(at 3.649999 0 0)
+			(at -2.700001 -0.000001 0)
 			(layer "F.SilkS")
 			(uuid "46b526bb-7b38-4588-b754-8ba54cda9336")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18083,13 +18083,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R26"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "8bb0d1b6-789b-41c2-b913-48c49662c64b")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18237,13 +18237,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R18"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "bd0a119d-6690-477e-81b2-080b518ded49")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18391,13 +18391,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R9"
-			(at 0 -1.65 0)
+			(at -2.6975 -0.020001 0)
 			(layer "F.SilkS")
 			(uuid "95527a83-adeb-40fc-a903-9b168e082e4f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18545,13 +18545,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R21"
-			(at 0 -1.3 0)
+			(at 0.0175 1.63 0)
 			(layer "F.SilkS")
 			(uuid "8ca90f2f-24c9-4b4b-8842-7531a58ce2a3")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18699,13 +18699,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R13"
-			(at 0 -1.3 0)
+			(at 0.017501 1.63 0)
 			(layer "F.SilkS")
 			(uuid "c215ac93-b821-4b0a-8aeb-bb7884c71f21")
 			(effects
 				(font
 					(size 0.6 0.6)
-					(thickness 0.1)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -18853,13 +18853,13 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R5"
-			(at 0 -1.65 0)
+			(at -2.6975 -0.02 0)
 			(layer "F.SilkS")
 			(uuid "6df6dc99-4da3-4400-bb1b-9e179b46dcaa")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -26341,6 +26341,292 @@
 		(layer "Edge.Cuts")
 		(uuid "6a42e61c-6667-4558-96f0-29a3708083d1")
 	)
+	(gr_text "OLED SSD1306 I2C"
+		(at 137.87 40.29 0)
+		(layer "F.SilkS")
+		(uuid "c2ecca90-9a6f-4f4a-81c0-a33bc6e625dc")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "ESP32-C3 SuperMini"
+		(at 169.9 113.35 0)
+		(layer "F.SilkS")
+		(uuid "20efd38a-f237-4fdc-8cda-6c5be2f578d4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 170 134.199999 0)
+		(layer "F.SilkS")
+		(uuid "8ea7e7ee-5bd5-4ac8-93e7-d77e53cf8a58")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "BAT IN"
+		(at 171 143.45 0)
+		(layer "F.SilkS")
+		(uuid "73d82a25-51a3-45b2-8521-594f27eeda0b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 172 134.199999 0)
+		(layer "F.SilkS")
+		(uuid "6167b5af-7858-4481-b6bd-05cf61aa74c0")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "OFF"
+		(at 175.3 136.45 0)
+		(layer "F.SilkS")
+		(uuid "f2e994d9-03a9-42c4-b688-6732698c34ca")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "ON"
+		(at 175.500001 140.47 0)
+		(layer "F.SilkS")
+		(uuid "b4e93fff-8b5e-4b5e-b19c-ee66e28cf060")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 177.6 127.2 0)
+		(layer "F.SilkS")
+		(uuid "647a1d79-2bba-4489-8d11-50febd3581f4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 177.6 129.75 0)
+		(layer "F.SilkS")
+		(uuid "bd1b5cd5-5902-4e4c-9450-9e579da37854")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "BAT IN"
+		(at 179.8 124.45 0)
+		(layer "F.SilkS")
+		(uuid "e4ae36e6-085b-4f63-95aa-655a2c77c0ef")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "21 CP4"
+		(at 162.02 108.838215 90)
+		(layer "F.SilkS")
+		(uuid "f1081516-5de5-47a8-81f8-967e2eb40207")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "0 KEYS"
+		(at 162.02 117.918928 90)
+		(layer "F.SilkS")
+		(uuid "5b13d95d-23f3-45a7-a57b-924368b22829")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "20 CP5"
+		(at 164.56 108.838215 90)
+		(layer "F.SilkS")
+		(uuid "d579d0cc-5540-41fb-8b61-f7686d596f48")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "1 CP0"
+		(at 164.56 118.147499 90)
+		(layer "F.SilkS")
+		(uuid "24cb0f2e-c9f5-4e36-acc0-cf7605b0f91b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "10 BUZ"
+		(at 167.1 108.8525 90)
+		(layer "F.SilkS")
+		(uuid "ad82eec7-b1f8-46b8-96a0-ed405fe5cde4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "2 NEO"
+		(at 167.1 118.133214 90)
+		(layer "F.SilkS")
+		(uuid "dde1a735-0949-44f7-a926-dac589c5b4d0")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "9 SCL"
+		(at 169.64 108.495357 90)
+		(layer "F.SilkS")
+		(uuid "93caa930-6f68-4efe-b663-0e306b6a0973")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "3 POT1"
+		(at 169.64 117.904642 90)
+		(layer "F.SilkS")
+		(uuid "eb0d3b80-771c-41ce-ac35-7065e77c7a52")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "8 SDA"
+		(at 172.18 108.509643 90)
+		(layer "F.SilkS")
+		(uuid "719a4b37-8a7f-4510-a03f-ad696b28492c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "4 POT2"
+		(at 172.18 117.904642 90)
+		(layer "F.SilkS")
+		(uuid "bb2c2360-42c1-4970-811e-3b44e841b76f")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "7 CP3"
+		(at 174.72 108.5525 90)
+		(layer "F.SilkS")
+		(uuid "a9a7d1f3-70a3-4e6f-8bea-8046db59b4d8")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 174.72 118.718928 90)
+		(layer "F.SilkS")
+		(uuid "0d76adb0-3d92-4105-9345-83698c178d04")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "6 CP2"
+		(at 177.26 108.5525 90)
+		(layer "F.SilkS")
+		(uuid "53f85c5d-0a41-438a-8480-a417c5f40ac9")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 177.26 118.633214 90)
+		(layer "F.SilkS")
+		(uuid "7f70be1c-2fd9-4f6a-ad20-aacd063f1a39")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "5 CP1"
+		(at 179.8 108.5525 90)
+		(layer "F.SilkS")
+		(uuid "d6ce2ec0-b794-401d-b2ad-c15e93bcfd4b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "5V"
+		(at 179.8 119.004642 90)
+		(layer "F.SilkS")
+		(uuid "3788d4ac-07f7-48c0-91cd-faadb258fdc4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
 	(gr_text "3xAAA"
 		(at 110.91 139.53 0)
 		(layer "F.SilkS")
@@ -26913,6 +27199,426 @@
 				(size 2.4 2.4)
 				(thickness 0.35)
 			)
+		)
+	)
+	(gr_text "+"
+		(at 104.15 33.95 0)
+		(layer "B.SilkS")
+		(uuid "c1256522-1923-4157-b0a3-74d518cd810b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "BUZZER"
+		(at 109.76 33.97 0)
+		(layer "B.SilkS")
+		(uuid "0d19b32c-b67e-4102-8d2b-2eb5f278713e")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3xAAA"
+		(at 125.483378 123.1 0)
+		(layer "B.SilkS")
+		(uuid "98593ad2-7bf1-4af5-a30e-c538451072ef")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "OLED SSD1306 I2C"
+		(at 137.87 40.29 0)
+		(layer "B.SilkS")
+		(uuid "1a4f6fb2-a795-4de5-b435-1276ec702315")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-"
+		(at 151.05 122.15 0)
+		(layer "B.SilkS")
+		(uuid "067c889f-5b26-4a09-a550-d697ebf6e2bb")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 151.05 134.85 0)
+		(layer "B.SilkS")
+		(uuid "814e262d-c146-47a5-af6d-e61443e900d6")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "ESP32-C3 SuperMini"
+		(at 169.9 113.35 0)
+		(layer "B.SilkS")
+		(uuid "3734c512-a5b5-4ed2-912a-b52ad672fafc")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 170 134.199999 0)
+		(layer "B.SilkS")
+		(uuid "431d0e3b-87f1-4cd0-87b1-de5bb1850dc4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "BAT IN"
+		(at 171 143.45 0)
+		(layer "B.SilkS")
+		(uuid "c131177d-dc5f-4945-acd5-485ff501a2d9")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-"
+		(at 172 134.199999 0)
+		(layer "B.SilkS")
+		(uuid "78948c8e-6e81-4a3e-804d-756a31921489")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "BAT IN"
+		(at 174.1 128.449999 0)
+		(layer "B.SilkS")
+		(uuid "855c6fd1-87b0-4d0c-a30c-3a6cfaeffee7")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "OFF"
+		(at 176.8 136.45 0)
+		(layer "B.SilkS")
+		(uuid "89f68546-71b4-4e28-8c4c-40fe7a49ef6c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "ON"
+		(at 177 140.45 0)
+		(layer "B.SilkS")
+		(uuid "34ebcbfb-00b1-4187-8778-61fbfb1055aa")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-"
+		(at 179.45 125.25 0)
+		(layer "B.SilkS")
+		(uuid "bd33a7b0-4315-42d3-bedd-553607b75b6d")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 179.45 131.699999 0)
+		(layer "B.SilkS")
+		(uuid "9fb572a9-edcc-4b9c-ab4d-8089cb1e0fc4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 134.06 30.49 90)
+		(layer "B.SilkS")
+		(uuid "1f557667-b9fd-40b6-8ae8-fc7cd202acfb")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "VCC"
+		(at 136.6 30.49 90)
+		(layer "B.SilkS")
+		(uuid "c17aaa9c-304f-42a2-aa17-b5226a5c6c3b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SCL"
+		(at 139.14 30.49 90)
+		(layer "B.SilkS")
+		(uuid "ce7cfabd-123e-4ef3-b9a6-674bdac986d6")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SDA"
+		(at 141.68 30.49 90)
+		(layer "B.SilkS")
+		(uuid "29af2f0c-a1f8-46a1-a8d6-b4ccb8d0f57c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "21 CP4"
+		(at 162.02 108.838215 90)
+		(layer "B.SilkS")
+		(uuid "2bc7fbdd-3008-4703-b7f6-51af11b7c8ee")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "0 KEYS"
+		(at 162.02 117.918928 90)
+		(layer "B.SilkS")
+		(uuid "b2d660da-8152-455b-aa11-d0426e68dadf")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "20 CP5"
+		(at 164.56 108.838215 90)
+		(layer "B.SilkS")
+		(uuid "af446f88-8b78-4424-9e83-d3c0a918b4c5")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1 CP0"
+		(at 164.56 118.147499 90)
+		(layer "B.SilkS")
+		(uuid "bd20295c-944d-4e64-967f-547b74b32274")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "10 BUZ"
+		(at 167.1 108.8525 90)
+		(layer "B.SilkS")
+		(uuid "5c4b81d5-6948-4639-9615-1a111466a691")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "2 NEO"
+		(at 167.1 118.133214 90)
+		(layer "B.SilkS")
+		(uuid "8cd39f54-b592-4ed6-9a9f-777fd3957f8c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "9 SCL"
+		(at 169.64 108.495357 90)
+		(layer "B.SilkS")
+		(uuid "f62014fc-a15b-408d-ad7f-250b18d0d4ed")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3 POT1"
+		(at 169.64 117.904642 90)
+		(layer "B.SilkS")
+		(uuid "c31ca8dd-5b67-41bf-95ab-2432f61a9d50")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "8 SDA"
+		(at 172.18 108.509643 90)
+		(layer "B.SilkS")
+		(uuid "27d7a9fd-6dea-4382-804e-8a7686a3b0fd")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "4 POT2"
+		(at 172.18 117.904642 90)
+		(layer "B.SilkS")
+		(uuid "e9478c30-f6e8-4c75-ae30-322d3ebd2c55")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "7 CP3"
+		(at 174.72 108.5525 90)
+		(layer "B.SilkS")
+		(uuid "8e78d6cb-6d7c-441f-8a7c-bd4eefb5ebee")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3V3"
+		(at 174.72 118.718928 90)
+		(layer "B.SilkS")
+		(uuid "f5f5c617-ab2d-4912-a468-7b7c34192ffc")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "6 CP2"
+		(at 177.26 108.5525 90)
+		(layer "B.SilkS")
+		(uuid "7de4093b-f9d7-436f-b0cd-6669a3b1e8cb")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 177.26 118.633214 90)
+		(layer "B.SilkS")
+		(uuid "abaaf8be-9093-4f2f-a0c8-f5ebaa109a64")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "5 CP1"
+		(at 179.8 108.5525 90)
+		(layer "B.SilkS")
+		(uuid "f84dee30-85b7-4f51-82f1-8e528c93775e")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "5V"
+		(at 179.8 119.004642 90)
+		(layer "B.SilkS")
+		(uuid "458c5ecd-1774-497e-9578-23661d31ef7b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_text "SIMULATOR"
@@ -38556,6 +39262,68 @@
 			)
 		)
 	)
+	(group "pin labels SW1 front"
+		(uuid "084abf34-8177-4ccb-8df0-a6ce4d364639")
+		(members "b4e93fff-8b5e-4b5e-b19c-ee66e28cf060" "f2e994d9-03a9-42c4-b688-6732698c34ca")
+	)
+	(group "pin labels J2 front"
+		(uuid "0a0599cf-f9b4-47ea-9680-c0f2e46ea907")
+		(members "647a1d79-2bba-4489-8d11-50febd3581f4" "bd1b5cd5-5902-4e4c-9450-9e579da37854"
+			"e4ae36e6-085b-4f63-95aa-655a2c77c0ef"
+		)
+	)
+	(group "pin labels U1 front"
+		(uuid "0cd1e398-8de8-4a24-9451-8e354037bf66")
+		(members "0d76adb0-3d92-4105-9345-83698c178d04" "20efd38a-f237-4fdc-8cda-6c5be2f578d4"
+			"24cb0f2e-c9f5-4e36-acc0-cf7605b0f91b" "3788d4ac-07f7-48c0-91cd-faadb258fdc4"
+			"53f85c5d-0a41-438a-8480-a417c5f40ac9" "5b13d95d-23f3-45a7-a57b-924368b22829"
+			"719a4b37-8a7f-4510-a03f-ad696b28492c" "7f70be1c-2fd9-4f6a-ad20-aacd063f1a39"
+			"93caa930-6f68-4efe-b663-0e306b6a0973" "a9a7d1f3-70a3-4e6f-8bea-8046db59b4d8"
+			"ad82eec7-b1f8-46b8-96a0-ed405fe5cde4" "bb2c2360-42c1-4970-811e-3b44e841b76f"
+			"d579d0cc-5540-41fb-8b61-f7686d596f48" "d6ce2ec0-b794-401d-b2ad-c15e93bcfd4b"
+			"dde1a735-0949-44f7-a926-dac589c5b4d0" "eb0d3b80-771c-41ce-ac35-7065e77c7a52"
+			"f1081516-5de5-47a8-81f8-967e2eb40207"
+		)
+	)
+	(group "pin labels J1 front"
+		(uuid "37400262-d5fc-47e9-b010-fdaabf53599d")
+		(members "6167b5af-7858-4481-b6bd-05cf61aa74c0" "73d82a25-51a3-45b2-8521-594f27eeda0b"
+			"8ea7e7ee-5bd5-4ac8-93e7-d77e53cf8a58"
+		)
+	)
+	(group "pin labels U2 front"
+		(uuid "f474581b-653f-4458-a35e-80f9a7b7c9a6")
+		(members "c2ecca90-9a6f-4f4a-81c0-a33bc6e625dc")
+	)
+	(group "pin labels J1 back"
+		(uuid "0a21e75d-c2fd-49a8-9842-47061dd501cc")
+		(members "431d0e3b-87f1-4cd0-87b1-de5bb1850dc4" "78948c8e-6e81-4a3e-804d-756a31921489"
+			"c131177d-dc5f-4945-acd5-485ff501a2d9"
+		)
+	)
+	(group "pin labels BZ1 back"
+		(uuid "0fc205c6-503f-4764-983c-e0f2cfb25a9f")
+		(members "0d19b32c-b67e-4102-8d2b-2eb5f278713e" "c1256522-1923-4157-b0a3-74d518cd810b")
+	)
+	(group "pin labels U1 back"
+		(uuid "291cfe91-240b-4f16-9d57-d3eee2fbfc13")
+		(members "27d7a9fd-6dea-4382-804e-8a7686a3b0fd" "2bc7fbdd-3008-4703-b7f6-51af11b7c8ee"
+			"3734c512-a5b5-4ed2-912a-b52ad672fafc" "458c5ecd-1774-497e-9578-23661d31ef7b"
+			"5c4b81d5-6948-4639-9615-1a111466a691" "7de4093b-f9d7-436f-b0cd-6669a3b1e8cb"
+			"8cd39f54-b592-4ed6-9a9f-777fd3957f8c" "8e78d6cb-6d7c-441f-8a7c-bd4eefb5ebee"
+			"abaaf8be-9093-4f2f-a0c8-f5ebaa109a64" "af446f88-8b78-4424-9e83-d3c0a918b4c5"
+			"b2d660da-8152-455b-aa11-d0426e68dadf" "bd20295c-944d-4e64-967f-547b74b32274"
+			"c31ca8dd-5b67-41bf-95ab-2432f61a9d50" "e9478c30-f6e8-4c75-ae30-322d3ebd2c55"
+			"f5f5c617-ab2d-4912-a468-7b7c34192ffc" "f62014fc-a15b-408d-ad7f-250b18d0d4ed"
+			"f84dee30-85b7-4f51-82f1-8e528c93775e"
+		)
+	)
+	(group "pin labels J2 back"
+		(uuid "32ed3f31-e8f2-4e69-a643-78bce431a299")
+		(members "855c6fd1-87b0-4d0c-a30c-3a6cfaeffee7" "9fb572a9-edcc-4b9c-ab4d-8089cb1e0fc4"
+			"bd33a7b0-4315-42d3-bedd-553607b75b6d"
+		)
+	)
 	(group "QR simulator back"
 		(uuid "abe08234-0eb2-45b7-9bc7-969edcfef4fe")
 		(members "01ec3ecf-94d8-4734-b61a-08203db7565c" "01fa5856-83a4-413f-80c8-483a338961e9"
@@ -38670,6 +39438,10 @@
 			"fa04b492-fd35-4ecc-b4cc-624249278331" "fadc8d14-3fd4-45b1-af4c-7d1e30235190"
 			"fb6b53bd-ce06-4162-8f9b-31deaf55730c" "fd028a7b-0b97-448f-bae5-5dc80e94e2dc"
 		)
+	)
+	(group "pin labels SW1 back"
+		(uuid "d23a6d8e-3499-41c6-942e-e2ca9fa25e88")
+		(members "34ebcbfb-00b1-4187-8778-61fbfb1055aa" "89f68546-71b4-4e28-8c4c-40fe7a49ef6c")
 	)
 	(group "QR github back"
 		(uuid "deadd5ae-2d4b-46cf-9086-0b63500aafd6")
@@ -38787,6 +39559,19 @@
 			"fb224064-4849-4d3f-9313-ab3488d76d97" "fbacd741-3b46-49ac-8fef-cec5007e70bb"
 			"fdb37678-9620-4fc0-9d5f-92e16759b8b5" "fdf26cf2-28f4-436f-b554-e933ac0d8514"
 			"fe455efa-f65d-4e0b-bbc4-8e05d12f82f7"
+		)
+	)
+	(group "pin labels U2 back"
+		(uuid "f3db76b9-9222-4069-ae9b-6c0e99de919f")
+		(members "1a4f6fb2-a795-4de5-b435-1276ec702315" "1f557667-b9fd-40b6-8ae8-fc7cd202acfb"
+			"29af2f0c-a1f8-46a1-a8d6-b4ccb8d0f57c" "c17aaa9c-304f-42a2-aa17-b5226a5c6c3b"
+			"ce7cfabd-123e-4ef3-b9a6-674bdac986d6"
+		)
+	)
+	(group "pin labels BT1 back"
+		(uuid "fa28ddb7-aa82-4eb5-b0a9-3f863a666624")
+		(members "067c889f-5b26-4a09-a550-d697ebf6e2bb" "814e262d-c146-47a5-af6d-e61443e900d6"
+			"98593ad2-7bf1-4af5-a30e-c538451072ef"
 		)
 	)
 	(embedded_fonts no)
