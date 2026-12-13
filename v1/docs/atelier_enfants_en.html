@@ -80,6 +80,7 @@ summary{cursor:pointer;font-weight:600}
 .chal input{width:24px;height:24px;flex:none;accent-color:var(--grn)}
 .meter{height:30px;border-radius:15px;background:light-dark(#eceae0,#2a3034);overflow:hidden}
 .meter span{display:block;height:100%;background:linear-gradient(90deg,#2f7fe0,#ffd400);width:0;transition:width .25s}
+.dlbox{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.dlgrid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.dlgrid a{background:#1b1f24;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none}.dlgrid a.alt{background:#fff;color:#1b1f24;border:2px solid #1b1f24}.qrbox{text-align:center;font-size:.9em}.qrbox img{width:150px;height:150px;display:block;margin:0 auto 6px;background:#fff;border-radius:10px;padding:6px}.lic{font-size:.85em;color:var(--mute)}@media(max-width:700px){.dlbox{grid-template-columns:1fr}}
 footer{padding:30px 16px;text-align:center;color:var(--mute)}
 .langs{display:flex;gap:6px}.langs a{color:var(--ink);text-decoration:none;font-weight:700;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:44px;display:inline-grid;place-items:center}
 .langs a[aria-current]{background:var(--yel);color:#1b1f24;border-color:var(--yel)}
@@ -87,6 +88,12 @@ svg{direction:ltr}
 svg text{unicode-bidi:plaintext}
 :lang(ar) body,body:lang(ar){font-family:"Noto Kufi Arabic",Fredoka,system-ui,sans-serif;line-height:1.75}
 [dir=rtl] .bubble:before{left:auto;right:-10px;border-right-color:transparent;border-left:8px solid var(--line);border-right:0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 7em;gap:10px 12px;align-items:center;margin:12px 0}
+.bars b{font-size:20px}
+.flowtxt{font-size:20px;font-weight:600;min-height:2.6em;margin:10px 0}
+#flow .blk{cursor:pointer}
+#flow .blk:focus-visible rect{stroke:var(--yel);stroke-width:6}
+@media print{.brand,nav.scroll,iframe{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,8 +115,20 @@ svg text{unicode-bidi:plaintext}
 </div>
 
 <nav class="scroll" aria-label="Missions">
-  <a href="#m1">1. The secret code</a><a href="#m2">2. 27 lamps, 6 wires</a><a href="#m3">3. 10 keys, 1 wire</a><a href="#m4">4. More secrets</a><a href="#m5">5. The simulator</a><a href="#m6">6. Challenges</a><a href="#anim">For the leader</a>
+  <a href="#m0">0. The journey</a><a href="#m1">1. The secret code</a><a href="#m2">2. 27 lamps, 6 wires</a><a href="#m3">3. 10 keys, 1 wire</a><a href="#m4">4. More secrets</a><a href="#m5">5. The simulator</a><a href="#m6">6. Challenges</a><a href="#dl">Download</a><a href="#anim">For the leader</a>
 </nav>
+
+<!-- ============================================================ 0 -->
+<section class="m" id="m0"><div class="wrap">
+  <span class="tag">Warm-up · 10 min</span>
+  <h2>The journey of a key press</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">When you press a key, 7 things happen in less than a blink. Follow the journey step by step. Click a box to jump to its mission.</div></div>
+  <div class="card">
+    <svg id="flow" viewBox="0 0 900 370" role="img" aria-label="Board diagram: keys, chip, lamps, screen, buzzer, NeoPixels"></svg>
+    <p id="flowtxt" class="flowtxt" aria-live="polite">Press “Follow a key press”.</p>
+    <div class="row"><button id="flowgo">Follow a key press</button><button id="flownext">Next step</button></div>
+  </div>
+</div></section>
 
 <!-- ============================================================ 1 -->
 <section class="m" id="m1"><div class="wrap">
@@ -129,6 +148,11 @@ svg text{unicode-bidi:plaintext}
         <button data-word="SOS">Play SOS</button><button data-word="GO">GO</button><button data-word="ROBOT">ROBOT</button><input id="name" placeholder="Your name" aria-label="Your name" style="font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);width:150px"><button id="me">Play</button>
       </div>
       <div class="row"><label for="spd">Speed</label><input id="spd" type="range" min="4" max="20" value="9" style="flex:1"></div>
+      <div class="card" style="margin-top:12px;padding:10px 12px">
+        <h3 style="font-size:18px">The rhythm of Morse</h3>
+        <svg id="rhy" viewBox="0 0 640 86" role="img" aria-label="Rhythm of the word being played"></svg>
+        <p class="note"><b>1 unit</b> = one dot. A dash = 3 units. Silence: 1 unit between two signs, 3 between two letters, 7 between two words.</p>
+      </div>
       <div class="qa" style="margin-top:12px">
         <details><summary>Little challenge: which letter is · — · ?</summary><p>R! Dot (go to E), dash (go to A), dot (arrive at R).</p></details>
         <details><summary>Why are E and T so short?</summary><p>They are the most used letters in English, so the inventors of Morse gave them the quickest codes.</p></details>
@@ -170,6 +194,16 @@ svg text{unicode-bidi:plaintext}
       </div>
     </div>
   </div>
+  <div class="card" style="margin-top:20px">
+    <h3>And with more wires?</h3>
+    <p>With one wire per lamp, you need as many wires as lamps. With charlieplexing, <b>n</b> wires light up to <b>n × (n − 1)</b> lamps. Move the slider!</p>
+    <div class="row"><label for="nw"><b>Number of wires</b></label><input id="nw" type="range" min="2" max="12" value="6" style="flex:1"><span class="big" id="nwv">6</span></div>
+    <div class="bars">
+      <div>One wire per lamp</div><div class="meter"><span id="b1"></span></div><b id="b1v"></b>
+      <div>Charlieplexing</div><div class="meter"><span id="b2"></span></div><b id="b2v"></b>
+    </div>
+    <svg id="mesh" style="display:block;max-width:560px;margin:8px auto 0" viewBox="0 0 400 210" role="img" aria-label="Charlieplexing wires and lamps"></svg>
+  </div>
 </div></section>
 
 <!-- ============================================================ 3 -->
@@ -189,7 +223,7 @@ svg text{unicode-bidi:plaintext}
       </div>
       <div class="qa" style="margin-top:14px">
         <details><summary>Why are all the resistors the same?</summary><p>The height of a step only depends on the <b>number</b> of resistors below it: 3.3 V × steps / 13. If they all change a little together (with heat, for example), the steps stay in the same place.</p></details>
-        <details><summary>What if two keys are pressed?</summary><p>Two steps get connected: the voltage lands <b>between</b> two steps. The program sees it is on no known step and ignores it. Try it with the checkbox!</p></details>
+        <details><summary>What if two keys are pressed?</summary><p>Two steps get connected: often the voltage lands <b>between</b> two steps and Bip ignores it. But watch out: GO connects the wire to 0 V, so <b>GO always wins</b>, and a few pairs fool Bip. Try it with the checkbox!</p></details>
         <details><summary>Maths for older kids: key 3 (LEFT)</summary><p>Without the 100 kΩ resistor: 3.3 × 2 / 13 = 0.51 V. The voltmeter shows 0.55 V: the 100 kΩ, tied to 3.3 V, lifts the voltage a little.</p></details>
       </div>
     </div>
@@ -203,9 +237,9 @@ svg text{unicode-bidi:plaintext}
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Click each card to see the secret in action.</div></div>
   <div class="cards">
     <div class="card">
-      <svg id="s-diode" viewBox="0 0 300 150" role="img" aria-label="Two sources and two diodes"></svg>
+      <svg id="s-diode" viewBox="0 0 300 150" role="img" aria-label="Two sources and one diode"></svg>
       <h3>One-way doors</h3>
-      <p>The board runs on <b>USB-C</b> or on <b>3 batteries</b>. Each source goes through a <b>diode</b>: a door that only opens one way. USB cannot push current into the batteries (dangerous), and the batteries cannot flow back up the cable.</p>
+      <p>The board runs on the chip's <b>USB-C</b> or on <b>3 batteries</b>. The batteries go through a <b>diode</b>: a door that only opens one way. When both are there, USB (5 V) is stronger: the diode closes and USB cannot push current into the batteries (dangerous).</p>
       <div class="row"><button data-src="usb" class="on">USB-C</button><button data-src="bat">Batteries</button><button data-src="both">Both</button></div>
     </div>
     <div class="card">
@@ -247,7 +281,7 @@ svg text{unicode-bidi:plaintext}
   <h2>The board in the simulator</h2>
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Here is my board, drawn from its real design file. It works like the real one: the lamps, the screen, the buzzer and the keys. The <b>measurements</b> panel shows what I see: the voltage on the key wire and the state of the 6 wires (H, L or Z).</div></div>
   <div class="steps">
-    <div class="card"><b>1</b>Switch the <b>batteries</b> on. Listen to the little crackle at start-up.</div>
+    <div class="card"><b>1</b>Switch the <b>batteries</b> on and watch the screen wake up.</div>
     <div class="card"><b>2</b>Press key <b>1 GO</b>: watch the screen, the lamps and the voltage in the measurements.</div>
     <div class="card"><b>3</b>Key in <b>S O S</b> with DOT and DASH. Meanwhile, watch which wires go <b>H</b> and <b>L</b>.</div>
     <div class="card"><b>4</b>Press DOT and DASH <b>at the same time</b>: what does the measurements panel say?</div>
@@ -275,6 +309,15 @@ svg text{unicode-bidi:plaintext}
   <p class="note">The board is not manufactured: the simulator replaces it, with the same wiring. The diagrams on this page come from the board's KiCad file (lamp positions, wiring of the 6 wires, key voltages).</p>
 </div></section>
 
+<section class="m" id="dl"><div class="wrap">
+<h2>Download the workshop</h2>
+<div class="card dlbox"><div>
+<p>Everything is free and open. Print the workshop booklet, or take the full package to work without the Internet.</p>
+<div class="dlgrid"><a href="pdf/learn_morse_atelier_fr.pdf" download>Livret PDF FR</a><a href="pdf/learn_morse_atelier_en.pdf" download>Booklet PDF EN</a><a href="pdf/learn_morse_atelier_ar.pdf" download>PDF AR</a><a class="alt" href="https://github.com/abourdim/learn_morse/releases/latest">Full package (.zip)</a><a class="alt" href="https://github.com/abourdim/learn_morse">Files on GitHub</a></div>
+<p class="lic">Open licences: board CERN-OHL-P-2.0, code MIT, documents and videos CC BY 4.0. © WORKSHOP DIY.</p>
+</div><div class="qrbox"><img src="pdf/qr_site.svg" alt="QR code"><b>Scan to open the website</b><br><span dir="ltr">abourdim.github.io/learn_morse</span></div></div>
+</div></section>
+
 <footer><img class="logo" src="../simulator/logo.svg" alt="WORKSHOP DIY" style="filter:none;height:36px"><br>Mission Morse · WORKSHOP DIY</footer>
 
 <script src="../simulator/board.js"></script>
@@ -286,10 +329,17 @@ svg text{unicode-bidi:plaintext}
   perSec: f => f + " lamp" + (f > 1 ? "s" : "") + " per second",
   slow: "Slow: you see one lamp at a time.", mid: "Faster: it flickers, you start to see the path.", fast: "Very fast: your eye sees the whole path lit! That is what the board does.",
   dot: "DOT", dash: "DASH", key: "Key ", res13: "13 resistors of 1 kΩ", measure: "measuring wire (GPIO0)",
-  none: "No key: the wire is pulled all the way up.", reads: k => "Bip reads: it is key <b>" + k + "</b>!", lost: "Bip is lost: <b>between two steps</b>. He ignores the reading.",
-  bat3: "3 batteries", bat: "batteries", diodes: "diodes: current only flows to the right",
+  none: "No key: the wire is pulled all the way up. Above 2.5 V, Bip knows no key is pressed.", reads: k => "Bip reads: it is key <b>" + k + "</b>!", lost: "Bip is lost: <b>between two steps</b>. He ignores the reading.",
+  bat3: "3 batteries", bat: "batteries", diodes: "diode: current only flows to the right",
   onoff: f => "open / closed, " + f + " times per second", transistor: "the transistor", neo: "each lamp keeps the 1st colour and passes on the rest",
   chip: "chip", addr: "screen address: 0x3C", antBad: "the waves are blocked: shorter range", antOk: "the waves travel far", potMax: "maximum 2.48 V",
+  fl: {keys:"10 keys", power:"batteries or USB-C", chip:"chip", tree:"27 lamps", oled:"screen", buz:"buzzer", neo:"6 NeoPixels", wire:"measuring wire", six:"6 wires", on:"power OK",
+    hint:"Press “Follow a key press”.",
+    steps:["You press the DASH key. The batteries (or USB-C) power the whole board.", "The key connects one step of the ladder to the measuring wire: 2.31 V.",
+      "The chip measures 2312 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
+      "At the same time it opens and closes the transistor 700 times per second: beeep!", "It writes the letter on the screen over the 2 I2C wires.",
+      "And it sends colours to the NeoPixels over a single wire."]},
+  units: n => n + " units", lamps: n => n + " lamp" + (n > 1 ? "s" : ""),
   ch: ["Write my name in Morse in the simulator", "Find the path of Q without looking", "Score 8 out of 10 in the QUIZ",
     "Explain to a friend why 6 wires are enough", "Say which voltage the STOP key gives", "Find which wires are H and L when R lights up",
     "Light every letter from A to Z", "Decode by ear a word sent by the other team", "Change the speed and the buzzer note in the menu"]
@@ -380,7 +430,7 @@ async function animEl(t, prefix, el) {
   showPath(t, prefix + el);
 }
 async function playWord(w) {
-  const id = ++busy;
+  const id = ++busy; runRhythm(w);
   for (let i = 0; i < w.length; i++) {
     const ch = w[i]; if (!CODES[ch]) continue;
     let pre = "";
@@ -407,7 +457,8 @@ async function key(el) {
   const pre = code; code += el;
   lcd.innerHTML = esc(typed) + "<br>" + code.replace(/\./g, "·").replace(/-/g, "—") + "  → " + (BYC[code] || "?");
   await animEl(T1, pre, el);
-  commitT = setTimeout(() => { typed = (typed + (BYC[code] || "?")).slice(-14); lcd.innerHTML = esc(typed) + "<br>&nbsp;"; code = ""; setTimeout(() => { if (!code) showPath(T1, ""); }, 900); }, unit * 3 + 400);
+  clearTimeout(commitT);
+  commitT = setTimeout(() => { if (!code) return; typed = (typed + (BYC[code] || "?")).slice(-14); lcd.innerHTML = esc(typed) + "<br>&nbsp;"; code = ""; setTimeout(() => { if (!code) showPath(T1, ""); }, 900); }, unit * 3 + 400);
 }
 $("kdot").onclick = () => key(".");
 $("kdash").onclick = () => key("-");
@@ -573,15 +624,15 @@ function drawDiode(src) {
   sd.innerHTML = "";
   const box = (x, y, t, on) => { S("rect", {x, y, width:80, height:36, rx:8, fill:on ? "#2f7fe0" : "#9aa0a6"}, sd); S("text", {x:x + 40, y:y + 23, "text-anchor":"middle", "font-size":15, fill:"#fff", "font-weight":700}, sd).textContent = t; };
   box(8, 20, "USB-C", src !== "bat"); box(8, 94, L.bat3, src !== "usb");
-  for (const [y, on] of [[38, src !== "bat"], [112, src !== "usb"]]) {
+  for (const [y, on] of [[38, src !== "bat"], [112, src === "bat"]]) {   // USB comes straight in; only the batteries have a diode (D1)
     S("line", {x1:88, y1:y, x2:200, y2:y, stroke:on ? "#ffd400" : "#9aa0a6", "stroke-width":4}, sd);
-    S("path", {d:`M130,${y - 12} L130,${y + 12} L152,${y} Z`, fill:"currentColor"}, sd);
-    S("line", {x1:154, y1:y - 12, x2:154, y2:y + 12, stroke:"currentColor", "stroke-width":3}, sd);
+    if (y === 112) { S("path", {d:`M130,${y - 12} L130,${y + 12} L152,${y} Z`, fill:"currentColor"}, sd);
+    S("line", {x1:154, y1:y - 12, x2:154, y2:y + 12, stroke:"currentColor", "stroke-width":3}, sd); }
     if (on && !reduce) for (let k = 0; k < 3; k++) { const d = S("circle", {r:4, fill:"#ffd400"}, sd); S("animateMotion", {dur:"1.4s", repeatCount:"indefinite", begin:(-k * .45) + "s", path:`M90,${y} L200,${y} L200,75 L230,75`}, d); }
   }
   S("line", {x1:200, y1:38, x2:200, y2:112, stroke:"currentColor", "stroke-width":3}, sd);
   S("rect", {x:230, y:57, width:62, height:36, rx:8, fill:"#3ddc5a"}, sd);
-  S("text", {x:261, y:80, "text-anchor":"middle", "font-size":15, "font-weight":700, fill:"#08310f"}, sd).textContent = "5 V";
+  S("text", {x:261, y:80, "text-anchor":"middle", "font-size":15, "font-weight":700, fill:"#08310f"}, sd).textContent = (src === "bat" ? "4,2 V" : "5 V").replace(",", L.dec);
   S("text", {x:140, y:146, "text-anchor":"middle", "font-size":12, fill:"currentColor"}, sd).textContent = L.diodes;
 }
 document.querySelectorAll("[data-src]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-src]").forEach(x => x.classList.toggle("on", x === b)); drawDiode(b.dataset.src); });
@@ -678,6 +729,109 @@ function drawPot() {
   S("text", {x:215, y:120, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, sp).textContent = L.potMax;
 }
 $("pot").oninput = drawPot; drawPot();
+
+/* ---------- mission 0 : the journey of a key press */
+const fl = $("flow");
+const FB = {keys:[20, 30, "#2f7fe0", "#m3"], power:[20, 270, "#9aa0a6", "#m4"], chip:[350, 125, "#ffd400", "#m1"],
+  tree:[700, 10, "#1f5136", "#m2"], oled:[700, 100, "#05080d", "#m4"], buz:[700, 190, "#2f7fe0", "#m4"], neo:[700, 280, "#b14cff", "#m4"]};
+const FW = {keys:"M190,65 L270,65 L270,165 L350,165", power:"M190,305 L270,305 L270,215 L350,215", tree:"M550,150 L620,150 L620,45 L700,45",
+  oled:"M550,175 L640,175 L640,135 L700,135", buz:"M550,205 L640,205 L640,225 L700,225", neo:"M550,230 L620,230 L620,315 L700,315"};
+// step -> active block and wire
+const FS = [["keys", null], ["keys", "keys"], ["chip", "keys"], ["tree", "tree"], ["buz", "buz"], ["oled", "oled"], ["neo", "neo"]];
+let fstep = -1, fauto = null;
+function drawFlow() {
+  fl.innerHTML = "";
+  const [act, wire] = fstep >= 0 ? FS[fstep] : [null, null];
+  for (const k in FW) {
+    const on = k === wire, w = k === "tree" ? 9 : 5;
+    S("path", {d:FW[k], fill:"none", stroke:on ? "#ffd400" : "#9aa0a6", "stroke-width":w, "stroke-linejoin":"round"}, fl);
+    if (k === "tree") S("path", {d:FW[k], fill:"none", stroke:"var(--card)", "stroke-width":1.4, "stroke-dasharray":"3 2"}, fl);
+    if (on && !reduce) for (let j = 0; j < 4; j++) { const d = S("circle", {r:6, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":1.5}, fl); S("animateMotion", {dur:"1.2s", repeatCount:"indefinite", begin:(-j * .3) + "s", path:FW[k]}, d); }
+  }
+  S("text", {x:278, y:118, "font-size":13, fill:"currentColor"}, fl).textContent = L.fl.wire;
+  S("text", {x:630, y:100, "font-size":13, fill:"currentColor"}, fl).textContent = L.fl.six;
+  S("text", {x:660, y:168, "text-anchor":"middle", "font-size":12, fill:"currentColor"}, fl).textContent = "SDA SCL";
+  for (const k in FB) {
+    const [x, y, c, href] = FB[k], w = k === "chip" ? 200 : 180, h = k === "chip" ? 130 : 72;
+    const g = S("g", {class:"blk", tabindex:"0", role:"link", "aria-label":L.fl[k]}, fl);
+    const go = () => location.hash = href;
+    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    S("rect", {x, y, width:w, height:h, rx:12, fill:c, stroke:k === act ? "#ffd400" : "none", "stroke-width":6}, g);
+    if (k === act && !reduce) { const r = S("rect", {x:x - 4, y:y - 4, width:w + 8, height:h + 8, rx:15, fill:"none", stroke:"#ffd400", "stroke-width":3}, g); S("animate", {attributeName:"opacity", values:"1;.2;1", dur:"1s", repeatCount:"indefinite"}, r); }
+    const dark = k === "chip";
+    S("text", {x:x + w / 2, y:y + 26, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:dark ? "#1b1f24" : "#fff"}, g).textContent = L.fl[k];
+  }
+  // live details inside the blocks
+  const tx = (x, y, s, c, sz) => S("text", {x, y, "text-anchor":"middle", "font-size":sz || 15, "font-weight":700, fill:c}, fl).textContent = s;
+  const pressed = fstep >= 0;
+  S("rect", {x:70, y:56, width:34, height:30, rx:7, fill:"#3ddc5a"}, fl); S("rect", {x:116, y:pressed ? 60 : 56, width:34, height:pressed ? 26 : 30, rx:7, fill:"#ff4136", stroke:pressed ? "#ffd400" : "none", "stroke-width":3}, fl);
+  tx(87, 76, "·", "#08310f", 18); tx(133, 77, "—", "#fff", 14);
+  if (fstep >= 1) tx(310, 150, "2" + L.dec + "31 V", "currentColor", 18);
+  tx(450, 185, fstep >= 2 ? "2312 mV" : "ESP32-C3", "#1b1f24", 18);
+  if (fstep >= 2) tx(450, 215, "→ " + L.dash, "#a5150c", 18);
+  if (fstep >= 3) { S("circle", {cx:790, cy:58, r:11, fill:"#ff4136"}, fl); S("circle", {cx:790, cy:58, r:20, fill:"#ff4136", opacity:.4, style:"filter:blur(4px)"}, fl); tx(818, 64, "T", "#fff", 18); }
+  if (fstep >= 5) S("text", {x:790, y:156, "text-anchor":"middle", "font-size":18, fill:"#bfe6ff", "font-family":"ui-monospace,monospace"}, fl).textContent = "T  —";
+  if (fstep >= 4) { let d = "M730,245"; for (let i = 0; i < 10; i++) d += ` l6,-12 l6,12`; S("path", {d, fill:"none", stroke:"#fff", "stroke-width":2.5}, fl); }
+  if (fstep >= 6) ["#ff4136", "#ffd400", "#3ddc5a", "#2f7fe0", "#b14cff", "#ff8a00"].forEach((c, i) => S("circle", {cx:722 + i * 27, cy:330, r:9, fill:c}, fl));
+  if (fstep >= 0) tx(105, 330, L.fl.on, "#fff", 13);
+  $("flowtxt").textContent = fstep >= 0 ? (fstep + 1) + ". " + L.fl.steps[fstep] : L.fl.hint;
+}
+function flowNext() {
+  fstep = (fstep + 1) % FS.length; drawFlow();
+  if (fstep === 0) beep(unit * 3, 700); if (fstep === 4) beep(500, 700); if (fstep === 6) beep(60, 1200);
+}
+$("flownext").onclick = () => { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); flowNext(); };
+$("flowgo").onclick = () => {
+  if (fauto) { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); return; }
+  $("flowgo").classList.add("on"); fstep = -1; flowNext();
+  fauto = setInterval(() => { if (fstep === FS.length - 1) { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); return; } flowNext(); }, reduce ? 1500 : 2600);
+};
+drawFlow();
+
+/* ---------- mission 1 : rhythm strip */
+const rhy = $("rhy");
+let rhyRun = 0;
+function rhythmOf(w) {      // [start, len, kind, letter] in units
+  const out = []; let t = 0;
+  for (const ch of w) { if (!CODES[ch]) continue; const st = t; for (const el of CODES[ch]) { out.push([t, el === "." ? 1 : 3, el, ch]); t += (el === "." ? 1 : 3) + 1; } t += 2; out.push([st, t - st - 3, "L", ch]); }
+  return {els:out, total:Math.max(1, t - 3)};
+}
+function drawRhythm(w) {
+  rhy.innerHTML = "";
+  const r = rhythmOf(w), px = Math.min(28, 620 / r.total), x0 = 10;
+  for (let u = 0; u <= r.total; u++) S("line", {x1:x0 + u * px, y1:52, x2:x0 + u * px, y2:u % 5 ? 56 : 60, stroke:"currentColor", "stroke-width":1, opacity:.5}, rhy);
+  for (const [s, n, k, ch] of r.els) {
+    if (k === "L") { S("text", {x:x0 + (s + n / 2) * px, y:78, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"currentColor"}, rhy).textContent = ch; continue; }
+    S("rect", {x:x0 + s * px, y:20, width:n * px - 1, height:26, rx:Math.min(6, px / 2), fill:k === "." ? COL.green : COL.red}, rhy);
+  }
+  if (r.els.length) S("text", {x:x0, y:13, "font-size":12, fill:"currentColor"}, rhy).textContent = L.units(r.total);
+  const head = S("line", {x1:x0, y1:14, x2:x0, y2:50, stroke:"#ffd400", "stroke-width":3}, rhy);
+  return {head, px, x0, total:r.total};
+}
+function runRhythm(w) {
+  const d = drawRhythm(w), id = ++rhyRun, t0 = performance.now();
+  (function f(now) { if (id !== rhyRun) return; const u = (now - t0) / unit; const x = d.x0 + Math.min(u, d.total) * d.px; d.head.setAttribute("x1", x); d.head.setAttribute("x2", x); if (u < d.total) requestAnimationFrame(f); })(t0);
+}
+drawRhythm("SOS");
+
+/* ---------- mission 2 : more wires */
+function drawCount() {
+  const n = +$("nw").value, cpn = n * (n - 1), max = 132;
+  $("nwv").textContent = n;
+  $("b1").style.width = (n / max * 100) + "%"; $("b2").style.width = (cpn / max * 100) + "%";
+  $("b1v").textContent = L.lamps(n); $("b2v").textContent = L.lamps(cpn);
+  const ms = $("mesh"); ms.innerHTML = "";
+  const ys = Array.from({length:n}, (_, i) => 15 + i * 180 / Math.max(1, n - 1));
+  ys.forEach((y, i) => { S("line", {x1:10, y1:y, x2:390, y2:y, stroke:"#9aa0a6", "stroke-width":2}, ms); S("text", {x:4, y:y + 4, "font-size":10, fill:"currentColor"}, ms).textContent = i; });
+  let k = 0; const cols = cpn, dx = 360 / cols;
+  for (let a = 0; a < n; a++) for (let c = 0; c < n; c++) if (a !== c) {
+    const x = 25 + (k++ + .5) * dx, col = "#e0a800";
+    const l = S("line", {x1:x, y1:ys[a], x2:x, y2:ys[c], stroke:col, "stroke-width":Math.max(.6, Math.min(2.5, dx / 3)), opacity:.75}, ms);
+    S("circle", {cx:x, cy:(ys[a] + ys[c]) / 2, r:Math.max(1.2, Math.min(4, dx / 2.5)), fill:col}, ms);
+    if (!reduce) S("animate", {attributeName:"opacity", values:".25;1;.25", dur:"2.4s", begin:(k * 2.4 / cols) + "s", repeatCount:"indefinite"}, l);
+  }
+}
+$("nw").oninput = drawCount; drawCount();
 
 /* ---------- mission 6 : challenges */
 const CH = L.ch;

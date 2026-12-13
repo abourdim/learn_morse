@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Morse · WORKSHOP DIY</title>
+<meta name="description" content="Learn Morse: open-source electronics workshop (Morse tree board, simulator, booklets, videos) by WORKSHOP DIY.">
+<link rel="icon" href="v1/simulator/logo.svg">
+<style>
+:root{--bg:#e9ebee;--card:#fff;--ink:#1b1f24;--mute:#5a5f66;--line:#d3d8dd;--yel:#ffd400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+.brand{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--bg);border-bottom:2px solid var(--line)}
+.brand img{height:38px}.brand b{font-size:20px;letter-spacing:.06em}.brand span{color:var(--mute);flex:1}
+.langs button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;cursor:pointer;margin-inline-start:4px}
+.langs button[aria-pressed=true]{background:var(--yel)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.hero img{width:100%;border-radius:16px;display:block}
+h1{font-size:44px;margin:0 0 8px;line-height:1.05}h2{margin:28px 0 12px}
+.lead{font-size:18px;color:var(--mute)}
+.free{background:var(--yel);border-radius:14px;padding:10px 16px;font-weight:600;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}.card p{margin:0;color:var(--mute);flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns a{background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none}
+.btns a.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.qr{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.qr img{width:150px;height:150px;background:#fff;border-radius:12px;padding:8px}
+.lic td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{text-align:center;color:var(--mute);padding:30px 16px}
+[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
+@media(max-width:760px){.hero{grid-template-columns:1fr}h1{font-size:34px}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="brand"><img src="v1/simulator/logo.svg" alt="WORKSHOP DIY"><b>LEARN MORSE</b><span data-t="tag"></span>
+<div class="langs"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">عربي</button></div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1 data-t="title"></h1><p class="lead" data-t="lead"></p><p class="free" data-t="free"></p>
+<div class="btns"><a data-h="sim" href="v1/simulator/index.html" data-t="openSim"></a><a class="alt" data-h="kids" href="v1/docs/atelier_enfants_fr.html" data-t="openKids"></a></div></div>
+<img src="v1/simulator/board.jpg" alt="Learn Morse board">
+</section>
+
+<h2 data-t="hWork"></h2>
+<div class="grid">
+<div class="card"><h3 data-t="cSim"></h3><p data-t="dSim"></p><div class="btns"><a data-h="sim" href="v1/simulator/index.html" data-t="open"></a></div></div>
+<div class="card"><h3 data-t="cKids"></h3><p data-t="dKids"></p><div class="btns"><a href="v1/docs/atelier_enfants_fr.html">FR</a><a href="v1/docs/atelier_enfants_en.html">EN</a><a href="v1/docs/atelier_enfants_ar.html">عربي</a></div></div>
+<div class="card"><h3 data-t="cPdf"></h3><p data-t="dPdf"></p><div class="btns"><a href="v1/docs/pdf/learn_morse_atelier_fr.pdf" download>PDF FR</a><a href="v1/docs/pdf/learn_morse_atelier_en.pdf" download>PDF EN</a><a href="v1/docs/pdf/learn_morse_atelier_ar.pdf" download>PDF عربي</a></div>
+<div class="btns"><a class="alt" href="v1/docs/livret_fr.html">HTML FR</a><a class="alt" href="v1/docs/livret_en.html">HTML EN</a><a class="alt" href="v1/docs/livret_ar.html">HTML عربي</a></div></div>
+<div class="card"><h3 data-t="cVid"></h3><p data-t="dVid"></p><div class="btns"><a href="v1/media/index.html" data-t="watch"></a></div></div>
+<div class="card"><h3 data-t="cTeach"></h3><p data-t="dTeach"></p><div class="btns"><a href="v1/docs/atelier_fr.html">FR</a></div></div>
+<div class="card"><h3 data-t="cZip"></h3><p data-t="dZip"></p><div class="btns"><a href="https://github.com/abourdim/learn_morse/releases/latest" data-t="dl"></a><a class="alt" href="https://github.com/abourdim/learn_morse">GitHub</a></div></div>
+</div>
+
+<h2 data-t="hFree"></h2>
+<div class="card qr"><img src="v1/docs/pdf/qr_site.svg" alt="QR code"><div><p data-t="dFree" style="color:var(--ink)"></p>
+<table class="lic"><tr><td data-t="lBoard"></td><td class="ltr">CERN-OHL-P-2.0</td></tr><tr><td data-t="lCode"></td><td class="ltr">MIT</td></tr><tr><td data-t="lDocs"></td><td class="ltr">CC BY 4.0</td></tr></table>
+<p class="ltr" style="margin-top:8px"><a href="https://abourdim.github.io/learn_morse/">abourdim.github.io/learn_morse</a></p></div></div>
+</main>
+<footer><img src="v1/simulator/logo.svg" alt="" style="height:36px"><br>Learn Morse · WORKSHOP DIY · contact@workshop-diy.org</footer>
+<script>
+const T={
+fr:{tag:"Atelier d'électronique libre et gratuit",title:"Learn Morse",lead:"Une carte électronique qui apprend le code Morse : 27 lampes en arbre, 10 touches, un écran et un buzzer. Avec son simulateur, l'atelier se fait sans carte et sans soudure, dans le navigateur.",free:"Gratuit et open source : tout est à télécharger.",openSim:"Ouvrir le simulateur",openKids:"L'atelier enfants",hWork:"L'atelier",cSim:"Simulateur",dSim:"La vraie carte, dessinée depuis son fichier KiCad : lampes, écran, buzzer, touches et mesures.",open:"Ouvrir",cKids:"Pages de l'atelier",dKids:"7 missions animées pour les 11–18 ans : Morse, charlieplexing, 10 touches sur un fil…",cPdf:"Livret à imprimer",dPdf:"Le livret de l'atelier en PDF (A4, 8 pages), avec schémas et QR codes. Aussi en page HTML.",cVid:"Vidéos",dVid:"Teaser et vidéo d'explication, en français, anglais et arabe.",watch:"Voir les vidéos",cTeach:"Fiche animateur",dTeach:"Déroulé des 2 séances, matériel et réponses.",cZip:"Paquet complet",dZip:"Tout l'atelier dans un .zip : simulateur, pages, livrets. Marche sans Internet.",dl:"Télécharger le .zip",hFree:"Libre et gratuit",dFree:"Tu peux copier, utiliser en classe, modifier et partager tout le projet. Scanne le QR code pour ouvrir ce site.",lBoard:"Carte (KiCad)",lCode:"Code : simulateur, scripts, firmware",lDocs:"Documents, pages, vidéos, images"},
+en:{tag:"Free and open electronics workshop",title:"Learn Morse",lead:"An electronics board that teaches Morse code: 27 lamps in a tree, 10 keys, a screen and a buzzer. With its simulator, the workshop runs in the browser, with no board and no soldering.",free:"Free and open source: everything can be downloaded.",openSim:"Open the simulator",openKids:"The kids workshop",hWork:"The workshop",cSim:"Simulator",dSim:"The real board, drawn from its KiCad file: lamps, screen, buzzer, keys and measurements.",open:"Open",cKids:"Workshop pages",dKids:"7 animated missions for ages 11–18: Morse, charlieplexing, 10 keys on one wire…",cPdf:"Printable booklet",dPdf:"The workshop booklet as a PDF (A4, 8 pages), with diagrams and QR codes. Also as an HTML page.",cVid:"Videos",dVid:"Teaser and explainer video, in French, English and Arabic.",watch:"Watch the videos",cTeach:"Teacher's guide",dTeach:"Plan of the 2 sessions, materials and answers (French).",cZip:"Full package",dZip:"The whole workshop in a .zip: simulator, pages, booklets. Works without the Internet.",dl:"Download the .zip",hFree:"Free and open",dFree:"You may copy, use in class, change and share the whole project. Scan the QR code to open this website.",lBoard:"Board (KiCad)",lCode:"Code: simulator, scripts, firmware",lDocs:"Documents, pages, videos, images"},
+ar:{tag:"ورشة إلكترونيات مجانية ومفتوحة",title:"Learn Morse",lead:"لوحة إلكترونية تعلّم شفرة مورس: 27 مصباحًا على شكل شجرة، 10 أزرار، شاشة وطنّان. مع محاكيها، تجري الورشة في المتصفّح دون لوحة ودون لحام.",free:"مجانية ومفتوحة المصدر: كل شيء قابل للتنزيل.",openSim:"افتح المحاكي",openKids:"ورشة الأطفال",hWork:"الورشة",cSim:"المحاكي",dSim:"اللوحة الحقيقية مرسومة من ملف KiCad: المصابيح، الشاشة، الطنّان، الأزرار والقياسات.",open:"افتح",cKids:"صفحات الورشة",dKids:"7 مهام متحرّكة من 11 إلى 18 سنة: مورس، charlieplexing، 10 أزرار على سلك واحد…",cPdf:"كتيّب للطباعة",dPdf:"كتيّب الورشة بصيغة PDF (A4، 8 صفحات) مع رسوم ورموز QR. وأيضًا كصفحة HTML.",cVid:"الفيديوهات",dVid:"إعلان قصير وفيديو شرح بالفرنسية والإنجليزية والعربية.",watch:"شاهد الفيديوهات",cTeach:"دليل المنشّط",dTeach:"سير الحصّتين، الأدوات والأجوبة (بالفرنسية).",cZip:"الحزمة الكاملة",dZip:"الورشة كلها في ملف ‎.zip: المحاكي، الصفحات، الكتيّبات. تعمل دون إنترنت.",dl:"نزّل ‎.zip",hFree:"مجاني ومفتوح",dFree:"يمكنك نسخ المشروع كله واستعماله في القسم وتعديله ومشاركته. امسح رمز QR لفتح هذا الموقع.",lBoard:"اللوحة (KiCad)",lCode:"الشيفرة: المحاكي، السكربتات، البرنامج",lDocs:"الوثائق، الصفحات، الفيديوهات، الصور"}};
+function setLang(l){
+  if(!T[l]) l="fr";
+  document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=T[l][e.dataset.t]});
+  document.querySelectorAll("[data-h=sim]").forEach(a=>a.href="v1/simulator/index.html?lang="+l);
+  document.querySelectorAll("[data-h=kids]").forEach(a=>a.href="v1/docs/atelier_enfants_"+l+".html");
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{localStorage.setItem("lm_lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("lm_lang")}catch(e){}
+setLang(q||s||((navigator.language||"fr").slice(0,2)==="ar"?"ar":(navigator.language||"fr").slice(0,2)==="en"?"en":"fr"));
+</script>
+</body>
+</html>

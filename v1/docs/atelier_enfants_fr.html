@@ -80,6 +80,7 @@ summary{cursor:pointer;font-weight:600}
 .chal input{width:24px;height:24px;flex:none;accent-color:var(--grn)}
 .meter{height:30px;border-radius:15px;background:light-dark(#eceae0,#2a3034);overflow:hidden}
 .meter span{display:block;height:100%;background:linear-gradient(90deg,#2f7fe0,#ffd400);width:0;transition:width .25s}
+.dlbox{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.dlgrid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.dlgrid a{background:#1b1f24;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none}.dlgrid a.alt{background:#fff;color:#1b1f24;border:2px solid #1b1f24}.qrbox{text-align:center;font-size:.9em}.qrbox img{width:150px;height:150px;display:block;margin:0 auto 6px;background:#fff;border-radius:10px;padding:6px}.lic{font-size:.85em;color:var(--mute)}@media(max-width:700px){.dlbox{grid-template-columns:1fr}}
 footer{padding:30px 16px;text-align:center;color:var(--mute)}
 .langs{display:flex;gap:6px}.langs a{color:var(--ink);text-decoration:none;font-weight:700;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:44px;display:inline-grid;place-items:center}
 .langs a[aria-current]{background:var(--yel);color:#1b1f24;border-color:var(--yel)}
@@ -87,6 +88,12 @@ svg{direction:ltr}
 svg text{unicode-bidi:plaintext}
 :lang(ar) body,body:lang(ar){font-family:"Noto Kufi Arabic",Fredoka,system-ui,sans-serif;line-height:1.75}
 [dir=rtl] .bubble:before{left:auto;right:-10px;border-right-color:transparent;border-left:8px solid var(--line);border-right:0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 7em;gap:10px 12px;align-items:center;margin:12px 0}
+.bars b{font-size:20px}
+.flowtxt{font-size:20px;font-weight:600;min-height:2.6em;margin:10px 0}
+#flow .blk{cursor:pointer}
+#flow .blk:focus-visible rect{stroke:var(--yel);stroke-width:6}
+@media print{.brand,nav.scroll,iframe{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,15 +108,27 @@ svg text{unicode-bidi:plaintext}
         <i class="d"></i><i class="d"></i><i class="d"></i><span style="width:14px"></span><i class="t"></i><i class="t"></i><i class="t"></i><span style="width:14px"></span><i class="d"></i><i class="d"></i><i class="d"></i>
       </div>
       <p>Tu vas apprendre un code secret, découvrir comment une petite puce allume 27 lampes avec seulement 6 fils, puis faire marcher la carte dans son simulateur.</p>
-      <div class="row"><a href="#m1"><button>Commencer la mission</button></a><a href="../simulator/index.html"><button>Ouvrir le simulateur de la carte</button></a></div>
+      <div class="row"><a href="#m1"><button>Commencer la mission</button></a><a href="../simulator/index.html?lang=fr"><button>Ouvrir le simulateur de la carte</button></a></div>
     </div>
     <div class="pcbbox"><img src="../simulator/board.jpg" alt="La carte Learn Morse" style="width:100%;border-radius:12px;display:block"></div>
   </div>
 </div>
 
 <nav class="scroll" aria-label="Missions">
-  <a href="#m1">1. Le code secret</a><a href="#m2">2. 27 lampes, 6 fils</a><a href="#m3">3. 10 touches, 1 fil</a><a href="#m4">4. Les autres secrets</a><a href="#m5">5. Le simulateur</a><a href="#m6">6. Défis</a><a href="#anim">Pour l'animateur</a>
+  <a href="#m0">0. Le voyage</a><a href="#m1">1. Le code secret</a><a href="#m2">2. 27 lampes, 6 fils</a><a href="#m3">3. 10 touches, 1 fil</a><a href="#m4">4. Les autres secrets</a><a href="#m5">5. Le simulateur</a><a href="#m6">6. Défis</a><a href="#dl">Télécharger</a><a href="#anim">Pour l'animateur</a>
 </nav>
+
+<!-- ============================================================ 0 -->
+<section class="m" id="m0"><div class="wrap">
+  <span class="tag">Mise en route · 10 min</span>
+  <h2>Le voyage d’un appui</h2>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Quand tu appuies sur une touche, il se passe 7 choses en moins d’un clin d’œil. Suis le voyage étape par étape. Clique sur une boîte pour aller à sa mission.</div></div>
+  <div class="card">
+    <svg id="flow" viewBox="0 0 900 370" role="img" aria-label="Schéma de la carte : touches, puce, lampes, écran, buzzer, NeoPixels"></svg>
+    <p id="flowtxt" class="flowtxt" aria-live="polite">Appuie sur « Suivre un appui ».</p>
+    <div class="row"><button id="flowgo">Suivre un appui</button><button id="flownext">Étape suivante</button></div>
+  </div>
+</div></section>
 
 <!-- ============================================================ 1 -->
 <section class="m" id="m1"><div class="wrap">
@@ -129,6 +148,11 @@ svg text{unicode-bidi:plaintext}
         <button data-word="SOS">Jouer SOS</button><button data-word="GO">GO</button><button data-word="ROBOT">ROBOT</button><input id="name" placeholder="Ton prénom" aria-label="Ton prénom" style="font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);width:150px"><button id="me">Jouer</button>
       </div>
       <div class="row"><label for="spd">Vitesse</label><input id="spd" type="range" min="4" max="20" value="9" style="flex:1"></div>
+      <div class="card" style="margin-top:12px;padding:10px 12px">
+        <h3 style="font-size:18px">Le rythme du Morse</h3>
+        <svg id="rhy" viewBox="0 0 640 86" role="img" aria-label="Rythme du mot joué"></svg>
+        <p class="note"><b>1 unité</b> = un point. Un trait = 3 unités. Silence : 1 unité entre deux signes, 3 entre deux lettres, 7 entre deux mots.</p>
+      </div>
       <div class="qa" style="margin-top:12px">
         <details><summary>Petit défi : quelle lettre fait · — · ?</summary><p>R ! Point (on va sur E), trait (on va sur A), point (on arrive sur R).</p></details>
         <details><summary>Pourquoi E et T sont si courts ?</summary><p>Ce sont les lettres les plus utilisées en anglais : les inventeurs du Morse leur ont donné les codes les plus rapides.</p></details>
@@ -170,6 +194,16 @@ svg text{unicode-bidi:plaintext}
       </div>
     </div>
   </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Et avec plus de fils ?</h3>
+    <p>Avec un fil par lampe, il faut autant de fils que de lampes. Avec le charlieplexing, <b>n</b> fils allument jusqu’à <b>n × (n − 1)</b> lampes. Bouge le curseur !</p>
+    <div class="row"><label for="nw"><b>Nombre de fils</b></label><input id="nw" type="range" min="2" max="12" value="6" style="flex:1"><span class="big" id="nwv">6</span></div>
+    <div class="bars">
+      <div>Un fil par lampe</div><div class="meter"><span id="b1"></span></div><b id="b1v"></b>
+      <div>Charlieplexing</div><div class="meter"><span id="b2"></span></div><b id="b2v"></b>
+    </div>
+    <svg id="mesh" style="display:block;max-width:560px;margin:8px auto 0" viewBox="0 0 400 210" role="img" aria-label="Fils et lampes du charlieplexing"></svg>
+  </div>
 </div></section>
 
 <!-- ============================================================ 3 -->
@@ -189,7 +223,7 @@ svg text{unicode-bidi:plaintext}
       </div>
       <div class="qa" style="margin-top:14px">
         <details><summary>Pourquoi toutes les résistances sont pareilles ?</summary><p>La hauteur d'une marche dépend seulement du <b>nombre</b> de résistances en dessous : 3,3 V × marches / 13. Si toutes changent un peu ensemble (la chaleur, par exemple), les marches restent au même endroit.</p></details>
-        <details><summary>Et si on appuie sur deux touches ?</summary><p>On relie deux marches : la tension tombe <b>entre</b> deux marches. Le programme voit qu'elle n'est sur aucune marche connue et l'ignore. Essaie avec la case à cocher !</p></details>
+        <details><summary>Et si on appuie sur deux touches ?</summary><p>On relie deux marches : souvent, la tension tombe <b>entre</b> deux marches et Bip l'ignore. Mais attention : GO relie le fil au 0 V, donc <b>GO gagne toujours</b>, et quelques paires trompent Bip. Essaie avec la case à cocher !</p></details>
         <details><summary>Calcul pour les grands : la touche 3 (LEFT)</summary><p>Sans la résistance de 100 kΩ : 3,3 × 2 / 13 = 0,51 V. Le voltmètre montre 0,55 V : la 100 kΩ, reliée au 3,3 V, remonte un peu la tension.</p></details>
       </div>
     </div>
@@ -203,9 +237,9 @@ svg text{unicode-bidi:plaintext}
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Clique sur chaque carte pour voir le secret en action.</div></div>
   <div class="cards">
     <div class="card">
-      <svg id="s-diode" viewBox="0 0 300 150" role="img" aria-label="Deux sources et deux diodes"></svg>
+      <svg id="s-diode" viewBox="0 0 300 150" role="img" aria-label="Deux sources et une diode"></svg>
       <h3>Les portes à sens unique</h3>
-      <p>La carte marche avec l'<b>USB-C</b> ou avec <b>3 piles</b>. Chaque source passe par une <b>diode</b> : une porte qui ne s'ouvre que dans un sens. L'USB ne peut pas pousser du courant dans les piles (dangereux), et les piles ne remontent pas dans le câble.</p>
+      <p>La carte marche avec l'<b>USB-C</b> de la puce ou avec <b>3 piles</b>. Les piles passent par une <b>diode</b> : une porte qui ne s'ouvre que dans un sens. Quand les deux sont là, l'USB (5 V) est plus fort : la diode se ferme et l'USB ne peut pas pousser du courant dans les piles (dangereux).</p>
       <div class="row"><button data-src="usb" class="on">USB-C</button><button data-src="bat">Piles</button><button data-src="both">Les deux</button></div>
     </div>
     <div class="card">
@@ -247,7 +281,7 @@ svg text{unicode-bidi:plaintext}
   <h2>La carte dans le simulateur</h2>
   <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Voici ma carte, dessinée à partir de son vrai fichier. Elle marche comme la vraie : les lampes, l'écran, le buzzer et les touches. Le panneau de <b>mesures</b> montre ce que je vois : la tension du fil des touches et l'état des 6 fils (H, L ou Z).</div></div>
   <div class="steps">
-    <div class="card"><b>1</b>Allume les <b>piles</b> avec l'interrupteur. Écoute le petit grésillement au démarrage.</div>
+    <div class="card"><b>1</b>Allume les <b>piles</b> avec l'interrupteur et regarde l'écran se réveiller.</div>
     <div class="card"><b>2</b>Appuie sur la touche <b>1 GO</b> : regarde l'écran, les lampes et la tension dans les mesures.</div>
     <div class="card"><b>3</b>Tape <b>S O S</b> avec POINT et TRAIT. Pendant ce temps, regarde quels fils passent en <b>H</b> et en <b>L</b>.</div>
     <div class="card"><b>4</b>Appuie sur POINT et TRAIT <b>en même temps</b> : que dit le panneau de mesures ?</div>
@@ -275,6 +309,15 @@ svg text{unicode-bidi:plaintext}
   <p class="note">La carte n'est pas fabriquée : le simulateur la remplace, avec le même câblage. Les schémas de cette page sont tirés du fichier KiCad de la carte (positions des lampes, câblage des 6 fils, tensions des touches).</p>
 </div></section>
 
+<section class="m" id="dl"><div class="wrap">
+<h2>Télécharger l’atelier</h2>
+<div class="card dlbox"><div>
+<p>Tout est libre et gratuit. Imprime le livret de l’atelier, ou prends le paquet complet pour travailler sans Internet.</p>
+<div class="dlgrid"><a href="pdf/learn_morse_atelier_fr.pdf" download>Livret PDF FR</a><a href="pdf/learn_morse_atelier_en.pdf" download>Booklet PDF EN</a><a href="pdf/learn_morse_atelier_ar.pdf" download>PDF AR</a><a class="alt" href="https://github.com/abourdim/learn_morse/releases/latest">Paquet complet (.zip)</a><a class="alt" href="https://github.com/abourdim/learn_morse">Fichiers sur GitHub</a></div>
+<p class="lic">Licences libres : carte CERN-OHL-P-2.0, code MIT, documents et vidéos CC BY 4.0. © WORKSHOP DIY.</p>
+</div><div class="qrbox"><img src="pdf/qr_site.svg" alt="QR code"><b>Scanne pour ouvrir le site</b><br><span dir="ltr">abourdim.github.io/learn_morse</span></div></div>
+</div></section>
+
 <footer><img class="logo" src="../simulator/logo.svg" alt="WORKSHOP DIY" style="filter:none;height:36px"><br>Mission Morse · WORKSHOP DIY</footer>
 
 <script src="../simulator/board.js"></script>
@@ -286,10 +329,17 @@ svg text{unicode-bidi:plaintext}
   perSec: f => f + " lampe" + (f > 1 ? "s" : "") + " par seconde",
   slow: "Lent : tu vois une seule lampe à la fois.", mid: "Plus vite : ça clignote, tu commences à voir le chemin.", fast: "Très vite : ton œil voit tout le chemin allumé ! C'est ce que fait la carte.",
   dot: "POINT", dash: "TRAIT", key: "Touche ", res13: "13 résistances de 1 kΩ", measure: "fil de mesure (GPIO0)",
-  none: "Aucune touche : le fil est tiré tout en haut.", reads: k => "Bip lit : c'est la touche <b>" + k + "</b> !", lost: "Bip est perdu : <b>entre deux marches</b>. Il ignore la mesure.",
-  bat3: "3 piles", bat: "piles", diodes: "diodes : le courant passe seulement vers la droite",
+  none: "Aucune touche : le fil est tiré tout en haut. Au-dessus de 2,5 V, Bip sait qu’aucune touche n’est appuyée.", reads: k => "Bip lit : c'est la touche <b>" + k + "</b> !", lost: "Bip est perdu : <b>entre deux marches</b>. Il ignore la mesure.",
+  bat3: "3 piles", bat: "piles", diodes: "diode : le courant passe seulement vers la droite",
   onoff: f => "ouvert / fermé, " + f + " fois par seconde", transistor: "le transistor", neo: "chaque lampe garde la 1re couleur et passe le reste",
   chip: "puce", addr: "adresse de l'écran : 0x3C", antBad: "les ondes sont bloquées : portée réduite", antOk: "les ondes partent loin", potMax: "maximum 2,48 V",
+  fl: {keys:"10 touches", power:"piles ou USB-C", chip:"puce", tree:"27 lampes", oled:"écran", buz:"buzzer", neo:"6 NeoPixels", wire:"fil de mesure", six:"6 fils", on:"courant OK",
+    hint:"Appuie sur « Suivre un appui ».",
+    steps:["Tu appuies sur la touche TRAIT. Les piles (ou l’USB-C) alimentent toute la carte.", "La touche relie une marche de l’escalier au fil de mesure : 2,31 V.",
+      "La puce mesure 2312 mV et reconnaît la marche : c’est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s’allume en rouge.",
+      "En même temps, elle ouvre et ferme le transistor 700 fois par seconde : biiip !", "Elle écrit la lettre sur l’écran par les 2 fils I2C.",
+      "Et elle envoie des couleurs aux NeoPixels sur un seul fil."]},
+  units: n => n + " unités", lamps: n => n + " lampe" + (n > 1 ? "s" : ""),
   ch: ["Écrire mon prénom en Morse dans le simulateur", "Trouver le chemin de Q sans regarder", "Gagner 8 sur 10 au QUIZ",
     "Expliquer à un copain pourquoi 6 fils suffisent", "Dire quelle tension donne la touche STOP", "Trouver quels fils sont H et L quand R s'allume",
     "Allumer toutes les lettres de A à Z", "Décoder à l'oreille un mot envoyé par l'autre équipe", "Changer la vitesse et la note du buzzer dans le menu"]
@@ -380,7 +430,7 @@ async function animEl(t, prefix, el) {
   showPath(t, prefix + el);
 }
 async function playWord(w) {
-  const id = ++busy;
+  const id = ++busy; runRhythm(w);
   for (let i = 0; i < w.length; i++) {
     const ch = w[i]; if (!CODES[ch]) continue;
     let pre = "";
@@ -407,7 +457,8 @@ async function key(el) {
   const pre = code; code += el;
   lcd.innerHTML = esc(typed) + "<br>" + code.replace(/\./g, "·").replace(/-/g, "—") + "  → " + (BYC[code] || "?");
   await animEl(T1, pre, el);
-  commitT = setTimeout(() => { typed = (typed + (BYC[code] || "?")).slice(-14); lcd.innerHTML = esc(typed) + "<br>&nbsp;"; code = ""; setTimeout(() => { if (!code) showPath(T1, ""); }, 900); }, unit * 3 + 400);
+  clearTimeout(commitT);
+  commitT = setTimeout(() => { if (!code) return; typed = (typed + (BYC[code] || "?")).slice(-14); lcd.innerHTML = esc(typed) + "<br>&nbsp;"; code = ""; setTimeout(() => { if (!code) showPath(T1, ""); }, 900); }, unit * 3 + 400);
 }
 $("kdot").onclick = () => key(".");
 $("kdash").onclick = () => key("-");
@@ -573,15 +624,15 @@ function drawDiode(src) {
   sd.innerHTML = "";
   const box = (x, y, t, on) => { S("rect", {x, y, width:80, height:36, rx:8, fill:on ? "#2f7fe0" : "#9aa0a6"}, sd); S("text", {x:x + 40, y:y + 23, "text-anchor":"middle", "font-size":15, fill:"#fff", "font-weight":700}, sd).textContent = t; };
   box(8, 20, "USB-C", src !== "bat"); box(8, 94, L.bat3, src !== "usb");
-  for (const [y, on] of [[38, src !== "bat"], [112, src !== "usb"]]) {
+  for (const [y, on] of [[38, src !== "bat"], [112, src === "bat"]]) {   // USB comes straight in; only the batteries have a diode (D1)
     S("line", {x1:88, y1:y, x2:200, y2:y, stroke:on ? "#ffd400" : "#9aa0a6", "stroke-width":4}, sd);
-    S("path", {d:`M130,${y - 12} L130,${y + 12} L152,${y} Z`, fill:"currentColor"}, sd);
-    S("line", {x1:154, y1:y - 12, x2:154, y2:y + 12, stroke:"currentColor", "stroke-width":3}, sd);
+    if (y === 112) { S("path", {d:`M130,${y - 12} L130,${y + 12} L152,${y} Z`, fill:"currentColor"}, sd);
+    S("line", {x1:154, y1:y - 12, x2:154, y2:y + 12, stroke:"currentColor", "stroke-width":3}, sd); }
     if (on && !reduce) for (let k = 0; k < 3; k++) { const d = S("circle", {r:4, fill:"#ffd400"}, sd); S("animateMotion", {dur:"1.4s", repeatCount:"indefinite", begin:(-k * .45) + "s", path:`M90,${y} L200,${y} L200,75 L230,75`}, d); }
   }
   S("line", {x1:200, y1:38, x2:200, y2:112, stroke:"currentColor", "stroke-width":3}, sd);
   S("rect", {x:230, y:57, width:62, height:36, rx:8, fill:"#3ddc5a"}, sd);
-  S("text", {x:261, y:80, "text-anchor":"middle", "font-size":15, "font-weight":700, fill:"#08310f"}, sd).textContent = "5 V";
+  S("text", {x:261, y:80, "text-anchor":"middle", "font-size":15, "font-weight":700, fill:"#08310f"}, sd).textContent = (src === "bat" ? "4,2 V" : "5 V").replace(",", L.dec);
   S("text", {x:140, y:146, "text-anchor":"middle", "font-size":12, fill:"currentColor"}, sd).textContent = L.diodes;
 }
 document.querySelectorAll("[data-src]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-src]").forEach(x => x.classList.toggle("on", x === b)); drawDiode(b.dataset.src); });
@@ -678,6 +729,109 @@ function drawPot() {
   S("text", {x:215, y:120, "text-anchor":"middle", "font-size":13, fill:"currentColor"}, sp).textContent = L.potMax;
 }
 $("pot").oninput = drawPot; drawPot();
+
+/* ---------- mission 0 : the journey of a key press */
+const fl = $("flow");
+const FB = {keys:[20, 30, "#2f7fe0", "#m3"], power:[20, 270, "#9aa0a6", "#m4"], chip:[350, 125, "#ffd400", "#m1"],
+  tree:[700, 10, "#1f5136", "#m2"], oled:[700, 100, "#05080d", "#m4"], buz:[700, 190, "#2f7fe0", "#m4"], neo:[700, 280, "#b14cff", "#m4"]};
+const FW = {keys:"M190,65 L270,65 L270,165 L350,165", power:"M190,305 L270,305 L270,215 L350,215", tree:"M550,150 L620,150 L620,45 L700,45",
+  oled:"M550,175 L640,175 L640,135 L700,135", buz:"M550,205 L640,205 L640,225 L700,225", neo:"M550,230 L620,230 L620,315 L700,315"};
+// step -> active block and wire
+const FS = [["keys", null], ["keys", "keys"], ["chip", "keys"], ["tree", "tree"], ["buz", "buz"], ["oled", "oled"], ["neo", "neo"]];
+let fstep = -1, fauto = null;
+function drawFlow() {
+  fl.innerHTML = "";
+  const [act, wire] = fstep >= 0 ? FS[fstep] : [null, null];
+  for (const k in FW) {
+    const on = k === wire, w = k === "tree" ? 9 : 5;
+    S("path", {d:FW[k], fill:"none", stroke:on ? "#ffd400" : "#9aa0a6", "stroke-width":w, "stroke-linejoin":"round"}, fl);
+    if (k === "tree") S("path", {d:FW[k], fill:"none", stroke:"var(--card)", "stroke-width":1.4, "stroke-dasharray":"3 2"}, fl);
+    if (on && !reduce) for (let j = 0; j < 4; j++) { const d = S("circle", {r:6, fill:"#ffd400", stroke:"#1b1f24", "stroke-width":1.5}, fl); S("animateMotion", {dur:"1.2s", repeatCount:"indefinite", begin:(-j * .3) + "s", path:FW[k]}, d); }
+  }
+  S("text", {x:278, y:118, "font-size":13, fill:"currentColor"}, fl).textContent = L.fl.wire;
+  S("text", {x:630, y:100, "font-size":13, fill:"currentColor"}, fl).textContent = L.fl.six;
+  S("text", {x:660, y:168, "text-anchor":"middle", "font-size":12, fill:"currentColor"}, fl).textContent = "SDA SCL";
+  for (const k in FB) {
+    const [x, y, c, href] = FB[k], w = k === "chip" ? 200 : 180, h = k === "chip" ? 130 : 72;
+    const g = S("g", {class:"blk", tabindex:"0", role:"link", "aria-label":L.fl[k]}, fl);
+    const go = () => location.hash = href;
+    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    S("rect", {x, y, width:w, height:h, rx:12, fill:c, stroke:k === act ? "#ffd400" : "none", "stroke-width":6}, g);
+    if (k === act && !reduce) { const r = S("rect", {x:x - 4, y:y - 4, width:w + 8, height:h + 8, rx:15, fill:"none", stroke:"#ffd400", "stroke-width":3}, g); S("animate", {attributeName:"opacity", values:"1;.2;1", dur:"1s", repeatCount:"indefinite"}, r); }
+    const dark = k === "chip";
+    S("text", {x:x + w / 2, y:y + 26, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:dark ? "#1b1f24" : "#fff"}, g).textContent = L.fl[k];
+  }
+  // live details inside the blocks
+  const tx = (x, y, s, c, sz) => S("text", {x, y, "text-anchor":"middle", "font-size":sz || 15, "font-weight":700, fill:c}, fl).textContent = s;
+  const pressed = fstep >= 0;
+  S("rect", {x:70, y:56, width:34, height:30, rx:7, fill:"#3ddc5a"}, fl); S("rect", {x:116, y:pressed ? 60 : 56, width:34, height:pressed ? 26 : 30, rx:7, fill:"#ff4136", stroke:pressed ? "#ffd400" : "none", "stroke-width":3}, fl);
+  tx(87, 76, "·", "#08310f", 18); tx(133, 77, "—", "#fff", 14);
+  if (fstep >= 1) tx(310, 150, "2" + L.dec + "31 V", "currentColor", 18);
+  tx(450, 185, fstep >= 2 ? "2312 mV" : "ESP32-C3", "#1b1f24", 18);
+  if (fstep >= 2) tx(450, 215, "→ " + L.dash, "#a5150c", 18);
+  if (fstep >= 3) { S("circle", {cx:790, cy:58, r:11, fill:"#ff4136"}, fl); S("circle", {cx:790, cy:58, r:20, fill:"#ff4136", opacity:.4, style:"filter:blur(4px)"}, fl); tx(818, 64, "T", "#fff", 18); }
+  if (fstep >= 5) S("text", {x:790, y:156, "text-anchor":"middle", "font-size":18, fill:"#bfe6ff", "font-family":"ui-monospace,monospace"}, fl).textContent = "T  —";
+  if (fstep >= 4) { let d = "M730,245"; for (let i = 0; i < 10; i++) d += ` l6,-12 l6,12`; S("path", {d, fill:"none", stroke:"#fff", "stroke-width":2.5}, fl); }
+  if (fstep >= 6) ["#ff4136", "#ffd400", "#3ddc5a", "#2f7fe0", "#b14cff", "#ff8a00"].forEach((c, i) => S("circle", {cx:722 + i * 27, cy:330, r:9, fill:c}, fl));
+  if (fstep >= 0) tx(105, 330, L.fl.on, "#fff", 13);
+  $("flowtxt").textContent = fstep >= 0 ? (fstep + 1) + ". " + L.fl.steps[fstep] : L.fl.hint;
+}
+function flowNext() {
+  fstep = (fstep + 1) % FS.length; drawFlow();
+  if (fstep === 0) beep(unit * 3, 700); if (fstep === 4) beep(500, 700); if (fstep === 6) beep(60, 1200);
+}
+$("flownext").onclick = () => { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); flowNext(); };
+$("flowgo").onclick = () => {
+  if (fauto) { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); return; }
+  $("flowgo").classList.add("on"); fstep = -1; flowNext();
+  fauto = setInterval(() => { if (fstep === FS.length - 1) { clearInterval(fauto); fauto = null; $("flowgo").classList.remove("on"); return; } flowNext(); }, reduce ? 1500 : 2600);
+};
+drawFlow();
+
+/* ---------- mission 1 : rhythm strip */
+const rhy = $("rhy");
+let rhyRun = 0;
+function rhythmOf(w) {      // [start, len, kind, letter] in units
+  const out = []; let t = 0;
+  for (const ch of w) { if (!CODES[ch]) continue; const st = t; for (const el of CODES[ch]) { out.push([t, el === "." ? 1 : 3, el, ch]); t += (el === "." ? 1 : 3) + 1; } t += 2; out.push([st, t - st - 3, "L", ch]); }
+  return {els:out, total:Math.max(1, t - 3)};
+}
+function drawRhythm(w) {
+  rhy.innerHTML = "";
+  const r = rhythmOf(w), px = Math.min(28, 620 / r.total), x0 = 10;
+  for (let u = 0; u <= r.total; u++) S("line", {x1:x0 + u * px, y1:52, x2:x0 + u * px, y2:u % 5 ? 56 : 60, stroke:"currentColor", "stroke-width":1, opacity:.5}, rhy);
+  for (const [s, n, k, ch] of r.els) {
+    if (k === "L") { S("text", {x:x0 + (s + n / 2) * px, y:78, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"currentColor"}, rhy).textContent = ch; continue; }
+    S("rect", {x:x0 + s * px, y:20, width:n * px - 1, height:26, rx:Math.min(6, px / 2), fill:k === "." ? COL.green : COL.red}, rhy);
+  }
+  if (r.els.length) S("text", {x:x0, y:13, "font-size":12, fill:"currentColor"}, rhy).textContent = L.units(r.total);
+  const head = S("line", {x1:x0, y1:14, x2:x0, y2:50, stroke:"#ffd400", "stroke-width":3}, rhy);
+  return {head, px, x0, total:r.total};
+}
+function runRhythm(w) {
+  const d = drawRhythm(w), id = ++rhyRun, t0 = performance.now();
+  (function f(now) { if (id !== rhyRun) return; const u = (now - t0) / unit; const x = d.x0 + Math.min(u, d.total) * d.px; d.head.setAttribute("x1", x); d.head.setAttribute("x2", x); if (u < d.total) requestAnimationFrame(f); })(t0);
+}
+drawRhythm("SOS");
+
+/* ---------- mission 2 : more wires */
+function drawCount() {
+  const n = +$("nw").value, cpn = n * (n - 1), max = 132;
+  $("nwv").textContent = n;
+  $("b1").style.width = (n / max * 100) + "%"; $("b2").style.width = (cpn / max * 100) + "%";
+  $("b1v").textContent = L.lamps(n); $("b2v").textContent = L.lamps(cpn);
+  const ms = $("mesh"); ms.innerHTML = "";
+  const ys = Array.from({length:n}, (_, i) => 15 + i * 180 / Math.max(1, n - 1));
+  ys.forEach((y, i) => { S("line", {x1:10, y1:y, x2:390, y2:y, stroke:"#9aa0a6", "stroke-width":2}, ms); S("text", {x:4, y:y + 4, "font-size":10, fill:"currentColor"}, ms).textContent = i; });
+  let k = 0; const cols = cpn, dx = 360 / cols;
+  for (let a = 0; a < n; a++) for (let c = 0; c < n; c++) if (a !== c) {
+    const x = 25 + (k++ + .5) * dx, col = "#e0a800";
+    const l = S("line", {x1:x, y1:ys[a], x2:x, y2:ys[c], stroke:col, "stroke-width":Math.max(.6, Math.min(2.5, dx / 3)), opacity:.75}, ms);
+    S("circle", {cx:x, cy:(ys[a] + ys[c]) / 2, r:Math.max(1.2, Math.min(4, dx / 2.5)), fill:col}, ms);
+    if (!reduce) S("animate", {attributeName:"opacity", values:".25;1;.25", dur:"2.4s", begin:(k * 2.4 / cols) + "s", repeatCount:"indefinite"}, l);
+  }
+}
+$("nw").oninput = drawCount; drawCount();
 
 /* ---------- mission 6 : challenges */
 const CH = L.ch;
