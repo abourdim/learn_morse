@@ -1,0 +1,13 @@
+[
+  {
+    "id": "selftest",
+    "name": "Self-test (check a fresh board)",
+    "version": "0.1.0",
+    "commit": "65d0f0d",
+    "builder": "PlatformIO",
+    "date": "2026-12-14",
+    "manifest": "selftest.json",
+    "file": "learn_morse-selftest-v0.1.0.bin",
+    "size": 436880
+  }
+]
