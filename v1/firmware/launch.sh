@@ -18,7 +18,7 @@ PORT="${PORT:-}"
 PIO_MIN="6.2.0"                                  # the pioarduino platform refuses older cores
 PENV="$HOME/.platformio/penv"
 SIM_URL="https://abourdim.github.io/learn_morse/v1/simulator/"
-NEED_GB=3                                        # first compile downloads about 2 GB of tools
+NEED_GB=8                                        # first compile downloads and unpacks about 6 GB (all chips' libraries)
 
 # ---------------------------------------------------------------- Colours
 if [ -t 1 ]; then
@@ -203,7 +203,7 @@ do_compile() {
   title "🛠️  Compile"
   need_pio || return 1
   if [ -z "$(firmware_file)" ] && [ "$(free_gb)" -lt "$NEED_GB" ]; then
-    bad "Only $(free_gb) GB free: the first compile downloads about 2 GB of tools"
+    bad "Only $(free_gb) GB free: the first compile downloads and unpacks about 6 GB of tools"
     return 1
   fi
   info "The first time takes 5-15 minutes (PlatformIO downloads its tools). Time for a snack 🍪"
