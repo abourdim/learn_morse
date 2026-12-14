@@ -1,1 +1,5 @@
 .pio/
+build/
+learn_morse/version_gen.h
+.last_firmware
+.last_builder

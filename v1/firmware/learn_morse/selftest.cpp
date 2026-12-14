@@ -2,6 +2,7 @@
 #include "hal.h"
 #include "pins_presets.h"
 #include "esp_mac.h"
+#include "version.h"
 
 static const char *LED_NAME[27] = {"A","B","C","D","E","F","G","H","I","J","K","L","M",
                                    "N","O","P","Q","R","S","T","U","V","W","X","Y","Z","START"};
@@ -29,7 +30,7 @@ void selftest::begin(bool oledOk) {
   esp_read_mac(mac, ESP_MAC_BT);                       // the BLE code shown later as LearnMorse-XXXX
   snprintf(boardId, sizeof boardId, "%02X%02X", mac[4], mac[5]);
   t0 = millis();
-  Serial.printf("Learn Morse self-test, board %s, OLED %s\n", boardId, oledOk ? "ok" : "NOT FOUND (check SDA GPIO8 / SCL GPIO9)");
+  Serial.printf("Learn Morse self-test v%s (%s), board %s, OLED %s\n", FW_VERSION, FW_COMMIT, boardId, oledOk ? "ok" : "NOT FOUND (check SDA GPIO8 / SCL GPIO9)");
 }
 
 static void draw(uint32_t now) {
@@ -41,7 +42,9 @@ static void draw(uint32_t now) {
     g.drawStr(28, 36, "SELF TEST");
     g.setFont(u8g2_font_6x10_tf);
     char s[24]; snprintf(s, sizeof s, "board %s", boardId);
-    g.drawStr(64 - g.getStrWidth(s) / 2, 56, s);
+    g.drawStr(64 - g.getStrWidth(s) / 2, 50, s);
+    snprintf(s, sizeof s, "v%s %s", FW_VERSION, FW_COMMIT);
+    g.drawStr(64 - g.getStrWidth(s) / 2, 62, s);
     oled::send();
     return;
   }

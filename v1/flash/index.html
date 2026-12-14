@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Morse – Flash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Press+Start+2P&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<!-- ESP Web Tools: flashes an ESP32 from Chrome / Edge over Web Serial -->
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#eef0f2;--ink:#141414;--mute:#5c5c58;--plane:#ffffff;--acc:#ffe600;--line:#c9ced3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk","Noto Kufi Arabic",sans-serif;line-height:1.5}
+:root[dir=rtl] body{font-family:"Noto Kufi Arabic","Hanken Grotesk",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--ink);color:#fff}
+header h1{font-family:"Press Start 2P",monospace;font-size:16px;margin:0;letter-spacing:1px}
+header h1 span{color:var(--acc)}
+.langs{display:flex;gap:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+[data-lang]{display:inline-flex;align-items:center;padding:0 10px}
+[data-lang][aria-pressed=true]{outline:3px solid var(--acc)}
+.flag{width:28px;height:19px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:20px}
+.card{background:var(--plane);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:18px;margin:0 0 10px}
+ol{margin:0;padding-inline-start:22px}
+li{margin:4px 0}
+.fw{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+.fw:has(input:checked){border-color:var(--ink);background:#fffbd1}
+.fw input{margin-top:5px;width:18px;height:18px}
+.fw b{display:block;font-size:16px}
+.fw small{color:var(--mute)}
+.install{display:flex;justify-content:center;padding:8px 0 2px}
+esp-web-install-button button[slot=activate]{font-size:18px;font-weight:700;min-height:52px;padding:0 28px;background:var(--acc);border:2px solid var(--ink)}
+.warn{background:#fff3f3;border-color:#e3a0a0}
+.mute{color:var(--mute);font-size:14px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>LEARN <span>MORSE</span> · FLASH</h1>
+  <div class="langs">
+    <button data-lang="fr" aria-pressed="true" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg><span class="vh">Français</span></button>
+    <button data-lang="en" aria-pressed="false" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><g><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#c8102e" stroke-width="6"/></g></svg><span class="vh">English</span></button>
+    <button data-lang="ar" aria-pressed="false" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="15" height="20" fill="#006233"/><rect x="15" width="15" height="20" fill="#fff"/><path d="M17.3,5.6 A5,5 0 1 0 17.3,14.4 A4,4 0 1 1 17.3,5.6 Z" fill="#d21034"/><path d="M18.6,7.7 L19.1,9.3 L20.8,9.3 L19.4,10.3 L19.9,11.9 L18.6,10.9 L17.2,11.9 L17.7,10.3 L16.4,9.3 L18,9.3 Z" fill="#d21034"/></svg><span class="vh">العربية</span></button>
+  </div>
+</header>
+<main>
+  <div class="card" id="steps">
+    <h2 data-t="stepsTitle"></h2>
+    <ol>
+      <li data-t="s1"></li>
+      <li data-t="s2"></li>
+      <li data-t="s3"></li>
+      <li data-t="s4"></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 data-t="pick"></h2>
+    <div id="list"><p class="mute" data-t="loading"></p></div>
+    <div class="install">
+      <esp-web-install-button id="btn">
+        <button slot="activate" data-t="install"></button>
+        <span slot="unsupported" class="mute" data-t="unsupported"></span>
+        <span slot="not-allowed" class="mute" data-t="notAllowed"></span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="helpTitle"></h2>
+    <ul>
+      <li data-t="h1"></li>
+      <li data-t="h2"></li>
+      <li data-t="h3"></li>
+    </ul>
+    <p class="mute"><a href="../simulator/" data-t="sim"></a> · <a href="https://github.com/abourdim/learn_morse">GitHub</a></p>
+  </div>
+</main>
+<script>
+// Firmwares come from ../firmware/release/index.json, written by "./launch.sh export".
+const RELEASE = "../firmware/release/";
+const T = {
+  fr: {
+    stepsTitle: "Installer le firmware en 1 minute",
+    s1: "Ouvre cette page dans Chrome ou Edge sur un ordinateur.",
+    s2: "Branche la carte : câble USB-C dans la SuperMini (un câble de données, pas seulement de charge).",
+    s3: "Choisis le firmware ci-dessous, puis clique sur « Installer ».",
+    s4: "Choisis le port de la carte (USB JTAG/serial) et attends la fin : la carte redémarre toute seule.",
+    pick: "Quel firmware ?",
+    loading: "Chargement…",
+    none: "Aucun firmware publié pour l'instant.",
+    install: "⚡ Installer",
+    unsupported: "Ce navigateur ne sait pas parler à la carte : utilise Chrome ou Edge sur ordinateur.",
+    notAllowed: "Ouvre la page en https (GitHub Pages), pas depuis un fichier.",
+    helpTitle: "Ça ne marche pas ?",
+    h1: "Aucun port proposé : essaie un autre câble USB-C, ou un autre port de l'ordinateur.",
+    h2: "Échec pendant l'écriture : maintiens BOOT sur la SuperMini, branche le câble, relâche BOOT, puis recommence.",
+    h3: "Linux : ajoute-toi au groupe dialout, puis reconnecte-toi.",
+    sim: "Le simulateur",
+    ver: "version", built: "le",
+    fw: { selftest: "Auto-test (vérifier une carte neuve)", learn_morse: "Learn Morse (l’entraîneur)", ble: "Liaison BLE avec le simulateur" },
+  },
+  en: {
+    stepsTitle: "Install the firmware in 1 minute",
+    s1: "Open this page in Chrome or Edge on a computer.",
+    s2: "Plug the board in: USB-C cable into the SuperMini (a data cable, not a charge-only one).",
+    s3: "Pick the firmware below, then click “Install”.",
+    s4: "Pick the board's port (USB JTAG/serial) and wait: the board restarts by itself.",
+    pick: "Which firmware?",
+    loading: "Loading…",
+    none: "No firmware published yet.",
+    install: "⚡ Install",
+    unsupported: "This browser can't talk to the board: use Chrome or Edge on a computer.",
+    notAllowed: "Open the page over https (GitHub Pages), not from a file.",
+    helpTitle: "Not working?",
+    h1: "No port offered: try another USB-C cable, or another port on the computer.",
+    h2: "Fails while writing: hold BOOT on the SuperMini, plug the cable in, release BOOT, then try again.",
+    h3: "Linux: add yourself to the dialout group, then log in again.",
+    sim: "The simulator",
+    ver: "version", built: "on",
+    fw: { selftest: "Self-test (check a fresh board)", learn_morse: "Learn Morse (the trainer)", ble: "BLE link with the simulator" },
+  },
+  ar: {
+    stepsTitle: "ثبّت البرنامج في دقيقة واحدة",
+    s1: "افتح هذه الصفحة في Chrome أو Edge على حاسوب.",
+    s2: "وصّل اللوحة: كابل USB-C في SuperMini (كابل بيانات، وليس للشحن فقط).",
+    s3: "اختر البرنامج أدناه، ثم اضغط «تثبيت».",
+    s4: "اختر منفذ اللوحة (USB JTAG/serial) وانتظر: تعيد اللوحة التشغيل وحدها.",
+    pick: "أي برنامج؟",
+    loading: "جارٍ التحميل…",
+    none: "لا يوجد برنامج منشور بعد.",
+    install: "⚡ تثبيت",
+    unsupported: "هذا المتصفح لا يستطيع التواصل مع اللوحة: استعمل Chrome أو Edge على حاسوب.",
+    notAllowed: "افتح الصفحة عبر https (GitHub Pages)، وليس من ملف.",
+    helpTitle: "لا يعمل؟",
+    h1: "لا يظهر أي منفذ: جرّب كابل USB-C آخر، أو منفذًا آخر في الحاسوب.",
+    h2: "فشل أثناء الكتابة: اضغط مطولًا على BOOT في SuperMini، وصّل الكابل، اترك BOOT، ثم أعد المحاولة.",
+    h3: "لينكس: أضف نفسك إلى مجموعة dialout، ثم أعد تسجيل الدخول.",
+    sim: "المحاكي",
+    ver: "الإصدار", built: "بتاريخ",
+    fw: { selftest: "الاختبار الذاتي (فحص لوحة جديدة)", learn_morse: "Learn Morse (المدرّب)", ble: "ربط BLE مع المحاكي" },
+  },
+};
+let lang = "fr", firmwares = null;
+
+function setLang(l) {
+  lang = T[l] ? l : "fr";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[lang][e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("lm-lang", lang); } catch (e) {}
+  render();
+}
+
+function render() {
+  const list = document.getElementById("list");
+  if (!firmwares) return;
+  if (!firmwares.length) { list.innerHTML = `<p class="mute">${T[lang].none}</p>`; return; }
+  const chosen = (document.querySelector("input[name=fw]:checked") || {}).value || firmwares[0].id;
+  list.innerHTML = "";
+  for (const f of firmwares) {
+    const l = document.createElement("label");
+    l.className = "fw";
+    l.innerHTML = `<input type="radio" name="fw"><span><b></b><small></small></span>`;
+    const r = l.querySelector("input");
+    r.value = f.id; r.checked = f.id === chosen;
+    r.onchange = pick;
+    l.querySelector("b").textContent = T[lang].fw[f.id] || f.name;
+    l.querySelector("small").textContent = `${T[lang].ver} ${f.version} (${f.commit}) · ${T[lang].built} ${f.date} · ${Math.round(f.size / 1024)} kB`;
+    list.appendChild(l);
+  }
+  pick();
+}
+
+function pick() {
+  const r = document.querySelector("input[name=fw]:checked");
+  const f = r && firmwares.find(x => x.id === r.value);
+  if (f) document.getElementById("btn").manifest = RELEASE + f.manifest;
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+fetch(RELEASE + "index.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : [])
+  .catch(() => [])
+  .then(list => { firmwares = list; render(); });
+
+let saved = "fr";
+try { saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lm-lang") || "fr"; } catch (e) {}
+setLang(saved);
+</script>
+</body>
+</html>
