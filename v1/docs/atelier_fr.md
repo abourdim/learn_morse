@@ -96,7 +96,7 @@ tout le chemin. Plus il y a de LED dans le chemin, plus chacune est un peu moins
 
 **Le problème.** 10 touches, 10 broches ? Il n'en reste pas assez.
 
-**L'idée.** Une chaîne de **13 résistances de 1 kΩ** entre 0 V et 3,3 V forme une « échelle » de
+**L'idée.** Une chaîne de **13 résistances** (12 de 1 kΩ et une de 1,5 kΩ entre POINT et TRAIT) entre 0 V et 3,3 V forme une « échelle » de
 tensions. Chaque touche relie **un barreau** de l'échelle à la même broche **GPIO0**. Une résistance de
 100 kΩ tire la broche à 3,3 V quand rien n'est appuyé. L'**ADC** (convertisseur analogique-numérique)
 mesure la tension et le programme en déduit la touche.
@@ -104,30 +104,37 @@ mesure la tension et le programme en déduit la touche.
 | Touche | Tension lue |
 |---|---|
 | 1 GO | 0,00 V |
-| 2 BACK | 0,28 V |
-| 3 LEFT | 0,55 V |
-| 4 RIGHT | 0,82 V |
-| 5 STOP | 1,08 V |
-| 6 FAST | 1,33 V |
-| 7 SLOW | 1,58 V |
-| 8 SOS | 1,83 V |
-| POINT | 2,07 V |
-| TRAIT | 2,31 V |
+| 2 BACK | 0,27 V |
+| 3 LEFT | 0,54 V |
+| 4 RIGHT | 0,79 V |
+| 5 STOP | 1,04 V |
+| 6 FAST | 1,29 V |
+| 7 SLOW | 1,53 V |
+| 8 SOS | 1,76 V |
+| POINT | 2,00 V |
+| POINT + TRAIT ensemble | 2,23 V |
+| TRAIT | 2,35 V |
 | aucune | 3,3 V (l'ADC sature vers 2,5 V) |
 
-**Pourquoi toutes les résistances ont la même valeur ?** La tension d'un barreau dépend seulement du
-**nombre** de résistances en dessous : 3,3 V × k / 13. Si toutes varient de 1 % ensemble, les rapports
-restent justes.
+**Pourquoi presque toutes les résistances ont la même valeur ?** La tension d'un barreau dépend
+seulement du **rapport** entre les résistances en dessous et au-dessus : 3,3 V × k / 13,5 sous POINT.
+Si toutes varient de 1 % ensemble, les rapports restent justes. La 1,5 kΩ entre POINT et TRAIT écarte
+ces deux barreaux pour loger un troisième niveau : POINT et TRAIT appuyés ensemble.
 
-**Le piège.** Deux touches en même temps ? POINT + TRAIT donne environ **2,23 V**, entre les deux
-niveaux. Un programme naïf lirait TRAIT. Le nôtre accepte une tension seulement si elle est à moins de
-60 mV d'un niveau connu ; sinon il l'ignore. Le simulateur l'affiche : « niveau rejeté ».
+**Le piège.** Deux touches en même temps ? La tension tombe en général entre deux niveaux. Un
+programme naïf lirait une touche au hasard. Le nôtre accepte une tension seulement si elle est à moins
+de 60 mV d'un niveau connu ; sinon il l'ignore. Le simulateur l'affiche : « niveau rejeté ».
+Une seule paire est voulue : **POINT + TRAIT** court-circuite la 1,5 kΩ et donne **2,23 V**, un niveau
+à lui. Le programme lit alors les deux touches : en les serrant, on obtient point et trait à tour
+de rôle, comme sur un manipulateur « iambique » de télégraphiste.
 
 **Activité (simulateur + calcul, 25 min).**
 1. Appuyer sur chaque touche et noter la tension (panneau « Mesures »).
-2. Calculer à la main la tension de la touche 3 sans la résistance de 100 kΩ : 3,3 × 2 / 13 = 0,51 V.
-   Pourquoi le simulateur affiche-t-il 0,55 V ? (La 100 kΩ remonte un peu la tension.)
-3. Appuyer sur deux touches ensemble (deux doigts sur l'écran tactile, ou deux touches du clavier).
+2. Calculer à la main la tension de la touche 3 sans la résistance de 100 kΩ : 3,3 × 2 / 13,5 = 0,49 V
+   (la chaîne fait 12 × 1 kΩ + 1,5 kΩ = 13,5 kΩ). Pourquoi le simulateur affiche-t-il 0,54 V ?
+   (La 100 kΩ remonte un peu la tension.)
+3. Appuyer sur deux touches ensemble (deux doigts sur l'écran tactile, ou deux touches du clavier),
+   puis sur POINT et TRAIT ensemble : seule cette paire est lue.
 4. Pour les plus grands : combien de touches pourrait-on mettre avant que deux niveaux soient trop
    proches pour l'ADC ?
 

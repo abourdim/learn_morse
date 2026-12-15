@@ -93,8 +93,10 @@ same way: drivers below, engine above.</p>
 </tr>
 </tbody>
 </table>
-<p>Holding two keys together cannot be used as an escape: on the resistor ladder it gives a
-voltage between two levels, which the key decoder rejects.</p>
+<p>Holding two keys together cannot be used as an escape: on the resistor ladder most pairs give a
+voltage between two levels, which the key decoder rejects. The one pair it reads, DOT + DASH
+(the 1.5k between their taps shorted, 2229 mV), arrives as two ordinary <code>KEY</code> events, DOT (8)
+then DASH (9) or the other way round.</p>
 <p>When the board returns to Standalone from mode S, its engine restarts with the last
 <code>SETTINGS</code> it received.</p>
 <h2>3. Rules that keep both sides consistent</h2>
@@ -297,7 +299,7 @@ and where Bluetooth isn't available.</p>
 <td>KEYS_MV</td>
 <td>board → sim</td>
 <td><code>mv:u16 seen:u8</code></td>
-<td>Voltage on the key input (GPIO0) for the teaching panel. <code>seen</code> = key id, <code>0xFE</code> rejected level, <code>0xFF</code> none. Only when it changes, at most every 100 ms</td>
+<td>Voltage on the key input (GPIO0) for the teaching panel. <code>seen</code> = key id, <code>10</code> DOT and DASH together, <code>0xFE</code> rejected level, <code>0xFF</code> none. Only when it changes, at most every 100 ms</td>
 </tr>
 </tbody>
 </table>

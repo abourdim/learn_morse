@@ -233,7 +233,7 @@ svg text{unicode-bidi:plaintext}
 <section class="m" id="m3"><div class="wrap">
   <span class="tag">Mission 3 · 25 min</span>
   <h2>10 touches sur un seul fil</h2>
-  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Pour lire 10 touches, il faudrait 10 fils. Moi, j'en utilise <b>un seul</b> ! J'ai construit un <b>escalier électrique</b> : 13 résistances identiques entre 0 V (en bas) et 3,3 V (en haut). Chaque touche relie une <b>marche</b> à mon fil de mesure. Mon <b>voltmètre</b> (l'ADC) lit la hauteur, et je sais quelle touche est appuyée.</div></div>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Pour lire 10 touches, il faudrait 10 fils. Moi, j'en utilise <b>un seul</b> ! J'ai construit un <b>escalier électrique</b> : 13 résistances entre 0 V (en bas) et 3,3 V (en haut). Chaque touche relie une <b>marche</b> à mon fil de mesure. Mon <b>voltmètre</b> (l'ADC) lit la hauteur, et je sais quelle touche est appuyée.</div></div>
   <div class="two">
     <div class="card"><svg id="lad" viewBox="0 0 420 470" role="img" aria-label="Escalier de résistances et touches"></svg></div>
     <div>
@@ -252,9 +252,9 @@ svg text{unicode-bidi:plaintext}
         <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>
       </div>
       <div class="qa" style="margin-top:14px">
-        <details><summary>Pourquoi toutes les résistances sont pareilles ?</summary><p>La hauteur d'une marche dépend seulement du <b>nombre</b> de résistances en dessous : 3,3 V × marches / 13. Si toutes changent un peu ensemble (la chaleur, par exemple), les marches restent au même endroit.</p></details>
-        <details><summary>Et si on appuie sur deux touches ?</summary><p>On relie deux marches : souvent, la tension tombe <b>entre</b> deux marches et Bip l'ignore. Mais attention : GO relie le fil au 0 V, donc <b>GO gagne toujours</b>, et quelques paires trompent Bip. Essaie avec la case à cocher !</p></details>
-        <details><summary>Calcul pour les grands : la touche 3 (LEFT)</summary><p>Sans la résistance de 100 kΩ : 3,3 × 2 / 13 = 0,51 V. Le voltmètre montre 0,55 V : la 100 kΩ, reliée au 3,3 V, remonte un peu la tension.</p></details>
+        <details><summary>Pourquoi presque toutes les résistances sont pareilles ?</summary><p>La hauteur d'une marche dépend du <b>rapport</b> entre les résistances en dessous et au-dessus. Si toutes changent un peu ensemble (la chaleur, par exemple), les marches restent au même endroit. Une seule est plus grande : <b>1,5 kΩ entre POINT et TRAIT</b>. Elle écarte ces deux marches pour faire de la place à une troisième : POINT et TRAIT ensemble.</p></details>
+        <details><summary>Et si on appuie sur deux touches ?</summary><p>On relie deux marches : souvent, la tension tombe <b>entre</b> deux marches et Bip l'ignore. Sauf <b>POINT + TRAIT</b> : cette tension-là (2,23 V) a sa propre marche, alors Bip sait que les deux sont appuyées. Mais attention : GO relie le fil au 0 V, donc <b>GO gagne toujours</b>, et quelques paires trompent Bip. Essaie avec la case à cocher !</p></details>
+        <details><summary>Calcul pour les grands : la touche 3 (LEFT)</summary><p>Sans la résistance de 100 kΩ : 3,3 × 2 / 13,5 = 0,49 V (la chaîne fait 12 × 1 kΩ + 1,5 kΩ = 13,5 kΩ). Le voltmètre montre 0,54 V : la 100 kΩ, reliée au 3,3 V, remonte un peu la tension.</p></details>
       </div>
     </div>
   </div>
@@ -363,15 +363,15 @@ svg text{unicode-bidi:plaintext}
   cpnote: (n, a, c) => `Pour ${n === "START" ? "la lampe de départ" : "la lettre <b>" + n + "</b>"} : le fil ${a} pousse (H), le fil ${c} avale (L), les 4 autres fils flottent (Z). Les points jaunes montrent le chemin du courant.`,
   perSec: f => f + " lampe" + (f > 1 ? "s" : "") + " par seconde",
   slow: "Lent : tu vois une seule lampe à la fois.", mid: "Plus vite : ça clignote, tu commences à voir le chemin.", fast: "Très vite : ton œil voit tout le chemin allumé ! C'est ce que fait la carte.",
-  dot: "POINT", dash: "TRAIT", key: "Touche ", res13: "13 résistances de 1 kΩ", measure: "fil de mesure (GPIO0)",
+  dot: "POINT", dash: "TRAIT", key: "Touche ", res13: "12 × 1 kΩ + 1 × 1,5 kΩ", measure: "fil de mesure (GPIO0)",
   none: "Aucune touche : le fil est tiré tout en haut. Au-dessus de 2,5 V, Bip sait qu’aucune touche n’est appuyée.", reads: k => "Bip lit : c'est la touche <b>" + k + "</b> !", lost: "Bip est perdu : <b>entre deux marches</b>. Il ignore la mesure.",
   bat3: "3 piles", bat: "piles", diodes: "diode : le courant passe seulement vers la droite",
   onoff: f => "ouvert / fermé, " + f + " fois par seconde", transistor: "le transistor", neo: "chaque lampe garde la 1re couleur et passe le reste",
   chip: "puce", addr: "adresse de l'écran : 0x3C", antBad: "les ondes sont bloquées : portée réduite", antOk: "les ondes partent loin", potMax: "maximum 2,48 V",
   fl: {keys:"10 touches", power:"piles ou USB-C", chip:"puce", tree:"27 lampes", oled:"écran", buz:"buzzer", neo:"6 NeoPixels", wire:"fil de mesure", six:"6 fils", on:"courant OK",
     hint:"Appuie sur « Suivre un appui ».",
-    steps:["Tu appuies sur la touche TRAIT. Les piles (ou l’USB-C) alimentent toute la carte.", "La touche relie une marche de l’escalier au fil de mesure : 2,31 V.",
-      "La puce mesure 2312 mV et reconnaît la marche : c’est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s’allume en rouge.",
+    steps:["Tu appuies sur la touche TRAIT. Les piles (ou l’USB-C) alimentent toute la carte.", "La touche relie une marche de l’escalier au fil de mesure : 2,35 V.",
+      "La puce mesure 2349 mV et reconnaît la marche : c’est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s’allume en rouge.",
       "En même temps, elle ouvre et ferme le transistor 700 fois par seconde : biiip !", "Elle écrit la lettre sur l’écran par les 2 fils I2C.",
       "Et elle envoie des couleurs aux NeoPixels sur un seul fil."]},
   cell: "pile 3,3 V", resw: "résistance", ledI: (ma, r) => ma + " mA avec " + r + " Ω", ledOff: "LED retournée : 0 mA, la porte est fermée",
@@ -589,13 +589,15 @@ function scanFrame(now) {
 requestAnimationFrame(scanFrame);
 
 /* ---------- mission 3 : the ladder */
-const lad = $("lad"), N = B.chain.n, TAP = B.chain.tap_mv, NAMES = ["1 GO","2 BACK","3 LEFT","4 RIGHT","5 STOP","6 FAST","7 SLOW","8 SOS",L.dot,L.dash];
+// levels: 10 keys, then DOT and DASH together (the 1.5k between them shorted)
+const lad = $("lad"), N = B.chain.n, TAP = [...B.chain.tap_mv, B.chain.dot_dash_mv], NAMES = ["1 GO","2 BACK","3 LEFT","4 RIGHT","5 STOP","6 FAST","7 SLOW","8 SOS",L.dot,L.dash,L.dot + " + " + L.dash];
+const RK = k => (B.chain.rs || [])[k] || B.chain.r, CUM = [0]; for (let k = 0; k < N; k++) CUM.push(CUM[k] + RK(k));
 const pressed = new Set();
-function adc() {   // nodal solve: 13 x 1k chain, 100k pull-up, a key = 0.1 ohm from its tap to the ADC
-  const n = N, R = B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10, A = n - 1, M = Array.from({length:n}, () => new Float64Array(n + 1));
+function adc() {   // nodal solve: 13-resistor chain, 100k pull-up, a key = 0.1 ohm from its tap to the ADC
+  const n = N, Gp = 1 / B.chain.pullup, Gk = 10, A = n - 1, M = Array.from({length:n}, () => new Float64Array(n + 1));
   const fx = k => k === 0 ? 0 : (k === n ? 3300 : null), ix = k => k === "A" ? A : (fx(k) === null ? k - 1 : -1);
   const add = (a, b, g) => { for (const [p, q] of [[a, b], [b, a]]) { const pi = ix(p); if (pi < 0) continue; M[pi][pi] += g; const fq = q === "A" ? null : fx(q); if (fq !== null) M[pi][n] += g * fq; else M[pi][ix(q)] -= g; } };
-  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R);
+  for (let k = 0; k < n; k++) add(k, k + 1, 1 / RK(k));
   add(n, "A", Gp); for (const k of pressed) add(k, "A", Gk);
   for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
     for (let r = 0; r < n; r++) if (r !== c && M[r][c]) { const f = M[r][c] / M[c][c]; for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j]; } }
@@ -605,7 +607,7 @@ const ladKeys = [];
 let liftY = null, lift;
 function drawLad() {
   lad.innerHTML = "";
-  const x0 = 70, top = 20, h = 420, step = h / N, yOf = k => top + h - k * step;   // node k height
+  const x0 = 70, top = 20, h = 420, yOf = k => top + h - CUM[k] / CUM[N] * h;   // node k height, in proportion to the resistance below
   S("text", {x:x0, y:top - 4, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#ff4136"}, lad).textContent = "3" + L.dec + "3 V";
   S("text", {x:x0, y:top + h + 18, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#2f7fe0"}, lad).textContent = "0 V";
   for (let k = 0; k < N; k++) {      // resistor between node k and k+1, drawn as a zigzag
@@ -942,7 +944,7 @@ $("ledr").oninput = ledText;
 $("ledflip").onclick = () => { ledFlip = !ledFlip; $("ledflip").classList.toggle("on", ledFlip); drawLedC(); ledText(); };
 
 /* ---------- ADC ruler (mission 3) */
-const as = $("adcsvg"), KS = ["1", "2", "3", "4", "5", "6", "7", "8", "·", "—"];
+const as = $("adcsvg"), KS = ["1", "2", "3", "4", "5", "6", "7", "8", "·", "—", "·—"];
 function drawAdc() {
   const mv = +$("adcv").value, n = Math.round(Math.min(mv, 2500) / 2500 * 4095), x0 = 20, w = 380, X = v => x0 + Math.min(v, 2500) / 2500 * w;
   as.innerHTML = "";
@@ -950,7 +952,7 @@ function drawAdc() {
   S("rect", {x:x0, y:30, width:X(mv) - x0, height:22, rx:4, fill:"#2f7fe0", opacity:.55}, as);
   for (let k = 0; k <= 4096; k += 256) { const x = x0 + k / 4096 * w; S("line", {x1:x, y1:30, x2:x, y2:k % 1024 ? 38 : 46, stroke:"#1b1f24", "stroke-width":1}, as); }
   for (const k of [0, 1024, 2048, 3072, 4095]) S("text", {x:x0 + k / 4095 * w, y:90, "text-anchor":"middle", "font-size":11, fill:"currentColor"}, as).textContent = k;
-  TAP.forEach((v, i) => { const x = X(v); S("line", {x1:x, y1:22, x2:x, y2:30, stroke:i === 8 ? "#1a7d31" : i === 9 ? "#a5150c" : "#2f7fe0", "stroke-width":3}, as);
+  TAP.forEach((v, i) => { const x = X(v); S("line", {x1:x, y1:22, x2:x, y2:30, stroke:i === 8 ? "#1a7d31" : i === 9 ? "#a5150c" : i === 10 ? "#7a3cc7" : "#2f7fe0", "stroke-width":3}, as);
     S("text", {x, y:16, "text-anchor":"middle", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = KS[i]; });
   const x = X(mv); S("path", {d:`M${x},56 l-7,12 l14,0 Z`, fill:"#ff4136"}, as);
   S("text", {x:x > x0 + w - 60 ? x - 10 : x + 10, y:68, "text-anchor":x > x0 + w - 60 ? "end" : "start", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = (mv / 1000).toFixed(2).replace(".", L.dec) + " V";

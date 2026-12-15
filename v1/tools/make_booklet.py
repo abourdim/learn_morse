@@ -44,8 +44,8 @@ TX = {
   s1="Séance 1 : missions 0 à 3", s2="Séance 2 : missions 4 à 6",
   m0t="Le voyage d'un appui", m0i="Quand tu appuies sur une touche, il se passe 7 choses en moins d'un clin d'œil :",
   fl=dict(keys="10 touches", power="piles ou USB-C", chip="puce ESP32-C3", tree="27 lampes", oled="écran", buz="buzzer", neo="6 NeoPixels", wire="fil de mesure", six="6 fils", dash="TRAIT"),
-  steps=["Tu appuies sur la touche TRAIT. Les piles (ou l'USB-C) alimentent toute la carte.", "La touche relie une marche de l'escalier de résistances au fil de mesure : 2,31 V.",
-         "La puce mesure 2312 mV et reconnaît la marche : c'est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s'allume en rouge.",
+  steps=["Tu appuies sur la touche TRAIT. Les piles (ou l'USB-C) alimentent toute la carte.", "La touche relie une marche de l'escalier de résistances au fil de mesure : 2,35 V.",
+         "La puce mesure 2349 mV et reconnaît la marche : c'est TRAIT !", "Elle met un fil en H et un autre en L : la lampe T s'allume en rouge.",
          "Elle ouvre et ferme le transistor du buzzer 700 fois par seconde : biiip !", "Elle écrit la lettre sur l'écran par les 2 fils du bus I2C.", "Elle envoie des couleurs aux NeoPixels sur un seul fil."],
   m1t="Mission 1 · Le code secret", m1i="En Morse, chaque lettre est faite de <b>points</b> (courts) et de <b>traits</b> (longs). Sur la carte, chaque lettre est au bout d'un chemin qui part du haut : un point va à droite, un trait va à gauche. Lampe <b style='color:#22b14c'>verte</b> = la lettre finit par un point, lampe <b style='color:#e5281c'>rouge</b> = elle finit par un trait.",
   treecap="L'arbre de la carte. En jaune : le chemin de R (· — ·).", alpha="L'alphabet Morse",
@@ -57,9 +57,9 @@ TX = {
   magic="Le tour de magie : on n'allume qu'une lampe à la fois, mais très vite, chacune son tour. L'œil garde la lumière un instant : il voit tout le chemin allumé.",
   moret="Et avec plus de fils ?", morec=["Fils", "Un fil par lampe", "Charlieplexing"], lamps="lampes",
   m3t="Mission 3 · 10 touches sur un seul fil", m3i="Pour lire 10 touches, il faudrait 10 fils. Ici, il y en a <b>un seul</b> ! Un <b>escalier électrique</b> de 13 résistances identiques va de 0 V à 3,3 V. Chaque touche relie une marche au fil de mesure. La puce mesure la tension et sait quelle marche, donc quelle touche.",
-  ladcap="L'escalier de 13 résistances de 1 kΩ. Une résistance de 100 kΩ tire le fil vers 3,3 V quand rien n'est appuyé.",
+  ladcap="L'escalier de 13 résistances : 12 de 1 kΩ, et 1,5 kΩ entre POINT et TRAIT. Une résistance de 100 kΩ tire le fil vers 3,3 V quand rien n'est appuyé.",
   kt=["Touche", "Tension", "mV"], none="aucune", key="touche", dot="POINT", dashk="TRAIT",
-  two="Deux touches à la fois ? Souvent, la tension tombe entre deux marches et le programme l'ignore. Mais GO relie le fil au 0 V : GO gagne toujours, et quelques paires trompent le programme.",
+  two="Deux touches à la fois ? Souvent, la tension tombe entre deux marches et le programme l'ignore. Sauf POINT + TRAIT : cette tension (2,23 V) a sa propre marche, le programme lit les deux touches. Mais GO relie le fil au 0 V : GO gagne toujours, et quelques paires trompent le programme.",
   m4t="Mission 4 · Les autres secrets de la carte",
   sec=[("Une porte à sens unique", "La carte marche avec l'USB-C de la puce ou avec 3 piles AAA. Les piles passent par une diode : quand l'USB (5 V) est branché, la diode se ferme et l'USB ne peut pas pousser du courant dans les piles."),
        ("Le buzzer et son robinet", "La broche de la puce est trop faible pour le buzzer. Elle commande un transistor MOSFET, un robinet électrique : il s'ouvre et se ferme 700 fois par seconde pour faire une note de 700 Hz."),
@@ -84,8 +84,8 @@ TX = {
   s1="Session 1: missions 0 to 3", s2="Session 2: missions 4 to 6",
   m0t="The journey of a key press", m0i="When you press a key, 7 things happen in less than a blink:",
   fl=dict(keys="10 keys", power="batteries or USB-C", chip="ESP32-C3 chip", tree="27 lamps", oled="screen", buz="buzzer", neo="6 NeoPixels", wire="measuring wire", six="6 wires", dash="DASH"),
-  steps=["You press the DASH key. The batteries (or USB-C) power the whole board.", "The key connects one step of the resistor ladder to the measuring wire: 2.31 V.",
-         "The chip measures 2312 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
+  steps=["You press the DASH key. The batteries (or USB-C) power the whole board.", "The key connects one step of the resistor ladder to the measuring wire: 2.35 V.",
+         "The chip measures 2349 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
          "It opens and closes the buzzer transistor 700 times per second: beeep!", "It writes the letter on the screen over the 2 wires of the I2C bus.", "It sends colours to the NeoPixels over a single wire."],
   m1t="Mission 1 · The secret code", m1i="In Morse, every letter is made of <b>dots</b> (short) and <b>dashes</b> (long). On the board, each letter sits at the end of a path starting at the top: a dot goes right, a dash goes left. <b style='color:#22b14c'>Green</b> lamp = the letter ends with a dot, <b style='color:#e5281c'>red</b> lamp = it ends with a dash.",
   treecap="The board's tree. In yellow: the path of R (· — ·).", alpha="The Morse alphabet",
@@ -97,9 +97,9 @@ TX = {
   magic="The magic trick: only one lamp is lit at a time, but very fast, each in turn. The eye keeps the light for a moment: it sees the whole path lit.",
   moret="And with more wires?", morec=["Wires", "One wire per lamp", "Charlieplexing"], lamps="lamps",
   m3t="Mission 3 · 10 keys on one wire", m3i="Reading 10 keys would need 10 wires. Here there is <b>only one</b>! An <b>electric staircase</b> of 13 identical resistors goes from 0 V to 3.3 V. Each key connects one step to the measuring wire. The chip measures the voltage and knows which step, so which key.",
-  ladcap="The staircase of 13 resistors of 1 kΩ. A 100 kΩ resistor pulls the wire up to 3.3 V when nothing is pressed.",
+  ladcap="The staircase of 13 resistors: twelve of 1 kΩ, and 1.5 kΩ between DOT and DASH. A 100 kΩ resistor pulls the wire up to 3.3 V when nothing is pressed.",
   kt=["Key", "Voltage", "mV"], none="none", key="key", dot="DOT", dashk="DASH",
-  two="Two keys at once? Often the voltage lands between two steps and the program ignores it. But GO connects the wire to 0 V: GO always wins, and a few pairs fool the program.",
+  two="Two keys at once? Often the voltage lands between two steps and the program ignores it. Except DOT + DASH: that voltage (2.23 V) has a step of its own, so the program reads both keys. But GO connects the wire to 0 V: GO always wins, and a few pairs fool the program.",
   m4t="Mission 4 · More secrets of the board",
   sec=[("A one-way door", "The board runs on the chip's USB-C or on 3 AAA batteries. The batteries go through a diode: when USB (5 V) is plugged in, the diode closes and USB cannot push current into the batteries."),
        ("The buzzer and its tap", "The chip's pin is too weak for the buzzer. It drives a MOSFET transistor, an electric tap: it opens and closes 700 times per second to play a 700 Hz note."),
@@ -124,8 +124,8 @@ TX = {
   s1="الحصّة 1: المهام من 0 إلى 3", s2="الحصّة 2: المهام من 4 إلى 6",
   m0t="رحلة ضغطة زر", m0i="عندما تضغط على زرّ، تحدث 7 أشياء في أقلّ من رمشة عين:",
   fl=dict(keys="10 أزرار", power="بطاريات أو USB-C", chip="شريحة ESP32-C3", tree="27 مصباحًا", oled="الشاشة", buz="الطنّان", neo="6 NeoPixels", wire="سلك القياس", six="6 أسلاك", dash="شرطة"),
-  steps=["تضغط على زرّ الشرطة. البطاريات (أو USB-C) تغذّي اللوحة كلها.", "يصل الزرّ درجة من سلّم المقاومات بسلك القياس: 2.31 فولت.",
-         "تقيس الشريحة 2312 ميلي فولت وتتعرّف على الدرجة: إنها شرطة!", "تجعل سلكًا H وسلكًا آخر L: يُضيء المصباح T بالأحمر.",
+  steps=["تضغط على زرّ الشرطة. البطاريات (أو USB-C) تغذّي اللوحة كلها.", "يصل الزرّ درجة من سلّم المقاومات بسلك القياس: 2.35 فولت.",
+         "تقيس الشريحة 2349 ميلي فولت وتتعرّف على الدرجة: إنها شرطة!", "تجعل سلكًا H وسلكًا آخر L: يُضيء المصباح T بالأحمر.",
          "تفتح ترانزستور الطنّان وتغلقه 700 مرة في الثانية: بيييب!", "تكتب الحرف على الشاشة عبر سلكَي ناقل I2C.", "ترسل ألوانًا إلى NeoPixels عبر سلك واحد."],
   m1t="المهمة 1 · الشفرة السرّية", m1i="في شفرة مورس، كل حرف مكوَّن من <b>نقاط</b> (قصيرة) و<b>شرطات</b> (طويلة). على اللوحة، كل حرف في نهاية مسار يبدأ من الأعلى: النقطة تذهب يمينًا والشرطة تذهب يسارًا. المصباح <b style='color:#22b14c'>الأخضر</b> = الحرف ينتهي بنقطة، و<b style='color:#e5281c'>الأحمر</b> = ينتهي بشرطة.",
   treecap="شجرة اللوحة. بالأصفر: مسار الحرف R (· — ·).", alpha="أبجدية مورس",
@@ -137,9 +137,9 @@ TX = {
   magic="الخدعة السحرية: نُضيء مصباحًا واحدًا في كل مرة، لكن بسرعة كبيرة، كلٌّ بدوره. تحتفظ العين بالضوء لحظة، فترى المسار كلّه مضاءً.",
   moret="وماذا لو زدنا الأسلاك؟", morec=["الأسلاك", "سلك لكل مصباح", "Charlieplexing"], lamps="مصباح",
   m3t="المهمة 3 · 10 أزرار على سلك واحد", m3i="لقراءة 10 أزرار نحتاج عادة 10 أسلاك. هنا يوجد <b>سلك واحد فقط</b>! <b>سلّم كهربائي</b> من 13 مقاومة متماثلة يمتدّ من 0 إلى 3.3 فولت. كل زرّ يصل درجة بسلك القياس. تقيس الشريحة الجهد فتعرف الدرجة، أي الزرّ.",
-  ladcap="سلّم من 13 مقاومة قيمة كلٍّ منها 1 kΩ. مقاومة 100 kΩ تسحب السلك إلى 3.3 فولت عندما لا يُضغط أيّ زرّ.",
+  ladcap="سلّم من 13 مقاومة: 12 منها قيمتها 1 kΩ، و1,5 kΩ بين النقطة والشرطة. مقاومة 100 kΩ تسحب السلك إلى 3.3 فولت عندما لا يُضغط أيّ زرّ.",
   kt=["الزرّ", "الجهد", "mV"], none="لا شيء", key="زرّ", dot="نقطة", dashk="شرطة",
-  two="زرّان معًا؟ غالبًا يقع الجهد بين درجتين فيتجاهله البرنامج. لكن GO يصل السلك بـ 0 فولت: GO يفوز دائمًا، وبعض الأزواج تخدع البرنامج.",
+  two="زرّان معًا؟ غالبًا يقع الجهد بين درجتين فيتجاهله البرنامج. إلا النقطة + الشرطة: لهذا الجهد (2,23 V) درجة خاصة به، فيقرأ البرنامج الزرّين. لكن GO يصل السلك بـ 0 فولت: GO يفوز دائمًا، وبعض الأزواج تخدع البرنامج.",
   m4t="المهمة 4 · أسرار أخرى في اللوحة",
   sec=[("باب في اتجاه واحد", "تعمل اللوحة بمنفذ USB-C الخاص بالشريحة أو بـ 3 بطاريات AAA. تمرّ البطاريات عبر صمّام ثنائي: عند توصيل USB (5 فولت) يُغلق الصمّام فلا يستطيع USB دفع التيار إلى البطاريات."),
        ("الطنّان وصنبوره", "مخرج الشريحة أضعف من أن يُشغّل الطنّان. فهو يتحكّم في ترانزستور MOSFET، صنبور كهربائي يُفتح ويُغلق 700 مرة في الثانية ليعزف نغمة 700 هرتز."),
@@ -289,7 +289,7 @@ def flow_svg(T):
     for i, (x, y) in enumerate(num):
         o.append(f'<circle cx="{x}" cy="{y}" r="13" fill="{INK}"/>' + t(x, y + 5, i + 1, 14, "#fff", weight=700))
     o.append(t(278, 92, F["wire"], 12, anchor="start", weight=500)); o.append(t(628, 98, F["six"], 12, anchor="start", weight=500))
-    o.append(t(450, 185, "2312 mV", 17, weight=700)); o.append(t(450, 210, "→ " + F["dash"], 16, "#a5150c", weight=700))
+    o.append(t(450, 185, f"{B['chain']['tap_mv'][9]} mV", 17, weight=700)); o.append(t(450, 210, "→ " + F["dash"], 16, "#a5150c", weight=700))
     o.append(f'<circle cx="790" cy="58" r="10" fill="{RED}"/>' + t(812, 64, "T", 16, "#fff", weight=700))
     o.append(t(790, 156, "T  —", 17, "#bfe6ff", extra='font-family="Consolas,monospace"'))
     o.append(f'<path d="M730,245 {"".join(" l6,-12 l6,12" for _ in range(10))}" fill="none" stroke="#fff" stroke-width="2.5"/>')
@@ -390,9 +390,10 @@ def build(lang):
 <div class="box" style="margin-top:3mm">{esc(T["magic"])}</div>
 <h3>{esc(T["moret"])}</h3><table class="t"><tr><th>{esc(T["morec"][0])}</th><th>{esc(T["morec"][1])}</th><th>{esc(T["morec"][2])}</th></tr>{more}</table>''')
     # 5 ladder
-    names = [f"{i+1} {p}" for i, p in enumerate(B["presets"])] + [T["dot"], T["dashk"]]
+    names = [f"{i+1} {p}" for i, p in enumerate(B["presets"])] + [T["dot"], T["dashk"], T["dot"] + " + " + T["dashk"]]
+    levels = B["chain"]["tap_mv"] + [B["chain"]["dot_dash_mv"]]
     krows = f'<tr><td>{esc(T["none"])}</td><td dir="ltr">&gt; 2.45 V</td><td dir="ltr">~3300</td></tr>' + "".join(
-        f'<tr><td><bdi>{esc(n)}</bdi></td><td dir="ltr">{mv/1000:.2f} V</td><td>{mv}</td></tr>' for n, mv in zip(names, B["chain"]["tap_mv"]))
+        f'<tr><td><bdi>{esc(n)}</bdi></td><td dir="ltr">{mv/1000:.2f} V</td><td>{mv}</td></tr>' for n, mv in zip(names, levels))
     P.append(f'''<span class="tag">3 · {esc(T["times"][3])}</span><h2>{esc(T["m3t"])}</h2><p>{T["m3i"]}</p>
 <div class="cols"><div>{ladder_svg(T)}<p class="cap">{esc(T["ladcap"])}</p></div><div><table class="t"><tr><th>{esc(T["kt"][0])}</th><th>{esc(T["kt"][1])}</th><th>{esc(T["kt"][2])}</th></tr>{krows}</table>
 <div class="box" style="margin-top:3mm">{esc(T["two"])}</div></div></div>''')

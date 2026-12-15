@@ -233,7 +233,7 @@ svg text{unicode-bidi:plaintext}
 <section class="m" id="m3"><div class="wrap">
   <span class="tag">Mission 3 · 25 min</span>
   <h2>10 keys on a single wire</h2>
-  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Reading 10 keys would need 10 wires. I use <b>just one</b>! I built an <b>electric staircase</b>: 13 identical resistors between 0 V (bottom) and 3.3 V (top). Each key connects one <b>step</b> to my measuring wire. My <b>voltmeter</b> (the ADC) reads the height, and I know which key is pressed.</div></div>
+  <div class="bip"><svg viewBox="0 0 64 64" class="robot"></svg><div class="bubble">Reading 10 keys would need 10 wires. I use <b>just one</b>! I built an <b>electric staircase</b>: 13 resistors between 0 V (bottom) and 3.3 V (top). Each key connects one <b>step</b> to my measuring wire. My <b>voltmeter</b> (the ADC) reads the height, and I know which key is pressed.</div></div>
   <div class="two">
     <div class="card"><svg id="lad" viewBox="0 0 420 470" role="img" aria-label="Resistor staircase and keys"></svg></div>
     <div>
@@ -252,9 +252,9 @@ svg text{unicode-bidi:plaintext}
         <div class="row"><span class="big" id="adcn" style="font-size:30px"></span><span id="adck" style="font-size:18px"></span></div>
       </div>
       <div class="qa" style="margin-top:14px">
-        <details><summary>Why are all the resistors the same?</summary><p>The height of a step only depends on the <b>number</b> of resistors below it: 3.3 V × steps / 13. If they all change a little together (with heat, for example), the steps stay in the same place.</p></details>
-        <details><summary>What if two keys are pressed?</summary><p>Two steps get connected: often the voltage lands <b>between</b> two steps and Bip ignores it. But watch out: GO connects the wire to 0 V, so <b>GO always wins</b>, and a few pairs fool Bip. Try it with the checkbox!</p></details>
-        <details><summary>Maths for older kids: key 3 (LEFT)</summary><p>Without the 100 kΩ resistor: 3.3 × 2 / 13 = 0.51 V. The voltmeter shows 0.55 V: the 100 kΩ, tied to 3.3 V, lifts the voltage a little.</p></details>
+        <details><summary>Why are almost all the resistors the same?</summary><p>The height of a step depends on the <b>ratio</b> between the resistors below and above it. If they all change a little together (with heat, for example), the steps stay in the same place. Only one is bigger: <b>1.5 kΩ between DOT and DASH</b>. It pushes those two steps apart to make room for a third one: DOT and DASH together.</p></details>
+        <details><summary>What if two keys are pressed?</summary><p>Two steps get connected: often the voltage lands <b>between</b> two steps and Bip ignores it. Except <b>DOT + DASH</b>: that voltage (2.23 V) has a step of its own, so Bip knows both are pressed. But watch out: GO connects the wire to 0 V, so <b>GO always wins</b>, and a few pairs fool Bip. Try it with the checkbox!</p></details>
+        <details><summary>Maths for older kids: key 3 (LEFT)</summary><p>Without the 100 kΩ resistor: 3.3 × 2 / 13.5 = 0.49 V (the chain is 12 × 1 kΩ + 1.5 kΩ = 13.5 kΩ). The voltmeter shows 0.54 V: the 100 kΩ, tied to 3.3 V, lifts the voltage a little.</p></details>
       </div>
     </div>
   </div>
@@ -363,15 +363,15 @@ svg text{unicode-bidi:plaintext}
   cpnote: (n, a, c) => `For ${n === "START" ? "the start lamp" : "letter <b>" + n + "</b>"}: wire ${a} pushes (H), wire ${c} swallows (L), the other 4 wires float (Z). The yellow dots show the path of the current.`,
   perSec: f => f + " lamp" + (f > 1 ? "s" : "") + " per second",
   slow: "Slow: you see one lamp at a time.", mid: "Faster: it flickers, you start to see the path.", fast: "Very fast: your eye sees the whole path lit! That is what the board does.",
-  dot: "DOT", dash: "DASH", key: "Key ", res13: "13 resistors of 1 kΩ", measure: "measuring wire (GPIO0)",
+  dot: "DOT", dash: "DASH", key: "Key ", res13: "12 × 1 kΩ + 1 × 1.5 kΩ", measure: "measuring wire (GPIO0)",
   none: "No key: the wire is pulled all the way up. Above 2.5 V, Bip knows no key is pressed.", reads: k => "Bip reads: it is key <b>" + k + "</b>!", lost: "Bip is lost: <b>between two steps</b>. He ignores the reading.",
   bat3: "3 batteries", bat: "batteries", diodes: "diode: current only flows to the right",
   onoff: f => "open / closed, " + f + " times per second", transistor: "the transistor", neo: "each lamp keeps the 1st colour and passes on the rest",
   chip: "chip", addr: "screen address: 0x3C", antBad: "the waves are blocked: shorter range", antOk: "the waves travel far", potMax: "maximum 2.48 V",
   fl: {keys:"10 keys", power:"batteries or USB-C", chip:"chip", tree:"27 lamps", oled:"screen", buz:"buzzer", neo:"6 NeoPixels", wire:"measuring wire", six:"6 wires", on:"power OK",
     hint:"Press “Follow a key press”.",
-    steps:["You press the DASH key. The batteries (or USB-C) power the whole board.", "The key connects one step of the ladder to the measuring wire: 2.31 V.",
-      "The chip measures 2312 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
+    steps:["You press the DASH key. The batteries (or USB-C) power the whole board.", "The key connects one step of the ladder to the measuring wire: 2.35 V.",
+      "The chip measures 2349 mV and recognises the step: it is DASH!", "It sets one wire to H and another to L: lamp T lights up red.",
       "At the same time it opens and closes the transistor 700 times per second: beeep!", "It writes the letter on the screen over the 2 I2C wires.",
       "And it sends colours to the NeoPixels over a single wire."]},
   cell: "3.3 V battery", resw: "resistor", ledI: (ma, r) => ma + " mA with " + r + " Ω", ledOff: "LED turned around: 0 mA, the door is closed",
@@ -589,13 +589,15 @@ function scanFrame(now) {
 requestAnimationFrame(scanFrame);
 
 /* ---------- mission 3 : the ladder */
-const lad = $("lad"), N = B.chain.n, TAP = B.chain.tap_mv, NAMES = ["1 GO","2 BACK","3 LEFT","4 RIGHT","5 STOP","6 FAST","7 SLOW","8 SOS",L.dot,L.dash];
+// levels: 10 keys, then DOT and DASH together (the 1.5k between them shorted)
+const lad = $("lad"), N = B.chain.n, TAP = [...B.chain.tap_mv, B.chain.dot_dash_mv], NAMES = ["1 GO","2 BACK","3 LEFT","4 RIGHT","5 STOP","6 FAST","7 SLOW","8 SOS",L.dot,L.dash,L.dot + " + " + L.dash];
+const RK = k => (B.chain.rs || [])[k] || B.chain.r, CUM = [0]; for (let k = 0; k < N; k++) CUM.push(CUM[k] + RK(k));
 const pressed = new Set();
-function adc() {   // nodal solve: 13 x 1k chain, 100k pull-up, a key = 0.1 ohm from its tap to the ADC
-  const n = N, R = B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10, A = n - 1, M = Array.from({length:n}, () => new Float64Array(n + 1));
+function adc() {   // nodal solve: 13-resistor chain, 100k pull-up, a key = 0.1 ohm from its tap to the ADC
+  const n = N, Gp = 1 / B.chain.pullup, Gk = 10, A = n - 1, M = Array.from({length:n}, () => new Float64Array(n + 1));
   const fx = k => k === 0 ? 0 : (k === n ? 3300 : null), ix = k => k === "A" ? A : (fx(k) === null ? k - 1 : -1);
   const add = (a, b, g) => { for (const [p, q] of [[a, b], [b, a]]) { const pi = ix(p); if (pi < 0) continue; M[pi][pi] += g; const fq = q === "A" ? null : fx(q); if (fq !== null) M[pi][n] += g * fq; else M[pi][ix(q)] -= g; } };
-  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R);
+  for (let k = 0; k < n; k++) add(k, k + 1, 1 / RK(k));
   add(n, "A", Gp); for (const k of pressed) add(k, "A", Gk);
   for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
     for (let r = 0; r < n; r++) if (r !== c && M[r][c]) { const f = M[r][c] / M[c][c]; for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j]; } }
@@ -605,7 +607,7 @@ const ladKeys = [];
 let liftY = null, lift;
 function drawLad() {
   lad.innerHTML = "";
-  const x0 = 70, top = 20, h = 420, step = h / N, yOf = k => top + h - k * step;   // node k height
+  const x0 = 70, top = 20, h = 420, yOf = k => top + h - CUM[k] / CUM[N] * h;   // node k height, in proportion to the resistance below
   S("text", {x:x0, y:top - 4, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#ff4136"}, lad).textContent = "3" + L.dec + "3 V";
   S("text", {x:x0, y:top + h + 18, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#2f7fe0"}, lad).textContent = "0 V";
   for (let k = 0; k < N; k++) {      // resistor between node k and k+1, drawn as a zigzag
@@ -942,7 +944,7 @@ $("ledr").oninput = ledText;
 $("ledflip").onclick = () => { ledFlip = !ledFlip; $("ledflip").classList.toggle("on", ledFlip); drawLedC(); ledText(); };
 
 /* ---------- ADC ruler (mission 3) */
-const as = $("adcsvg"), KS = ["1", "2", "3", "4", "5", "6", "7", "8", "·", "—"];
+const as = $("adcsvg"), KS = ["1", "2", "3", "4", "5", "6", "7", "8", "·", "—", "·—"];
 function drawAdc() {
   const mv = +$("adcv").value, n = Math.round(Math.min(mv, 2500) / 2500 * 4095), x0 = 20, w = 380, X = v => x0 + Math.min(v, 2500) / 2500 * w;
   as.innerHTML = "";
@@ -950,7 +952,7 @@ function drawAdc() {
   S("rect", {x:x0, y:30, width:X(mv) - x0, height:22, rx:4, fill:"#2f7fe0", opacity:.55}, as);
   for (let k = 0; k <= 4096; k += 256) { const x = x0 + k / 4096 * w; S("line", {x1:x, y1:30, x2:x, y2:k % 1024 ? 38 : 46, stroke:"#1b1f24", "stroke-width":1}, as); }
   for (const k of [0, 1024, 2048, 3072, 4095]) S("text", {x:x0 + k / 4095 * w, y:90, "text-anchor":"middle", "font-size":11, fill:"currentColor"}, as).textContent = k;
-  TAP.forEach((v, i) => { const x = X(v); S("line", {x1:x, y1:22, x2:x, y2:30, stroke:i === 8 ? "#1a7d31" : i === 9 ? "#a5150c" : "#2f7fe0", "stroke-width":3}, as);
+  TAP.forEach((v, i) => { const x = X(v); S("line", {x1:x, y1:22, x2:x, y2:30, stroke:i === 8 ? "#1a7d31" : i === 9 ? "#a5150c" : i === 10 ? "#7a3cc7" : "#2f7fe0", "stroke-width":3}, as);
     S("text", {x, y:16, "text-anchor":"middle", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = KS[i]; });
   const x = X(mv); S("path", {d:`M${x},56 l-7,12 l14,0 Z`, fill:"#ff4136"}, as);
   S("text", {x:x > x0 + w - 60 ? x - 10 : x + 10, y:68, "text-anchor":x > x0 + w - 60 ? "end" : "start", "font-size":12, "font-weight":700, fill:"currentColor"}, as).textContent = (mv / 1000).toFixed(2).replace(".", L.dec) + " V";

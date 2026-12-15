@@ -48,8 +48,10 @@ same way: drivers below, engine above.
 | **SOS key (P8) held 3 s** on the board | board drops the link and goes Standalone (escape for a child) |
 | Board switched off and on | starts Standalone; the simulator must reconnect |
 
-Holding two keys together cannot be used as an escape: on the resistor ladder it gives a
-voltage between two levels, which the key decoder rejects.
+Holding two keys together cannot be used as an escape: on the resistor ladder most pairs give a
+voltage between two levels, which the key decoder rejects. The one pair it reads, DOT + DASH
+(the 1.5k between their taps shorted, 2229 mV), arrives as two ordinary `KEY` events, DOT (8)
+then DASH (9) or the other way round.
 
 When the board returns to Standalone from mode S, its engine restarts with the last
 `SETTINGS` it received.
@@ -141,7 +143,7 @@ Identifiers used below:
 |---|---|---|---|---|
 | `0x10` | KEY | board → sim (both modes); sim → board (mode B) | `key:u8 down:u8 t:u32` | From the board: a debounced edge, timed by the board. From the simulator: a virtual press, which the board treats like a physical one |
 | `0x11` | KNOBS | board → sim | `menu:u16 value:u16` | 0–1000. `menu` = left knob RV2 (GPIO4), `value` = right knob RV1 (GPIO3). Sent when one moves by more than 1.5 %, at most every 50 ms |
-| `0x12` | KEYS_MV | board → sim | `mv:u16 seen:u8` | Voltage on the key input (GPIO0) for the teaching panel. `seen` = key id, `0xFE` rejected level, `0xFF` none. Only when it changes, at most every 100 ms |
+| `0x12` | KEYS_MV | board → sim | `mv:u16 seen:u8` | Voltage on the key input (GPIO0) for the teaching panel. `seen` = key id, `10` DOT and DASH together, `0xFE` rejected level, `0xFF` none. Only when it changes, at most every 100 ms |
 
 ### State (0x2_)
 
