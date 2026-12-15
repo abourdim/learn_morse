@@ -156,8 +156,8 @@ const HW = {
   fb:new Uint8Array(128*64)
 };
 const TAP = {P1:0,P2:1,P3:2,P4:3,P5:4,P6:5,P7:6,P8:7,DOT:8,DASH:9};
-function keysAdc() {                    // nodal solve: 13 x 1k chain, 100k pull-up, key = 0.1 ohm tap->ADC
-  const n = B.chain.n, R = B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10;
+function keysAdc() {                    // nodal solve: 13-resistor chain, 100k pull-up, key = 0.1 ohm tap->ADC
+  const n = B.chain.n, R = k => (B.chain.rs || [])[k] || B.chain.r, Gp = 1 / B.chain.pullup, Gk = 10;
   const N = n;                          // unknowns: nodes 1..n-1, ADC = index n-1 ... use matrix size n
   const idx = k => k - 1, A = n - 1;    // node k (1..n-1) -> k-1, ADC -> n-1
   const M = Array.from({length:N}, () => new Float64Array(N + 1));
@@ -172,7 +172,7 @@ function keysAdc() {                    // nodal solve: 13 x 1k chain, 100k pull
       else M[pi][q === "A" ? A : idx(q)] -= g;
     }
   };
-  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R);
+  for (let k = 0; k < n; k++) add(k, k + 1, 1 / R(k));
   add(n, "A", Gp);
   for (const key of HW.keys) add(TAP[key], "A", Gk);
   for (let c = 0; c < N; c++) {         // gaussian elimination
@@ -193,12 +193,13 @@ function litLeds() {                    // a LED conducts only with anode H and 
 }
 
 /* ---------------------------------------------------------------- firmware layer (port to Arduino) */
-const LEVELS = B.chain.tap_mv, KEYNAME = ["P1","P2","P3","P4","P5","P6","P7","P8","DOT","DASH"], TOL = 60, NONE_MV = 2450;
+// DOT and DASH held together (squeeze) have a level of their own: the resistor between them is shorted
+const LEVELS = [...B.chain.tap_mv, B.chain.dot_dash_mv], KEYNAME = ["P1","P2","P3","P4","P5","P6","P7","P8","DOT","DASH","DOT+DASH"], TOL = 60, NONE_MV = 2450;
 const FW = {};
 function fwReset(now) {
   Object.assign(FW, {t0:now, mode:0, wpm:12, tone:700, light:4, neo:0, menuUntil:0, item:-1, lastVal:HW.pot[0],
     raw:null, rawN:0, key:null, keyEdge:null, path:"", pathLit:true, anim:null, seq:[], seqEnd:0, busy:false,
-    code:"", lastEl:0, text:"", spaced:true, playWord:"", playIdx:-1, quiz:{target:null, ok:0, n:0, wait:0, result:null}, flash:null, want:[], scan:0});
+    code:"", lastEl:0, lastKeyed:"", text:"", spaced:true, playWord:"", playIdx:-1, quiz:{target:null, ok:0, n:0, wait:0, result:null}, flash:null, want:[], scan:0});
   FW.item = Math.min(4, Math.floor(HW.pot[1] * 5));
 }
 const unit = () => 1200 / FW.wpm;
@@ -290,14 +291,14 @@ function fwTick(now) {
     tone(false); FW.anim = null; FW.code = "";
     if (FW.mode === 1 && FW.quiz.target) playWord(FW.quiz.target, now, false); else playWord(w, now);
   }
-  // DOT / DASH keyer: one element per press, repeats while held
-  const el = FW.key === "DOT" ? "." : FW.key === "DASH" ? "-" : null;
-  if (el && (edge === "DOT" || edge === "DASH") && FW.playWord) { FW.seq = []; FW.busy = false; FW.playWord = ""; FW.playIdx = -1; tone(false); FW.anim = null; FW.path = ""; }
+  // DOT / DASH keyer: one element per press, repeats while held; both held = dot and dash in turn
+  const el = FW.key === "DOT" ? "." : FW.key === "DASH" ? "-" : FW.key === "DOT+DASH" ? (FW.lastKeyed === "." ? "-" : ".") : null;
+  if (el && (edge === "DOT" || edge === "DASH" || edge === "DOT+DASH") && FW.playWord) { FW.seq = []; FW.busy = false; FW.playWord = ""; FW.playIdx = -1; tone(false); FW.anim = null; FW.path = ""; }
   if (!FW.busy && el && !FW.playWord && !(FW.mode === 1 && (!FW.quiz.target || FW.quiz.result))) {
     if (FW.code.length >= 6) { /* wait for the letter to commit */ }
     else {
       if (FW.code === "") { FW.path = ""; FW.pathLit = FW.mode === 0; }
-      FW.code += el;
+      FW.code += el; FW.lastKeyed = el;
       queue([{run:t => element(el, t)}, {run:() => { tone(false); FW.path = FW.pendingPath; FW.anim = null; return unit(); }},
              {run:t => { FW.lastEl = t; return 0; }}], now);
     }

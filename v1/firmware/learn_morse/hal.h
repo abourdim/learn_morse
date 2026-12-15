@@ -7,7 +7,8 @@
 // ---------------------------------------------------------------- keys (one ADC, resistor ladder)
 // ids match the simulator's TAP order and the BLE protocol: P1..P8 = 0..7, DOT = 8, DASH = 9
 enum : uint8_t { KEY_P1 = 0, KEY_P8 = 7, KEY_DOT = 8, KEY_DASH = 9, KEY_COUNT = 10,
-                 KEY_BAD = 0xFE,    // voltage between two levels (two keys together, bad contact)
+                 KEY_DOT_DASH = 10, // DOT and DASH held together (squeeze); edges report it as two keys
+                 KEY_BAD = 0xFE,    // voltage between two levels (other key pairs, bad contact)
                  KEY_NONE = 0xFF };
 
 struct KeyEdge {
@@ -19,10 +20,11 @@ struct KeyEdge {
 namespace keys {
   void begin();
   void poll(uint32_t now);         // call often; reads the ADC every 5 ms
-  uint8_t current();               // debounced key, KEY_NONE or KEY_BAD
+  uint8_t current();               // debounced key, KEY_DOT_DASH, KEY_NONE or KEY_BAD
+  bool held(uint8_t key);          // key 0..9 down now (DOT and DASH both true while squeezed)
   uint16_t millivolts();           // last raw reading
   bool nextEdge(KeyEdge &e);       // press / release events, oldest first
-  const char *name(uint8_t key);   // "GO" .. "SOS", "DOT", "DASH", "-", "?"
+  const char *name(uint8_t key);   // "GO" .. "SOS", "DOT", "DASH", "DOT+DASH", "-", "?"
 }
 
 // ---------------------------------------------------------------- knobs

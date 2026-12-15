@@ -67,15 +67,23 @@ CP_GPIO = [1, 5, 6, 7, 21, 20]                         # charlieplex lines CP0..
 PAIRS = [(a, c) for a in range(6) for c in range(6) if a != c]   # 30 slots
 LED_MAP = {name: PAIRS[i] for i, name in enumerate(LED_ORDER)}  # (anode line, cathode line)
 
-# preset keys: divider of CHAIN_N identical 1k resistors from GND to +3V3; key k connects tap k
+# preset keys: divider of CHAIN_N resistors from GND to +3V3; key k connects tap k
 # (tap 0 = GND) to the ADC. 100k pull-up on the ADC line: no key = 3.3V.
-# TAP_MV = exact level with the pull-up loading the tap (Thevenin of the chain), max shift ~40 mV.
+# All 1k except the one between DOT (tap 8) and DASH (tap 9): 1.5k, so DOT and DASH held
+# together give a level of their own (that resistor shorted) with room on both sides.
+# Levels include the pull-up loading the tap (Thevenin of the chain), max shift ~40 mV.
 CHAIN_N, CHAIN_R, KEYS_PULLUP = 13, 1000, 100000   # taps 0..7 presets, 8 DOT, 9 DASH
-def _tap_mv(k):
-    vk = 3300 * k / CHAIN_N
-    rth = CHAIN_R * k * (CHAIN_N - k) / CHAIN_N
+CHAIN_RS = [CHAIN_R] * CHAIN_N
+CHAIN_RS[8] = 1500                                   # tap 8 (DOT) -> tap 9 (DASH)
+def _level_mv(lo, hi=None):
+    """ADC level with the keys on taps lo..hi pressed (one key: hi = lo)."""
+    hi = lo if hi is None else hi
+    r_low, r_high = sum(CHAIN_RS[:lo]), sum(CHAIN_RS[hi:])
+    vk = 3300 * r_low / (r_low + r_high)
+    rth = r_low * r_high / (r_low + r_high)
     return round(vk + (3300 - vk) * rth / (rth + KEYS_PULLUP))
-TAP_MV = [_tap_mv(k) for k in range(10)]
+TAP_MV = [_level_mv(k) for k in range(10)]
+DOT_DASH_MV = _level_mv(8, 9)
 ROW_PITCH = 23.5 / 3      # preset rows: 3 pitches = AAA holder hole spacing
 
 # ---------------------------------------------------------------- parts
@@ -168,7 +176,7 @@ for i, py in enumerate((106.0, 120.5)):
          {"1": "GND", "2": f"POT{i+1}", "3": f"POT{i+1}_TOP"}, lcsc="C209770",
          pcb=dict(pos=(201.5, py), rot=0, back=False), desc=f"menu knob {i+1}")
     part(f"R{16+i}", "Device:R", "3.3k", R_FP, {"1": "+3V3", "2": f"POT{i+1}_TOP"}, lcsc="C26010")
-# preset keys on one ADC: divider chain of identical 1k (see CHAIN_N above) + pull-up
+# preset keys on one ADC: divider chain (see CHAIN_RS above) + pull-up
 part("R22", "Device:R", "100k", R_FP, {"1": "+3V3", "2": "KEYS_ADC"}, lcsc="C17407",
      desc="KEYS_ADC pull-up: no key = 3.3V")
 for k, word in enumerate(PRESETS):
@@ -179,9 +187,9 @@ for k, word in enumerate(PRESETS):
          lcsc="", pcb=dict(pos=sw_pos, rot=0, back=False))
 CHAIN_REFS = [f"R{1+k}" for k in range(8)] + ["R20", "R21", "R18", "R26", "R27"]
 for k, ref in enumerate(CHAIN_REFS):      # tap k -> tap k+1, tap 0 = GND, tap 13 = +3V3
-    part(ref, "Device:R", "1k", R_FP,
+    part(ref, "Device:R", "1.5k" if CHAIN_RS[k] == 1500 else "1k", R_FP,
          {"1": "GND" if k == 0 else f"TAP{k}", "2": "+3V3" if k == CHAIN_N - 1 else f"TAP{k+1}"},
-         lcsc="C17513", desc="preset-key divider chain (all resistors identical)")
+         lcsc="C4310" if CHAIN_RS[k] == 1500 else "C17513", desc="preset-key divider chain")
 rn = 9
 # charlieplex line resistors
 for i in range(6):
@@ -561,6 +569,7 @@ def write_header(path):
          "static const uint8_t PIN_NEOPIXEL = 2, PIN_BUZZER = 10, PIN_KEYS_ADC = 0, PIN_POT1 = 3, PIN_POT2 = 4, PIN_SDA = 8, PIN_SCL = 9;",
          "static const uint8_t NEOPIXEL_COUNT = 6;   // XL-5050RGBC-2812B, GRB; 0..2 top ring, 3..5 bottom side",
          f"static const uint16_t DOT_MV = {TAP_MV[8]}, DASH_MV = {TAP_MV[9]};   // on KEYS_ADC (GPIO0), taps 8 / 9",
+         f"static const uint16_t DOT_DASH_MV = {DOT_DASH_MV};   // DOT and DASH held together (1.5k between taps 8 and 9 shorted)",
          "", "// LED index: 0..25 = A..Z, 26 = START. {anode line, cathode line}",
          "static const uint8_t LED_PAIR[27][2] = {"]
     for n in LED_ORDER:
@@ -568,7 +577,8 @@ def write_header(path):
         L.append(f"  {{{a}, {c}}},  // {n}")
     L += ["};", "", "static const char* const MORSE[26] = {",
           "  " + ", ".join(f'"{CODES[ch]}"' for ch in LETTERS), "};", "",
-          "// preset keys 1..8: taps 0..7 of a 13 x 1k divider on one ADC, 100k pull-up (no key = 3.3V).",
+          "// preset keys 1..8: taps 0..7 of a 13-resistor divider on one ADC (1k, 1.5k between DOT and DASH),",
+          "// 100k pull-up (no key = 3.3V).",
           "// levels below include the pull-up loading.",
           f"static const char* const PRESETS[8] = {{{', '.join(chr(34)+w+chr(34) for w in PRESETS)}}};",
           "static const uint16_t PRESET_MV[8] = {" +

@@ -9294,7 +9294,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "1.5k"
 			(at 116.84 251.82 90)
 			(effects
 				(font
@@ -9320,7 +9320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "preset-key divider chain (all resistors identical)"
+		(property "Description" "preset-key divider chain, between DOT and DASH taps (1.5k: DOT+DASH level)"
 			(at 116.84 248.92 90)
 			(effects
 				(font
@@ -9329,7 +9329,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C4310"
 			(at 116.84 248.92 90)
 			(effects
 				(font

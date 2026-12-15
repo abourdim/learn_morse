@@ -5,7 +5,8 @@
 static const uint8_t CP_PINS[6] = {1, 5, 6, 7, 21, 20};  // CP0..CP5
 static const uint8_t PIN_NEOPIXEL = 2, PIN_BUZZER = 10, PIN_KEYS_ADC = 0, PIN_POT1 = 3, PIN_POT2 = 4, PIN_SDA = 8, PIN_SCL = 9;
 static const uint8_t NEOPIXEL_COUNT = 6;   // XL-5050RGBC-2812B, GRB; 0..2 top ring, 3..5 bottom side
-static const uint16_t DOT_MV = 2069, DASH_MV = 2312;   // on KEYS_ADC (GPIO0), taps 8 / 9
+static const uint16_t DOT_MV = 1998, DASH_MV = 2349;   // on KEYS_ADC (GPIO0), taps 8 / 9
+static const uint16_t DOT_DASH_MV = 2229;   // DOT and DASH held together (1.5k between taps 8 and 9 shorted)
 
 // LED index: 0..25 = A..Z, 26 = START. {anode line, cathode line}
 static const uint8_t LED_PAIR[27][2] = {
@@ -42,7 +43,8 @@ static const char* const MORSE[26] = {
   ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."
 };
 
-// preset keys 1..8: taps 0..7 of a 13 x 1k divider on one ADC, 100k pull-up (no key = 3.3V).
+// preset keys 1..8: taps 0..7 of a 13-resistor divider on one ADC (1k, 1.5k between DOT and DASH),
+// 100k pull-up (no key = 3.3V).
 // levels below include the pull-up loading.
 static const char* const PRESETS[8] = {"GO", "BACK", "LEFT", "RIGHT", "STOP", "FAST", "SLOW", "SOS"};
-static const uint16_t PRESET_MV[8] = {0, 282, 554, 819, 1077, 1330, 1579, 1825};
+static const uint16_t PRESET_MV[8] = {0, 272, 536, 792, 1041, 1286, 1526, 1763};

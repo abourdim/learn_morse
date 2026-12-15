@@ -90,7 +90,7 @@ void selftest::loop(uint32_t now) {
     }
   }
   uint8_t k = keys::current();
-  buzzer::tone(k == KEY_DOT || k == KEY_DASH ? toneHz : k < 8 ? 880 : 0);
+  buzzer::tone(keys::held(KEY_DOT) || keys::held(KEY_DASH) ? toneHz : k < 8 ? 880 : 0);
 
   // tree: one LED at a time
   if (now >= stepAt) { autoLed = (autoLed + 1) % 27; stepAt = now + 250; }

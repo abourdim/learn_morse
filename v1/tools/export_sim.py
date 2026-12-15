@@ -121,7 +121,8 @@ def main():
     # hardware facts the simulator models (same numbers as pins_presets.h)
     data["led_pair"] = {n: list(g.LED_MAP[n]) for n in g.LED_ORDER}
     data["cp_gpio"] = g.CP_GPIO
-    data["chain"] = {"n": g.CHAIN_N, "r": g.CHAIN_R, "pullup": g.KEYS_PULLUP, "tap_mv": g.TAP_MV}
+    data["chain"] = {"n": g.CHAIN_N, "r": g.CHAIN_R, "rs": g.CHAIN_RS, "pullup": g.KEYS_PULLUP,
+                     "tap_mv": g.TAP_MV, "dot_dash_mv": g.DOT_DASH_MV}
     data["knob_top_r"], data["knob_r"] = 3300, 10000
 
     # crop the render to the outline; scale from the board height (USB-C sticks out on the right)

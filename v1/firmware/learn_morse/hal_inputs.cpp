@@ -5,8 +5,10 @@
 // ---------------------------------------------------------------- keys
 // Levels and rules are the simulator's (index.html, decode() and fwTick()):
 // nearest level within 60 mV, above 2450 mV = no key, three equal reads 5 ms apart = stable.
+// DOT and DASH held together have a level of their own; every other pair is rejected.
 static const uint16_t TOL_MV = 60, NONE_MV = 2450, READ_MS = 5;
-static uint16_t levelMv[KEY_COUNT];
+static const uint8_t LEVEL_COUNT = KEY_DOT_DASH + 1;
+static uint16_t levelMv[LEVEL_COUNT];
 
 static uint32_t lastRead = 0;
 static uint16_t lastMv = 0;
@@ -21,10 +23,16 @@ static void push(uint8_t key, bool down, uint32_t t) {
   head = next;
 }
 
+static uint16_t heldMask(uint8_t k) {     // decoded level -> keys held, bit n = key n
+  if (k < KEY_COUNT) return 1u << k;
+  if (k == KEY_DOT_DASH) return (1u << KEY_DOT) | (1u << KEY_DASH);
+  return 0;                                    // KEY_NONE, KEY_BAD
+}
+
 static uint8_t decode(uint16_t mv) {
   if (mv > NONE_MV) return KEY_NONE;
   uint8_t best = 0;
-  for (uint8_t i = 1; i < KEY_COUNT; i++)
+  for (uint8_t i = 1; i < LEVEL_COUNT; i++)
     if (abs((int)levelMv[i] - (int)mv) < abs((int)levelMv[best] - (int)mv)) best = i;
   return abs((int)levelMv[best] - (int)mv) <= TOL_MV ? best : KEY_BAD;
 }
@@ -33,6 +41,7 @@ void keys::begin() {
   for (uint8_t i = 0; i < 8; i++) levelMv[i] = PRESET_MV[i];
   levelMv[KEY_DOT] = DOT_MV;
   levelMv[KEY_DASH] = DASH_MV;
+  levelMv[KEY_DOT_DASH] = DOT_DASH_MV;
   analogReadResolution(12);
   analogSetPinAttenuation(PIN_KEYS_ADC, ADC_11db);     // 0..~2.5 V on the C3
 }
@@ -44,14 +53,18 @@ void keys::poll(uint32_t now) {
   uint8_t k = decode(lastMv);
   if (k == raw) { if (rawN < 255) rawN++; } else { raw = k; rawN = 0; }
   if (rawN >= 2 && k != stable) {
-    bool wasKey = stable < KEY_COUNT, isKey = k < KEY_COUNT;
-    if (wasKey) push(stable, false, now);
-    if (isKey) push(k, true, now);
+    // compare the sets of keys held: releases first, then presses
+    uint16_t was = heldMask(stable), is = heldMask(k);
+    for (uint8_t i = 0; i < KEY_COUNT; i++)
+      if ((was & ~is) >> i & 1) push(i, false, now);
+    for (uint8_t i = 0; i < KEY_COUNT; i++)
+      if ((is & ~was) >> i & 1) push(i, true, now);
     stable = k;
   }
 }
 
 uint8_t keys::current() { return stable; }
+bool keys::held(uint8_t key) { return key < KEY_COUNT && (heldMask(stable) >> key & 1); }
 uint16_t keys::millivolts() { return lastMv; }
 
 bool keys::nextEdge(KeyEdge &e) {
@@ -65,6 +78,7 @@ const char *keys::name(uint8_t key) {
   if (key < 8) return PRESETS[key];
   if (key == KEY_DOT) return "DOT";
   if (key == KEY_DASH) return "DASH";
+  if (key == KEY_DOT_DASH) return "DOT+DASH";
   return key == KEY_NONE ? "-" : "?";
 }
 
